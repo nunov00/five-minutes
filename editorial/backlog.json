@@ -1425,19 +1425,19 @@
     }
   ],
   "pipeline": {
-    "assessedAt": "2026-11-22T07:27:36Z",
-    "summary": "Sunday 22 November 2026 assessment after the published bicycle and falling-cat lessons. Propose the mirror reflection-versus-rotation puzzle first, rounded aircraft windows second and Eratosthenes third. The mirror offers an immediate observation and a precise spatial prediction; aircraft fatigue needs more historical qualification, while Eratosthenes needs a calculation and explicit reconstruction limits. Move wet towel below Eratosthenes until fabric-specific optical support is established. Reviewed the full pool and catalogue for overlap; retain all ten existing shortlist members and every pool record/feedback unchanged. No new ideas, source-audit or measured-demand claim. Final selection requires independent review and merge of this Sunday queue.",
+    "assessedAt": "2026-11-29T07:57:18.002Z",
+    "summary": "Sunday 29 November 2026: propose the shadow-to-Earth-size treatment first for a short, complete geometric payoff; aircraft windows second and Roman crack filling third, with their transfer/source access limits explicit. Apply the new teach-quickly, optional-depth and cold-reader requirements to this cycle. Mirror #234 remains backlogged with exhausted review/revision limits; retain its pool record but exclude it from the ready shortlist pending reviewed re-entry and explicit additional authority. All 86 pool records and feedback remain unchanged; no new ideas or completions. Add existing Simpson's paradox as the tenth viable pitch, lower evidence-heavy towel/sky ideas and keep current USB standards verification outstanding. This is editorial judgement, not measured demand or a full source audit. Final selection requires independent review and merge of this queue.",
     "ranking": [
       {
-        "key": "idea-why-mirrors-seem-to-reverse-left-and-right",
-        "headline": "Why does a mirror seem to swap left and right?",
-        "description": "Raise one hand, then compare a reflection with physically turning around. The difference explains the apparent swap.",
-        "hook": "Raise your right hand: the image moves on the same side of the room.",
-        "rankReason": "First: the reader can test the puzzle immediately and leave able to predict which direction a flat mirror reverses. OpenStax ray geometry and UNSW demonstrations support a reflection-versus-rotation comparison. Prefer this direct, small observation to the aircraft history burden and the shadow calculation; the central insight is distinct from recent cat/bicycle mechanics and butterfly/rainbow optics.",
-        "relevance": "Evergreen optics and spatial reasoning; no time-sensitive premise.",
+        "key": "idea-how-eratosthenes-measured-earth",
+        "headline": "How can a shadow tell you the size of Earth?",
+        "description": "Follow Eratosthenes' idea: use a shadow angle and the distance between two places to scale up to the whole planet.",
+        "hook": "A small shadow can reveal a distance far too large to walk.",
+        "rankReason": "First: one visible angle leads to a whole-planet measurement through a simple fraction. It best fits a quick core answer and one compact geometric figure, with the historical reconstruction in optional depth. NOAA supports the angle-to-circle method; the scholarly account supplies the later-source and unit limits. Do not copy inconsistent modern-unit or precision claims from popular summaries.",
+        "relevance": "Evergreen geometry and measurement; no anniversary, seasonal experiment or current-news premise. Proposed first place remains subject to reviewed Sunday merge.",
         "evidenceUrls": [
-          "https://openstax.org/books/university-physics-volume-3/pages/2-1-images-formed-by-plane-mirrors",
-          "https://animations.physics.unsw.edu.au/jw/light/mirrors-and-images.htm"
+          "https://www.noaa.gov/jetstream/global/learning-lesson-shadow-knows-i",
+          "https://mathshistory.st-andrews.ac.uk/DSB/Eratosthenes.pdf"
         ]
       },
       {
@@ -1445,7 +1445,7 @@
         "headline": "Why aircraft windows have rounded corners",
         "description": "Connect a familiar window shape to stress around an opening and repeated cabin-pressure loading.",
         "hook": "A small change in shape can change where stress builds up.",
-        "rankReason": "Second: a familiar window invites a worthwhile engineering explanation of stress concentration and repeated loading. FAA directly supports the distinction between the tank-test escape-hatch failure and the Elba ADF aperture fracture. More qualification and technical visual work than the mirror comparison; avoid a square-passenger-windows-alone accident story.",
+        "rankReason": "Second: a familiar cabin-window shape rewards a concrete explanation of concentrated stress and repeated loading. FAA distinguishes the test escape-hatch failure from the Elba ADF-aperture fracture. More engineering/history qualification than the shadow fraction. Legacy transfer page could not be retrieved today; retrieve and compare it before any future import draft.",
         "relevance": "Evergreen engineering; no accident news hook or safety advice.",
         "evidenceUrls": [
           "https://www.faa.gov/sites/faa.gov/files/2022-10/G-ALYP_Report_0.pdf",
@@ -1453,45 +1453,11 @@
         ]
       },
       {
-        "key": "idea-how-eratosthenes-measured-earth",
-        "headline": "How did Eratosthenes measure Earth with shadows?",
-        "description": "Use two locations, one shadow angle and a distance to reconstruct an estimate of Earth’s size.",
-        "hook": "A small fraction of a circle can give the size of the whole planet.",
-        "rankReason": "Third: a small shadow angle leading to a planetary circumference is worth retelling. The accessible scholarly account identifies Cleomedes as the later ancient source and explains the angle fraction and distance. The geometry is feasible, but historical reconstruction, alignment assumptions and uncertain stade length require care; do not promise exact modern accuracy.",
-        "relevance": "Evergreen; no current news or measured reader demand claim.",
-        "evidenceUrls": [
-          "https://mathshistory.st-andrews.ac.uk/DSB/Eratosthenes.pdf"
-        ]
-      },
-      {
-        "key": "idea-why-a-wet-towel-looks-darker",
-        "headline": "Why does a wet towel look darker?",
-        "description": "Use a familiar observation to ask how wet fibres change the light reaching your eyes.",
-        "hook": "The same towel can look like two different colours.",
-        "rankReason": "Fourth, behind Eratosthenes: highly immediate observation and before/after visual, but the conditional optical mechanisms still need fabric-specific corroboration before drafting. Keep the idea available rather than treating the earlier generic wet-surface paper as a complete towel explanation.",
-        "relevance": "Evergreen; no current news or measured reader demand claim.",
-        "evidenceUrls": [
-          "https://www.wgtn.ac.nz/scps/about/staff/pdf/darkerwhenwet.pdf"
-        ]
-      },
-      {
-        "key": "idea-why-the-sky-is-not-violet",
-        "headline": "If violet scatters more, why is the sky blue?",
-        "description": "Follow the light in a patch of sky from scattering in the air to colour perception.",
-        "hook": "The light that scatters most is only part of the colour you see.",
-        "rankReason": "A good reversal of a familiar explanation, but needs multiple causes kept separate and is near recent optics coverage. NASA supports the scattering and visual-sensitivity premises.",
-        "relevance": "Evergreen; no current news or measured reader demand claim.",
-        "evidenceUrls": [
-          "https://science.nasa.gov/ems/03_behaviors/",
-          "https://science.nasa.gov/ems/09_visiblelight/"
-        ]
-      },
-      {
         "key": "legacy-roman-concrete",
         "headline": "How can some concrete seal its own cracks?",
         "description": "Follow water entering a crack and reacting with lime-rich material in the studied mixtures.",
         "hook": "The crack can provide the route for its own repair.",
-        "rankReason": "Strong material cross-section and surprising payoff; retain the existing import. Claims must remain limited to the reported specimens and tested mixtures, with no claim that every Roman structure repairs itself.",
+        "rankReason": "Third: a crack that admits water and then fills is a strong material cross-section story. The 2023 primary-paper repository supports lime-rich clasts and tested modern mixtures, not universal Roman self-repair. Full-paper access was intermittent and the legacy page unavailable today; complete transfer/source checks before drafting. Do not merge this with ordinary concrete hydration or present old research as news.",
         "relevance": "Evergreen research explanation; original 2023 work is not fresh news.",
         "evidenceUrls": [
           "https://dspace.mit.edu/entities/publication/d114c164-bdc9-4faf-8cd2-bb5075acfc0e"
@@ -1529,9 +1495,41 @@
         "headline": "Why two USB-C cables can charge the same phone differently",
         "description": "Separate the connector shape from negotiated power and cable capabilities, without recommending products or promising model-specific charging speeds.",
         "hook": "Identical-looking plugs do not promise identical capabilities.",
-        "rankReason": "Useful everyday misunderstanding with a negotiation-flow figure; requires current official standards evidence before writing.",
+        "rankReason": "Seventh: a practical mismatch between identical-looking plugs and cable capabilities. A simple negotiated-power example is teachable, but current official standards and exact wording must be checked before drafting; no product claims.",
         "relevance": "Evergreen mechanism, but standards details need a fresh check; no current product claims verified at ideation.",
         "evidenceUrls": []
+      },
+      {
+        "key": "legacy-simpsons-paradox",
+        "headline": "How can every group improve while the total gets worse?",
+        "description": "Compare two small groups, then change how much each contributes to the combined result.",
+        "hook": "The groups can tell one story while the weighted total tells another.",
+        "rankReason": "Eighth: a useful prediction from a small, internally checked numerical example, distinct from the other shortlist mechanisms. Keep the changing group weights visible; avoid a medical, hiring or current-policy claim. This is an evergreen editorial pitch, not a completed source audit or transfer.",
+        "relevance": "Evergreen statistics; a future import needs the original-page comparison and suitable teaching sources before drafting.",
+        "evidenceUrls": []
+      },
+      {
+        "key": "idea-why-the-sky-is-not-violet",
+        "headline": "If violet scatters more, why is the sky blue?",
+        "description": "Follow the light in a patch of sky from scattering in the air to colour perception.",
+        "hook": "The light that scatters most is only part of the colour you see.",
+        "rankReason": "Ninth: a worthwhile reversal of a familiar explanation, but it needs scattering and perception separated and is close to butterfly/rainbow optics. Retain the pitch; no new source audit or novelty claim.",
+        "relevance": "Evergreen; no current news or measured reader demand claim.",
+        "evidenceUrls": [
+          "https://science.nasa.gov/ems/03_behaviors/",
+          "https://science.nasa.gov/ems/09_visiblelight/"
+        ]
+      },
+      {
+        "key": "idea-why-a-wet-towel-looks-darker",
+        "headline": "Why does a wet towel look darker?",
+        "description": "Use a familiar observation to ask how wet fibres change the light reaching your eyes.",
+        "hook": "The same towel can look like two different colours.",
+        "rankReason": "Tenth: the observation is immediate, but fabric-specific support still needs corroboration. Do not treat a generic wet-surface model as a complete towel explanation; lower placement reflects evidence readiness, not lack of appeal.",
+        "relevance": "Evergreen; no current news or measured reader demand claim.",
+        "evidenceUrls": [
+          "https://www.wgtn.ac.nz/scps/about/staff/pdf/darkerwhenwet.pdf"
+        ]
       }
     ]
   }
