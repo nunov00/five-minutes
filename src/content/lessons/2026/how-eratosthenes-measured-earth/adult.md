@@ -23,27 +23,27 @@ figures:
   role: explanation
   figure:
     type: image
-    src: /lesson-media/how-eratosthenes-measured-earth-vangles1.webp
-    width: 1000
-    height: 660
+    src: /lesson-media/how-eratosthenes-measured-earth-vangles2.webp
+    width: 900
+    height: 610
     afterParagraph: 4
     alt: Parallel sunlight meets two sticks pointing away from Earth's centre. One has no shadow. At the other, the angle marked A matches angle A at the centre.
-    caption: Both gold arcs marked A show the same angle. Sticks and angles are enlarged to reveal the geometry; this is not to scale.[^2]
-    description: The circle is a section through Earth and the two towns. The sticks extend the lines from the centre to each town. Sunlight runs parallel to the shadowless stick. That makes the angle between the other stick and the sunlight equal to the angle between the two radial lines. The dark surface arc is the other stick's shadow. The highlighted angle is larger than the historical one-fiftieth example.
+    caption: Both orange arcs marked A show the same angle. Sticks and angles are enlarged to reveal the geometry; this is not to scale.[^2]
+    description: The cropped circle shows the upper part of a section through Earth and the two towns. The sticks extend the lines from the centre to each town. Sunlight runs parallel to the shadowless stick. That makes the angle between the other stick and the sunlight equal to the angle between the two radial lines. The blue arc on the surface is the other stick's shadow; its tip lies on the ray passing through the stick's top. The highlighted angle is larger than the historical one-fiftieth example.
 ---
-Imagine two towns on the same north–south line. At noon on the same day, an upright stick casts a shadow in one town but none in the other. If you knew the distance between them, you could use that difference to estimate the size of Earth.[^1]
+Imagine two towns, one directly north of the other. At noon on the same day, an upright stick casts a shadow in one town but none in the other. If you knew the distance between them, you could use that difference to estimate the size of Earth.[^1]
 
 The shadow gives you an angle. The Sun is so far away compared with Earth that its rays reach both towns in almost the same direction. That angle reveals what fraction of the way around the planet separates the towns.[^2]
 
-## From a shadow to a slice
+## From a shadow to Earth's centre
 
-Both upright sticks point away from Earth's centre. One lines up with the sunlight; the other points a different way because the ground curves between them.[^2]
+In the town with a shadow, picture a straight line from the stick's top to the shadow's tip. Sunlight follows that line. Measure the angle between the line and the stick—the top orange A in the picture.[^2]
 
-The sunlight is parallel to the shadowless stick. So the angle between the sunlight and the other stick measures the turn between the sticks. Extend them down to Earth's centre and the same turn appears there—the two gold arcs in the picture.[^2]
+Imagine pushing both sticks straight down through Earth: their lines meet at the centre. The shadowless stick lines up with the sunlight. Move that direction to the other town without tilting it, and the sunlight still points the same way. So the angle you measured between stick and light also appears between the sticks' lines at the centre—the lower orange A.[^2]
 
-Suppose the angle is one-fiftieth of a full turn. The surface distance between the towns then covers one-fiftieth of Earth's **circumference**—the distance all the way round. Multiply the distance by 50 to get the whole.[^1]
+Suppose the angle is one-fiftieth of a full circle. The surface distance between the towns then covers one-fiftieth of Earth's **circumference**—the distance all the way round. Multiply the distance by 50 to get the whole.[^1]
 
-For an easy numerical example, imagine the towns are 800 kilometres apart. Fifty copies of that distance give 40,000 kilometres. These are illustrative numbers, not a claim about the exact ancient measurements.
+For easy, illustrative numbers, put the towns 800 kilometres apart. Fifty copies of that distance give 40,000 kilometres.
 
 Your measuring route need not reach around the planet. It only has to cover a known fraction of it.
 
