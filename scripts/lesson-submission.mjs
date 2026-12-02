@@ -1,4 +1,4 @@
-import { weeklyCycle, weeklyLessonBranch } from './weekly-cycle.mjs';
+import { rollingCycle, weeklyCycle, weeklyLessonBranch } from './weekly-cycle.mjs';
 import { lessonVisuals } from '../src/lib/figures/collection.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, lstatSync } from 'node:fs';
@@ -116,7 +116,10 @@ export function prepareLessonSubmission({ cwd = process.cwd(), base, now = new D
   const metadataDoc = parseDocument(blob(metadataPath).text, { schema: 'core', uniqueKeys: true });
   if (metadataDoc.errors.length || metadataDoc.warnings.length) fail('Invalid lesson metadata.');
   const metadata = metadataDoc.toJS({ maxAliasCount: 0 });
-  if (weekly !== undefined && (retry || weekly !== weeklyCycle(now).sunday)) fail('Weekly preparation requires the current Sunday cycle and cannot use daily retry.');
+  if (weekly?.startsWith('rolling-')) {
+    rollingCycle(weekly.slice(8), now);
+    if (retry) fail('Rolling preparation cannot use daily retry.');
+  } else if (weekly !== undefined && (retry || weekly !== weeklyCycle(now).sunday)) fail('Weekly preparation requires the current Sunday cycle and cannot use daily retry.');
   const ordinaryBranch = weekly === undefined ? lessonBranchName(metadata?.slug) : weeklyLessonBranch(weekly, metadata?.slug);
   const refs = text('for-each-ref', '--format=%(refname) %(objectname)', 'refs/heads', 'refs/remotes/origin').split('\n');
   const owners = refs.filter(row => row.startsWith(`refs/heads/${ordinaryBranch} `) || row.startsWith(`refs/remotes/origin/${ordinaryBranch} `));
@@ -193,7 +196,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       }
       result = prepareLessonSubmission({ base: value, cwd, retry, weekly });
     } else if (command === 'checks' && options.length === 2) result = assessPublicationChecks(value, JSON.parse(readFileSync(options[0], 'utf8')), JSON.parse(readFileSync(options[1], 'utf8')));
-    else fail('Usage: lesson-submission.mjs prepare <main-SHA> [--repo <candidate-checkout>] [--retry | --weekly <Sunday-date>] | checks <head-SHA> <complete-check-runs.json> <workflow-runs.json>');
+    else fail('Usage: lesson-submission.mjs prepare <main-SHA> [--repo <candidate-checkout>] [--retry | --weekly <Sunday-date|rolling-YYYY-MM-DD>] | checks <head-SHA> <complete-check-runs.json> <workflow-runs.json>');
     console.log(JSON.stringify(result, null, 2));
     if (result.readyForReview === false) process.exitCode = 1;
   } catch (error) {

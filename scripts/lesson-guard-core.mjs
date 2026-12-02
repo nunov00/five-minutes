@@ -4,7 +4,7 @@ import { validateCitations, validatePresentationCitations } from '../src/lib/con
 import { isValidTimestamp } from './publication-time.mjs';
 import { BACKLOG_PATH, parseBacklog, verifyBacklogCompletion } from './editorial-backlog.mjs';
 import { parseDocument } from 'yaml';
-import { weeklyCycle, weeklyLessonBranch, weeklyRemainingPipeline } from './weekly-cycle.mjs';
+import { rollingCycle, weeklyCycle, weeklyLessonBranch, weeklyRemainingPipeline } from './weekly-cycle.mjs';
 import { TOOLKIT_TYPES, validateToolkitData } from '../src/lib/figures/toolkit-contract.mjs';
 import { LOCAL_RASTER_PATH, RASTER_LIMITS, validateRasterBytes } from '../src/lib/figures/raster.mjs';
 import { validateImageRights } from '../src/lib/figures/image-rights.mjs';
@@ -226,11 +226,15 @@ export function evaluateLessonPullRequest(input) {
   const labelSignal = pr.labels.includes('editorial-review-requested');
   if (!branchSignal && !labelSignal) return { applicable: false, message: 'Not an automated lesson candidate.' };
 
+  const rolling = pr.headRef.startsWith('weekly-lesson/rolling-');
   const branch = weeklySignal
-    ? /^weekly-lesson\/(\d{4}-\d{2}-\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pr.headRef)
+    ? /^weekly-lesson\/(?:rolling-)?(\d{4}-\d{2}-\d{2})\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pr.headRef)
     : /^lesson\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(pr.headRef);
   let cycle;
-  if (weeklySignal) {
+  if (rolling) {
+    if (!branch) fail('Malformed rolling candidate branch.');
+    cycle = rollingCycle(branch[1], now);
+  } else if (weeklySignal) {
     try { cycle = weeklyCycle(now); } catch { fail('Invalid weekly run time.'); }
     if (!branch || branch[1] !== cycle.sunday || !['writing','publication'].includes(cycle.stage)) fail('Weekly candidate must belong to this Sunday–Friday cycle and run Monday–Friday.');
   }
@@ -278,7 +282,7 @@ export function evaluateLessonPullRequest(input) {
   const year = [...years][0];
   const slug = [...slugs][0];
   const matchesBranch = weeklySignal
-    ? pr.headRef === weeklyLessonBranch(cycle.sunday, slug)
+    ? pr.headRef === weeklyLessonBranch(rolling ? `rolling-${cycle.selection}` : cycle.sunday, slug)
     : pr.headRef === lessonBranchName(slug) || (renewal && pr.headRef === lessonBranchName(slug, zurichDate(new Date(now))));
   if (!matchesBranch) fail('Branch, directory and lesson slug must match (or use the current-day backlog retry suffix).');
 
@@ -312,11 +316,11 @@ export function evaluateLessonPullRequest(input) {
     const pipeline=parseBacklog(headBacklogText).pipeline;
     if (weeklySignal) {
       const base = parseBacklog(input.baseBacklogText), head = parseBacklog(headBacklogText);
-      if (!base.pipeline || weeklyCycle(base.pipeline.assessedAt).day !== cycle.sunday || Date.parse(base.pipeline.assessedAt) > Date.parse(now)) fail('Weekly candidate requires this Sunday’s trusted-main selection.');
+      if (!base.pipeline || weeklyCycle(base.pipeline.assessedAt).day !== (rolling ? cycle.selection : cycle.sunday) || Date.parse(base.pipeline.assessedAt) > Date.parse(now)) fail(rolling ? 'Rolling candidate requires the matching trusted-main selection.' : 'Weekly candidate requires this Sunday’s trusted-main selection.');
       const expected = structuredClone(base);
       Object.assign(expected.entries.find(e => e.key === selected.key), { state: 'complete', completedAt: metadata.revisedAt ?? metadata.publishedAt, destinationId: metadata.id, destinationSlug: metadata.slug });
-      expected.pipeline = weeklyRemainingPipeline(base.pipeline);
-      if (JSON.stringify(expected) !== JSON.stringify(head)) fail('Weekly candidate may only complete Sunday’s selection and remove its ranked brief.');
+      expected.pipeline = weeklyRemainingPipeline(base.pipeline, rolling);
+      if (JSON.stringify(expected) !== JSON.stringify(head)) fail('Candidate may only complete the reviewed selection and remove its ranked brief.');
     }
     if(!weeklySignal && pipeline && (zurichDate(new Date(pipeline.assessedAt))!==zurichDate(new Date(now)) || Date.parse(pipeline.assessedAt)>Date.parse(now))) fail('Pipeline assessment must be from this run day, not the future.');
     if (selected.kind !== 'new' && !isValidTimestamp(metadata.revisedAt)) fail('Renewed lessons require revisedAt.');
@@ -336,8 +340,10 @@ export function evaluateLessonPullRequest(input) {
   const nowDate = new Date(now);
   if (!Number.isFinite(publishedAt.valueOf()) || !Number.isFinite(nowDate.valueOf())) fail('Publication time is invalid.');
   const publicationDate = zurichDate(publishedAt);
-  if (weeklySignal && !renewal) fail('Weekly candidate must complete the trusted Sunday selection.');
-  if (weeklySignal ? publicationDate !== cycle.friday : publicationDate !== zurichDate(nowDate)) fail(weeklySignal ? 'Weekly release date must be this cycle’s Friday.' : 'Publication date must be the current Europe/Zurich date.');
+  if (weeklySignal && !renewal) fail('Candidate must complete the trusted selection.');
+  if (rolling) {
+    if (publicationDate < cycle.selection) fail('Release cannot precede selection.');
+  } else if (weeklySignal ? publicationDate !== cycle.friday : publicationDate !== zurichDate(nowDate)) fail(weeklySignal ? 'Weekly release date must be this cycle’s Friday.' : 'Publication date must be the current Europe/Zurich date.');
   if (!(revision ? zurichDate(new Date(metadata.publishedAt)) : publicationDate).startsWith(`${year}-`)) fail('Lesson directory year must match publishedAt in Europe/Zurich.');
 
   const presentations=[parseFrontmatter(adultText,'adult.md',ADULT_KEYS)];

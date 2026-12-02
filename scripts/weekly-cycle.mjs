@@ -12,16 +12,33 @@ export function weeklyCycle(now) {
     stage: weekday === 0 ? 'selection' : weekday < 5 ? 'writing' : weekday === 5 ? 'publication' : 'idle' };
 }
 
+// Date-only subtraction counts local calendar days across clock changes.
+export function rollingCycle(selection, now) {
+  const day = weeklyCycle(now).day;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(selection) || selection < '2026-12-05'
+    || weeklyCycle(selection + 'T12:00:00Z').day !== selection || selection > day) {
+    throw new Error('Invalid rolling selection date.');
+  }
+  return { selection, day, age: (Date.parse(day) - Date.parse(selection)) / 86400000 + 1 };
+}
+
 export function weeklyLessonBranch(cycle, slug) {
+  if (typeof cycle === 'string' && cycle.startsWith('rolling-')) {
+    const selection = cycle.slice(8);
+    rollingCycle(selection, selection + 'T12:00:00Z');
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug ?? '')) throw new Error('Invalid lesson slug.');
+    return `weekly-lesson/${cycle}/${slug}`;
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(cycle ?? '') || weeklyCycle(`${cycle}T12:00:00Z`).sunday !== cycle
     || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug ?? '')) throw new Error('Invalid weekly cycle or slug.');
   return `weekly-lesson/${cycle}/${slug}`;
 }
 
 export const WEEKLY_SHORTFALL = 'Weekly completion removed the selected idea; Sunday will reassess the shortlist.';
-export function weeklyRemainingPipeline(pipeline) {
+export function weeklyRemainingPipeline(pipeline, rolling = false) {
   const next = structuredClone(pipeline);
   next.ranking.shift();
-  if (next.ranking.length < 10 && next.shortfall === undefined) next.shortfall = WEEKLY_SHORTFALL;
+  if (next.ranking.length < 10 && next.shortfall === undefined) next.shortfall = rolling
+    ? 'The next selection run will reassess the remaining topics.' : WEEKLY_SHORTFALL;
   return next;
 }

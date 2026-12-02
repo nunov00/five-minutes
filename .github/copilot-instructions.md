@@ -1,5 +1,7 @@
 # Copilot review guidance — Five Minutes
 
+**Next-cycle amendment (2 December 2026).** The [rolling publication contract](../docs/automation/rolling-publication.md) takes effect after a completed weekly cycle and recorded task handover on #210. It governs only new rolling selections. Finish the active weekly candidate under its existing contract.
+
 22 October 2026 single-version direction: [ADR-0013](../docs/adr/0013-single-lesson-version.md) supersedes all earlier Adult/Teen requirements. Publish and review one lesson from `lesson.yaml` and `adult.md`; retired `teen.md` sources are inert archive material. All non-edition safeguards remain.
 
 
