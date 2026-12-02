@@ -146,11 +146,27 @@ describe('rolling publication after the weekly handover', () => {
   }
 
   it('publishes the reviewed lesson on Saturday and preserves its selection identity', () => {
-    expect(assessWeeklyPublication(rollingPublication())).toMatchObject({eligible: true, cycle: '2026-12-10'});
+    expect(assessWeeklyPublication(rollingPublication())).toMatchObject({eligible: true, cycle: '2026-12-10', cycleDay: 3});
   });
 
   it('keeps the original cycle out of the rolling path', () => {
     expect(() => weeklyLessonBranch('rolling-2026-11-29', 'why-shadows-change')).toThrow();
+  });
+
+  it('rejects pre-handover and selection-day branches in the guard', () => {
+    const input = rollingPublication().guardInput;
+    input.pr.headRef = input.pr.headRef.replace('2026-12-10', '2026-12-04');
+    expect(() => evaluateLessonPullRequest(input)).toThrow(/Invalid rolling selection date/);
+    input.pr.headRef = input.pr.headRef.replace('2026-12-04', '2026-12-12');
+    expect(() => evaluateLessonPullRequest(input)).toThrow(/after selection day/);
+  });
+
+  it('rejects a release timestamp before the selected topic', () => {
+    const input = rollingPublication().guardInput;
+    for (const blob of Object.values(input.blobs)) {
+      blob.text = blob.text.replaceAll('2026-12-12', '2026-12-09');
+    }
+    expect(() => evaluateLessonPullRequest(input)).toThrow(/Release cannot precede selection/);
   });
 
   it('rejects an unreviewed release date or a different selection', () => {
@@ -158,6 +174,6 @@ describe('rolling publication after the weekly handover', () => {
     input.guardInput.now = input.now = '2026-12-13T08:00:00Z';
     expect(() => assessWeeklyPublication(input)).toThrow(/publication day/);
     input.guardInput.pr.headRef = weeklyLessonBranch('rolling-2026-12-11', 'why-shadows-change');
-    expect(() => evaluateLessonPullRequest(input.guardInput)).toThrow(/selection/);
+    expect(() => evaluateLessonPullRequest(input.guardInput)).toThrow(/matching trusted-main selection/);
   });
 });

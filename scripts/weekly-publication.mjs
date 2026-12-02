@@ -37,7 +37,7 @@ export function assessWeeklyPublication(input) {
   const branchCycle = guardInput?.pr?.headRef?.split('/')[1];
   const rolling = branchCycle?.startsWith('rolling-');
   const selection = rolling ? branchCycle.slice(8) : cycle.sunday;
-  if (rolling) rollingCycle(selection, now);
+  const rollingAge = rolling ? rollingCycle(selection, now).age : undefined;
   if (!rolling && cycle.stage !== 'publication') fail('Weekly publication is Friday only in Europe/Zurich.');
   if (paused !== false || enabled !== true || published !== false) fail('Pause, task or publication-slot state is unsafe or uncertain.');
   if (!guardInput || guardInput.now !== now || !guardInput.pr?.headRef?.startsWith(`weekly-lesson/${rolling ? branchCycle : cycle.sunday}/`)) fail('Supply a fresh current-cycle guard snapshot.');
@@ -77,7 +77,7 @@ export function assessWeeklyPublication(input) {
       && assessPublicationChecks(head, [check], workflowRuns).checks.find(c => c.name === name)?.state === 'success');
     if (!precedingSuccess) fail('Author and Claude must assess after verified successful completion of all four exact-head checks.');
   }
-  return { eligible: true, cycle: selection, head, slug: guarded.slug,
+  return { eligible: true, cycle: selection, ...(rolling ? { cycleDay: rollingAge } : {}), head, slug: guarded.slug,
     expectedHeadSha: head, caveat: 'Recheck live main/head, pause, slot, unresolved feedback and provenance immediately before guarded merge; verify deployment afterwards.' };
 }
 

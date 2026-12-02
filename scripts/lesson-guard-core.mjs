@@ -233,7 +233,8 @@ export function evaluateLessonPullRequest(input) {
   let cycle;
   if (rolling) {
     if (!branch) fail('Malformed rolling candidate branch.');
-    cycle = rollingCycle(branch[1], now);
+    try { cycle = rollingCycle(branch[1], now); } catch { fail('Invalid rolling selection date.'); }
+    if (cycle.age === 1) fail('Rolling writing begins after selection day.');
   } else if (weeklySignal) {
     try { cycle = weeklyCycle(now); } catch { fail('Invalid weekly run time.'); }
     if (!branch || branch[1] !== cycle.sunday || !['writing','publication'].includes(cycle.stage)) fail('Weekly candidate must belong to this Sunday–Friday cycle and run Monday–Friday.');
