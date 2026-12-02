@@ -16,14 +16,14 @@ sources:
 - title: 'NOAA, Learning Lesson: The Shadow Knows I (undated)'
   url: https://www.noaa.gov/jetstream/global/learning-lesson-shadow-knows-i
   publisher: National Oceanic and Atmospheric Administration
-  accessedAt: '2026-12-01'
+  accessedAt: '2026-12-02'
   note: Fast Facts supports the geometric shadow-angle/central-angle and fraction-to-whole method. Its historical
     accuracy wording and conversion of stadia into modern units are not used. The 800 km example in this lesson
     is explicitly illustrative.
 - title: D. R. Dicks, Eratosthenes, Complete Dictionary of Scientific Biography (2008 edition)
   url: https://mathshistory.st-andrews.ac.uk/DSB/Eratosthenes.pdf
   publisher: Charles Scribner's Sons; copy hosted by the University of St Andrews
-  accessedAt: '2026-12-01'
+  accessedAt: '2026-12-02'
   note: Pages 2–3 of the PDF explain nearly parallel sunlight, radial uprights and equal angles, and identify the
     later Cleomedes account. Historical figures and modern-unit conversions differ between accounts; no numerical
     accuracy claim is made. Secondary scholarly history, not a surviving work by Eratosthenes.
@@ -36,11 +36,11 @@ imageRights:
     pre-dispatch ledger #210 comment7272583089. Source PNG exec-4618cf60-10a1-4772-b5e6-34fa0599ba95.png. Conceptual
     modern still life, not an ancient scene or a measured experiment. RGB WebP with metadata stripped. SHA-256 f7cc76c3b7ad85d4e24158645f7efdcd8a5a9dcd9a346b2c3795f99a5847afbe'
   sourceUrl: https://openai.com/policies/eu-terms-of-use/
-- src: /lesson-media/how-eratosthenes-measured-earth-vangles2.webp
+- src: /lesson-media/how-eratosthenes-measured-earth-vangles3.webp
   origin: original-code
   creator: Five Minutes, OpenAI-assisted original diagram
   licence: Original project artwork; no third-party figure copied.
-  evidence: 'Original deterministic geometry redrawn 1 December 2026 under #210 reservation7304977302 after Claude7281046005 finding C. Cropped upper Earth section; radial uprights, parallel rays and equal enlarged35-degree angles. Blue shadow is the exact ray-circle intersection. No source figure copied; no image-generation request. RGB WebP with metadata stripped. SHA-256 0258bd420172dccd0a94d8b771dfe1875ccdd660b6870e6df9269cb84e9ef0bf'
+  evidence: 'Original deterministic geometry redrawn 2 December 2026 under #210 reservation7338906303 after Claude7313878906 finding G. Same cropped Earth section, radial sticks, parallel rays, equal enlarged35-degree arcs and exact ray-circle shadow endpoint as version2; lower A label moved clear of radial line. No source figure copied or image-generation request. RGB WebP with metadata stripped. SHA-256 49ce68390a30495cfe235b6c1189691cb5d0575edcd1103a8390a132ab786a5c'
 provenance:
   createdAt: '2026-11-30T08:14:55.217Z'
   createdBy:

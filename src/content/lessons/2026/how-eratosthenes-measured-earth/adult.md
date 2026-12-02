@@ -23,10 +23,10 @@ figures:
   role: explanation
   figure:
     type: image
-    src: /lesson-media/how-eratosthenes-measured-earth-vangles2.webp
+    src: /lesson-media/how-eratosthenes-measured-earth-vangles3.webp
     width: 900
     height: 610
-    afterParagraph: 4
+    afterParagraph: 3
     alt: Parallel sunlight meets two sticks pointing away from Earth's centre. One has no shadow. At the other, the angle marked A matches angle A at the centre.
     caption: Both orange arcs marked A show the same angle. Sticks and angles are enlarged to reveal the geometry; this is not to scale.[^2]
     description: The cropped circle shows the upper part of a section through Earth and the two towns. The sticks extend the lines from the centre to each town. Sunlight runs parallel to the shadowless stick. That makes the angle between the other stick and the sunlight equal to the angle between the two radial lines. The blue arc on the surface is the other stick's shadow; its tip lies on the ray passing through the stick's top. The highlighted angle is larger than the historical one-fiftieth example.
@@ -39,7 +39,7 @@ The shadow gives you an angle. The Sun is so far away compared with Earth that i
 
 In the town with a shadow, picture a straight line from the stick's top to the shadow's tip. Sunlight follows that line. Measure the angle between the line and the stick—the top orange A in the picture.[^2]
 
-Imagine pushing both sticks straight down through Earth: their lines meet at the centre. The shadowless stick lines up with the sunlight. Move that direction to the other town without tilting it, and the sunlight still points the same way. So the angle you measured between stick and light also appears between the sticks' lines at the centre—the lower orange A.[^2]
+Imagine pushing both sticks straight down through Earth: their lines meet at the centre. The line through the shadowless stick is parallel to the sunlight passing the other stick. The other stick's straight line crosses both parallel lines. It crosses them at the same angle—the two orange marks labelled A.[^2]
 
 Suppose the angle is one-fiftieth of a full circle. The surface distance between the towns then covers one-fiftieth of Earth's **circumference**—the distance all the way round. Multiply the distance by 50 to get the whole.[^1]
 
