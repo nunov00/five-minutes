@@ -1,5 +1,7 @@
 # ADR-0015: Weekly production with a dual quality gate
 
+**Next-cycle amendment (2 December 2026).** The [rolling publication contract](../automation/rolling-publication.md) takes effect after a completed weekly cycle and recorded task handover on #210. It governs only new rolling selections. Finish the active weekly candidate under its existing contract.
+
 Status: Owner-approved direction, 30 October 2026; implementation and activation require GOVERNANCE section 9 review. Activation record: [#210](https://github.com/nunov00/five-minutes/issues/210).
 
 ## Decision
