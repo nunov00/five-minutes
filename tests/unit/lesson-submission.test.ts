@@ -12,13 +12,13 @@ afterEach(() => repos.splice(0).forEach(path => rmSync(path, { recursive: true, 
 const slug = 'why-shadows-change';
 const id = '12345678-1234-4234-9234-123456789abc';
 const now = '2026-10-05T06:00:00+02:00';
-function candidate(branch = `lesson/${slug}`, weekly = false) {
+function candidate(branch = `lesson/${slug}`, weekly = false, shiftDates = (text: string) => text) {
   const cwd = mkdtempSync(join(tmpdir(), 'lesson-preflight-'));
   repos.push(cwd);
   const git = (...args: string[]) => execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim();
   const put = (path: string, text: string) => {
     mkdirSync(dirname(join(cwd, path)), { recursive: true });
-    writeFileSync(join(cwd, path), text);
+    writeFileSync(join(cwd, path), shiftDates(text));
   };
   git('init', '--initial-branch=main');
   git('config', 'user.name', 'Test');
@@ -50,6 +50,13 @@ describe('initial lesson submission preflight', () => {
     expect(() => prepareLessonSubmission({ ...repo, now, weekly: '2026-09-27' })).toThrow(/current Sunday/);
     expect(() => prepareLessonSubmission({ ...repo, now, weekly: '2026-10-04', retry: true })).toThrow(/daily retry/);
     expect(() => prepareLessonSubmission({ ...repo, now })).toThrow(/Local lesson branch/);
+  });
+  it('prepares a rolling candidate from a real Git checkout', () => {
+    const branch = 'weekly-lesson/rolling-2026-12-10/' + slug;
+    const repo = candidate(branch, true, text => text.replaceAll('2026-10-04', '2026-12-10')
+      .replaceAll('2026-10-05', '2026-12-11').replaceAll('2026-10-09', '2026-12-12'));
+    expect(prepareLessonSubmission({ ...repo, now: '2026-12-11T08:00:00Z', weekly: 'rolling-2026-12-10' }))
+      .toMatchObject({ status: 'PREPARED', branch });
   });
   it('derives the exact branch, validates real Git blobs and leaves all refs unchanged', () => {
     const repo = candidate('draft');

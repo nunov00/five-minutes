@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { GUARD_LIMITS } from './lesson-guard-core.mjs';
 import { RASTER_LIMITS } from '../src/lib/figures/raster.mjs';
-import { weeklyCycle } from './weekly-cycle.mjs';
+import { rollingCycle, weeklyCycle } from './weekly-cycle.mjs';
 import { evaluateLessonPullRequest } from './lesson-guard-core.mjs';
 import { assessPublicationChecks, PUBLICATION_CHECKS } from './lesson-submission.mjs';
 
@@ -34,27 +34,32 @@ export function assessWeeklyPublication(input) {
   const { guardInput, checks, workflowRuns, author, reviewer, rounds, published, paused, enabled, now, prNumber } = input;
   if (!Number.isSafeInteger(prNumber) || prNumber < 1) fail('Require the authenticated candidate PR number.');
   const cycle = weeklyCycle(now);
-  if (cycle.stage !== 'publication') fail('Weekly publication is Friday only in Europe/Zurich.');
+  const branchCycle = guardInput?.pr?.headRef?.split('/')[1];
+  const rolling = branchCycle?.startsWith('rolling-');
+  const selection = rolling ? branchCycle.slice(8) : cycle.sunday;
+  const rollingAge = rolling ? rollingCycle(selection, now).age : undefined;
+  if (!rolling && cycle.stage !== 'publication') fail('Weekly publication is Friday only in Europe/Zurich.');
   if (paused !== false || enabled !== true || published !== false) fail('Pause, task or publication-slot state is unsafe or uncertain.');
-  if (!guardInput || guardInput.now !== now || !guardInput.pr?.headRef?.startsWith(`weekly-lesson/${cycle.sunday}/`)) fail('Supply a fresh current-cycle guard snapshot.');
+  if (!guardInput || guardInput.now !== now || !guardInput.pr?.headRef?.startsWith(`weekly-lesson/${rolling ? branchCycle : cycle.sunday}/`)) fail('Supply a fresh current-cycle guard snapshot.');
   const guarded = evaluateLessonPullRequest(guardInput);
   if (!guarded.applicable) fail('Weekly boundary was not validated.');
-  if (Date.parse(guarded.releaseAt) > Date.parse(now)) fail('Intended Friday release time has not arrived.');
+  if (Date.parse(guarded.releaseAt) > Date.parse(now)) fail('Intended release time has not arrived.');
+  if (rolling && weeklyCycle(guarded.releaseAt).day !== cycle.day) fail('Release date must match the actual Zurich publication day.');
   const head = guardInput.pr.headSha;
   if (!SHA.test(head)) fail('Invalid candidate SHA.');
   const status = assessPublicationChecks(head, checks, workflowRuns);
   if (!status.readyForReview) fail('All four current-head checks and their workflow producers must pass.');
   const latest = PUBLICATION_CHECKS.map(name => checks.filter(c => c.name === name && c.head_sha === head).sort((a,b) => b.id-a.id)[0]);
   if (latest.some(c => !Number.isFinite(Date.parse(c.completed_at)) || Date.parse(c.completed_at) > Date.parse(now))) fail('Check completion timestamps are incomplete or future.');
-  if (!Array.isArray(rounds) || rounds.length < 1 || rounds.length > 4
+  if (!Array.isArray(rounds) || rounds.length < 1 || rounds.length > (rolling ? 10 : 4)
     || rounds.some((r,i) => r.round !== i+1 || !SHA.test(r.head ?? ''))
-    || rounds.at(-1)?.head !== head) fail('Require the reconciled one-to-four-round review ledger, without resets; its last head must be final.');
+    || rounds.at(-1)?.head !== head) fail('Require the reconciled review ledger, without resets; its last head must be final.');
   for (const [record, provider, kind] of [[author,'openai','author-quality'],[reviewer,'anthropic','editorial-review']]) {
     const receipt = record?.receipt;
     if (!Number.isSafeInteger(record?.id) || record.id < 1 || record.authorLogin !== 'nunov00'
       || record.issueNumber !== prNumber || record.updatedAt !== record.createdAt
       || !Number.isFinite(Date.parse(record.createdAt)) || Date.parse(record.createdAt) > Date.parse(now)
-      || weeklyCycle(record.createdAt).sunday !== cycle.sunday
+      || (rolling ? weeklyCycle(record.createdAt).day < selection : weeklyCycle(record.createdAt).sunday !== cycle.sunday)
       || receipt?.kind !== kind || receipt.provider !== provider || receipt.head !== head
       || !Number.isInteger(receipt.lessonQuality) || receipt.lessonQuality < 9 || receipt.lessonQuality > 10
       || !Number.isInteger(receipt.topicAppeal) || receipt.topicAppeal < 1 || receipt.topicAppeal > 10
@@ -72,7 +77,7 @@ export function assessWeeklyPublication(input) {
       && assessPublicationChecks(head, [check], workflowRuns).checks.find(c => c.name === name)?.state === 'success');
     if (!precedingSuccess) fail('Author and Claude must assess after verified successful completion of all four exact-head checks.');
   }
-  return { eligible: true, cycle: cycle.sunday, head, slug: guarded.slug,
+  return { eligible: true, cycle: selection, ...(rolling ? { cycleDay: rollingAge } : {}), head, slug: guarded.slug,
     expectedHeadSha: head, caveat: 'Recheck live main/head, pause, slot, unresolved feedback and provenance immediately before guarded merge; verify deployment afterwards.' };
 }
 
