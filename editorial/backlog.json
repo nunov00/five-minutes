@@ -1414,32 +1414,23 @@
       "kind": "new",
       "slug": "how-eratosthenes-measured-earth",
       "title": "How did Eratosthenes measure Earth with shadows?",
-      "state": "queued",
+      "state": "complete",
       "priority": 200,
       "queuedAt": "2026-11-08T07:13:17.116Z",
       "reason": "Owner topic intake on #210, 1 November 2026. Reconstruct the core angle-and-distance reasoning and its limits.",
       "criteria": [
         "Identify the later ancient account and distinguish documented details from modern reconstruction. Check the place, distance and solar-angle assumptions.",
         "Show how an angle fraction and a distance give a circumference. Avoid an exact modern-unit conversion or accuracy claim without resolving the stade uncertainty."
-      ]
+      ],
+      "completedAt": "2026-12-04T05:00:00+01:00",
+      "destinationId": "b5161057-c932-4e10-9240-3ce0e678b644",
+      "destinationSlug": "how-eratosthenes-measured-earth"
     }
   ],
   "pipeline": {
     "assessedAt": "2026-11-29T07:57:18.002Z",
     "summary": "Sunday 29 November 2026: propose the shadow-to-Earth-size treatment first for a short, complete geometric payoff; aircraft windows second and Roman crack filling third, with their transfer/source access limits explicit. Apply the new teach-quickly, optional-depth and cold-reader requirements to this cycle. Mirror #234 remains backlogged with exhausted review/revision limits; retain its pool record but exclude it from the ready shortlist pending reviewed re-entry and explicit additional authority. All 86 pool records and feedback remain unchanged; no new ideas or completions. Add existing Simpson's paradox as the tenth viable pitch, lower evidence-heavy towel/sky ideas and keep current USB standards verification outstanding. This is editorial judgement, not measured demand or a full source audit. Final selection requires independent review and merge of this queue.",
     "ranking": [
-      {
-        "key": "idea-how-eratosthenes-measured-earth",
-        "headline": "How can a shadow tell you the size of Earth?",
-        "description": "Follow Eratosthenes' idea: use a shadow angle and the distance between two places to scale up to the whole planet.",
-        "hook": "A small shadow can reveal a distance far too large to walk.",
-        "rankReason": "First: one visible angle leads to a whole-planet measurement through a simple fraction. It best fits a quick core answer and one compact geometric figure, with the historical reconstruction in optional depth. NOAA supports the angle-to-circle method; the scholarly account supplies the later-source and unit limits. Do not copy inconsistent modern-unit or precision claims from popular summaries.",
-        "relevance": "Evergreen geometry and measurement; no anniversary, seasonal experiment or current-news premise. Proposed first place remains subject to reviewed Sunday merge.",
-        "evidenceUrls": [
-          "https://www.noaa.gov/jetstream/global/learning-lesson-shadow-knows-i",
-          "https://mathshistory.st-andrews.ac.uk/DSB/Eratosthenes.pdf"
-        ]
-      },
       {
         "key": "legacy-aircraft-pressurisation",
         "headline": "Why aircraft windows have rounded corners",
@@ -1531,6 +1522,7 @@
           "https://www.wgtn.ac.nz/scps/about/staff/pdf/darkerwhenwet.pdf"
         ]
       }
-    ]
+    ],
+    "shortfall": "Weekly completion removed the selected idea; Sunday will reassess the shortlist."
   }
 }
