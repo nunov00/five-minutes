@@ -1428,15 +1428,49 @@
     }
   ],
   "pipeline": {
-    "assessedAt": "2026-11-29T07:57:18.002Z",
-    "summary": "Sunday 29 November 2026: propose the shadow-to-Earth-size treatment first for a short, complete geometric payoff; aircraft windows second and Roman crack filling third, with their transfer/source access limits explicit. Apply the new teach-quickly, optional-depth and cold-reader requirements to this cycle. Mirror #234 remains backlogged with exhausted review/revision limits; retain its pool record but exclude it from the ready shortlist pending reviewed re-entry and explicit additional authority. All 86 pool records and feedback remain unchanged; no new ideas or completions. Add existing Simpson's paradox as the tenth viable pitch, lower evidence-heavy towel/sky ideas and keep current USB standards verification outstanding. This is editorial judgement, not measured demand or a full source audit. Final selection requires independent review and merge of this queue.",
+    "assessedAt": "2026-12-05T07:52:01Z",
+    "summary": "5 December rolling selection. Screened 86 records including 67 queued, reviewed catalogue overlap and retained 10 distinct feasible treatments. No additions. USB-C leads on an everyday one-variable puzzle. Map projection and JPEG revisions offer concrete visual comparisons on existing identities. The mirror carryover remains outside the shortlist; preserve all feedback and original entries. Reader appeal is editorial judgement. Selection waits for reviewed merge.",
     "ranking": [
+      {
+        "key": "idea-why-usb-c-cables-charge-differently",
+        "headline": "Why can two cables with the same USB-C plug charge a laptop differently?",
+        "description": "Keep the charger and laptop fixed. Swap the cable and follow what limits the power they can agree on.",
+        "hook": "If the charger says 100 W, what would a 60 W cable allow?",
+        "rankReason": "First: the cable swap is a familiar puzzle with one variable. A three-part diagram can show the charger offer, cable limit and device request. The cable rating is a ceiling. Compare with a low-demand device where the swap makes no difference.",
+        "relevance": "USB-IF guidance checked on 5 December. Evergreen explanation; no buying advice or device-specific performance promise.",
+        "evidenceUrls": [
+          "https://www.usb.org/usb-charger-pd",
+          "https://usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_jan26_final.pdf"
+        ]
+      },
+      {
+        "key": "lesson-b6fbc2e0-bcad-4ad7-8336-2fed9576e788",
+        "headline": "Why a bigger Greenland on a map does not mean a bigger country",
+        "description": "Show which properties a flat map can preserve and which it must distort, using a concrete projection comparison.",
+        "hook": "The world map quietly changes the apparent size of familiar places.",
+        "rankReason": "Second: show the same patch of Greenland on Mercator and equal-area maps, then ask which can compare land areas. Visually immediate and supported by USGS, though it returns to Earth geometry just after Eratosthenes.",
+        "relevance": "Evergreen; judge recent geography coverage at the next refresh.",
+        "evidenceUrls": [
+          "https://www.usgs.gov/faqs/how-are-different-map-projections-used"
+        ]
+      },
+      {
+        "key": "lesson-5d0eaefd-39c4-404e-9dbb-7e75e88474f6",
+        "headline": "What does a JPEG throw away when you save a photo?",
+        "description": "Enlarge one small light-to-dark edge. Follow how rounding its pattern strengths changes the reconstructed picture.",
+        "hook": "Can you predict where the lost detail will show up?",
+        "rankReason": "Third: repairs a documented comprehension gap in the published lesson. A worked before-and-after patch gives a concrete payoff; the example must bridge pixels to patterns without making readers learn transform notation.",
+        "relevance": "Existing revision on its original identity. Recheck the numerical example against the actual encoding before drafting.",
+        "evidenceUrls": [
+          "https://jpeg.org/jpeg/"
+        ]
+      },
       {
         "key": "legacy-aircraft-pressurisation",
         "headline": "Why aircraft windows have rounded corners",
         "description": "Connect a familiar window shape to stress around an opening and repeated cabin-pressure loading.",
         "hook": "A small change in shape can change where stress builds up.",
-        "rankReason": "Second: a familiar cabin-window shape rewards a concrete explanation of concentrated stress and repeated loading. FAA distinguishes the test escape-hatch failure from the Elba ADF-aperture fracture. More engineering/history qualification than the shadow fraction. Legacy transfer page could not be retrieved today; retrieve and compare it before any future import draft.",
+        "rankReason": "Strong familiar opening and a clear stress-concentration diagram. Claims about Comet failures need careful qualification and the original transfer needs comparison.",
         "relevance": "Evergreen engineering; no accident news hook or safety advice.",
         "evidenceUrls": [
           "https://www.faa.gov/sites/faa.gov/files/2022-10/G-ALYP_Report_0.pdf",
@@ -1448,7 +1482,7 @@
         "headline": "How can some concrete seal its own cracks?",
         "description": "Follow water entering a crack and reacting with lime-rich material in the studied mixtures.",
         "hook": "The crack can provide the route for its own repair.",
-        "rankReason": "Third: a crack that admits water and then fills is a strong material cross-section story. The 2023 primary-paper repository supports lime-rich clasts and tested modern mixtures, not universal Roman self-repair. Full-paper access was intermittent and the legacy page unavailable today; complete transfer/source checks before drafting. Do not merge this with ordinary concrete hydration or present old research as news.",
+        "rankReason": "Water entering a crack offers a clear visual mechanism. Limit the claim to the studied mixtures and inspect the original transfer before drafting.",
         "relevance": "Evergreen research explanation; original 2023 work is not fresh news.",
         "evidenceUrls": [
           "https://dspace.mit.edu/entities/publication/d114c164-bdc9-4faf-8cd2-bb5075acfc0e"
@@ -1464,15 +1498,6 @@
         "evidenceUrls": []
       },
       {
-        "key": "lesson-b6fbc2e0-bcad-4ad7-8336-2fed9576e788",
-        "headline": "Why a bigger Greenland on a map does not mean a bigger country",
-        "description": "Show which properties a flat map can preserve and which it must distort, using a concrete projection comparison.",
-        "hook": "The world map quietly changes the apparent size of familiar places.",
-        "rankReason": "Strong existing revision with visual payoff and a different topic from the preceding technology and physics ideas.",
-        "relevance": "Evergreen; judge recent geography coverage at the next refresh.",
-        "evidenceUrls": []
-      },
-      {
         "key": "lesson-7cd5dca8-857f-49e5-8fd5-16a03658b0b7",
         "headline": "What goes wrong when a useful measure becomes the target?",
         "description": "Follow one concrete example from a useful indicator to changed behaviour that makes the indicator less useful.",
@@ -1482,20 +1507,11 @@
         "evidenceUrls": []
       },
       {
-        "key": "idea-why-usb-c-cables-charge-differently",
-        "headline": "Why two USB-C cables can charge the same phone differently",
-        "description": "Separate the connector shape from negotiated power and cable capabilities, without recommending products or promising model-specific charging speeds.",
-        "hook": "Identical-looking plugs do not promise identical capabilities.",
-        "rankReason": "Seventh: a practical mismatch between identical-looking plugs and cable capabilities. A simple negotiated-power example is teachable, but current official standards and exact wording must be checked before drafting; no product claims.",
-        "relevance": "Evergreen mechanism, but standards details need a fresh check; no current product claims verified at ideation.",
-        "evidenceUrls": []
-      },
-      {
         "key": "legacy-simpsons-paradox",
         "headline": "How can every group improve while the total gets worse?",
         "description": "Compare two small groups, then change how much each contributes to the combined result.",
         "hook": "The groups can tell one story while the weighted total tells another.",
-        "rankReason": "Eighth: a useful prediction from a small, internally checked numerical example, distinct from the other shortlist mechanisms. Keep the changing group weights visible; avoid a medical, hiring or current-policy claim. This is an evergreen editorial pitch, not a completed source audit or transfer.",
+        "rankReason": "A reversal in two small groups makes a compact worked example. Verify the group weights and original import.",
         "relevance": "Evergreen statistics; a future import needs the original-page comparison and suitable teaching sources before drafting.",
         "evidenceUrls": []
       },
@@ -1504,7 +1520,7 @@
         "headline": "If violet scatters more, why is the sky blue?",
         "description": "Follow the light in a patch of sky from scattering in the air to colour perception.",
         "hook": "The light that scatters most is only part of the colour you see.",
-        "rankReason": "Ninth: a worthwhile reversal of a familiar explanation, but it needs scattering and perception separated and is close to butterfly/rainbow optics. Retain the pitch; no new source audit or novelty claim.",
+        "rankReason": "Scattering and perception make a worthwhile puzzle but need two explanations and overlap recent optics coverage.",
         "relevance": "Evergreen; no current news or measured reader demand claim.",
         "evidenceUrls": [
           "https://science.nasa.gov/ems/03_behaviors/",
@@ -1516,13 +1532,12 @@
         "headline": "Why does a wet towel look darker?",
         "description": "Use a familiar observation to ask how wet fibres change the light reaching your eyes.",
         "hook": "The same towel can look like two different colours.",
-        "rankReason": "Tenth: the observation is immediate, but fabric-specific support still needs corroboration. Do not treat a generic wet-surface model as a complete towel explanation; lower placement reflects evidence readiness, not lack of appeal.",
+        "rankReason": "The reader can test the observation immediately. Fabric-specific evidence still needs corroboration.",
         "relevance": "Evergreen; no current news or measured reader demand claim.",
         "evidenceUrls": [
           "https://www.wgtn.ac.nz/scps/about/staff/pdf/darkerwhenwet.pdf"
         ]
       }
-    ],
-    "shortfall": "Weekly completion removed the selected idea; Sunday will reassess the shortlist."
+    ]
   }
 }
