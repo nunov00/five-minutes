@@ -1,0 +1,56 @@
+schemaVersion: 2
+id: 0a0426c1-fa70-4b25-949f-281c1c94f70c
+slug: why-usb-c-cables-charge-differently
+aliases: []
+publishedAt: '2026-12-07T05:00:00+01:00'
+topic: technology
+subtopic: computing
+concepts:
+- usb-c
+- power-delivery
+- electric-current
+related:
+  manual: []
+  exclude: []
+sources:
+- title: USB Charger (USB Power Delivery)
+  url: https://www.usb.org/usb-charger-pd
+  publisher: USB Implementers Forum
+  accessedAt: '2026-12-06'
+  note: 'Power Delivery overview: 100 W at 20 V with 5 A cables and devices taking
+    the power they require.'
+- title: USB Type-C Functional Test Specification, charger with USB Type-C receptacle
+  url: https://www.usb.org/sites/default/files/USB%20Type%20C%20Functional%20Test%20Specification%202021%2005%2020.pdf
+  publisher: USB Implementers Forum
+  accessedAt: '2026-12-06'
+  note: 'Requirement 4.8.1.1 #3: above 3 A the charger must discover the detachable
+    cable’s current capability and limit its advertisement accordingly.'
+- title: An Engineer’s Guide to USB Type-C
+  url: https://www.ti.com/lit/eb/slyy228/slyy228.pdf
+  publisher: Texas Instruments
+  accessedAt: '2026-12-06'
+  note: PDF pages 18 and 57 describe communication with the electronic marker and
+    its role in identifying cable capability above 3 A.
+- title: TPS257xx/TPS267xx Autonegotiate Sink Configuration
+  url: https://www.ti.com/lit/an/sdaa265/sdaa265.pdf
+  publisher: Texas Instruments
+  accessedAt: '2026-12-06'
+  note: Table of captured messages on PDF page 19 illustrates a device requesting
+    a specific 20 V, 5 A option from the offered capabilities.
+imageRights:
+- src: /lesson-media/why-usb-c-cables-charge-differently-vlead1.webp
+  origin: generated
+  creator: OpenAI image generation for Five Minutes
+  licence: Generated output under applicable OpenAI Europe terms; no exclusivity guarantee.
+  sourceUrl: https://openai.com/policies/eu-terms-of-use/
+  evidence: 'Original text-only lead request 1 on 6 December 2026. Full prompt and
+    pre-dispatch reservation #210/7453464180. Illustrative cables, no brand or input
+    image. Metadata-stripped RGB WebP SHA-256 715da430b09ca2cbd92b69be02383e1ffe6c20e3cdda0956ab4103896bcda9cc'
+provenance:
+  createdAt: '2026-12-06T07:10:16Z'
+  createdBy:
+    type: ai
+    provider: openai
+    model: gpt-6
+    promptVersion: rolling-author-v1
+  reviews: []
