@@ -14,6 +14,8 @@ const nodes=[{label:'Source',symbol:'source'},{label:'Filter',symbol:'filter'},{
 const orbit={type:'orbital-motion',data:{style:'shared-free-fall'},...words};
 const concept={type:'concept-flow',data:{pattern:'sequence',nodes},...words};
 const bars={type:'comparison-bars',data:{style:'proportional',items:[{label:'A',value:0,display:'0'},{label:'B',value:.5,display:'0.5'}]},...words};
+const links=[{label:'Charger offers',symbol:'energy',value:100,display:'100 W'},{label:'Cable carries',symbol:'cable',value:60,display:'60 W'},{label:'Laptop accepts',symbol:'device',value:100,display:'100 W'}];
+const chain={type:'limit-chain',data:{style:'lowest-wins',unit:'Watts',links,result:{label:'Laptop gets'}},...words};
 const png=readFileSync('public/icons/icon-192.png');
 const image={type:'image',src:`/lesson-media/${slug}.png`,width:192,height:192,...words};
 function textBlob(text:string){return {mode:'100644',type:'blob',size:Buffer.byteLength(text),text};}
@@ -31,7 +33,7 @@ function rasterCandidate(){const v=candidate(image),path=`public${image.src}`;v.
 function setFigure(v:ReturnType<typeof candidate>,figure:unknown){for(const path of [`${root}/adult.md`]){const parts=v.blobs[path].text.split('---\n'),front=parse(parts[1]);front.figure=figure;v.blobs[path]=textBlob(`---\n${stringify(front)}---\nBody.\n`);}}
 
 describe('reusable figure contracts and trusted-base parity',()=>{
- it.each([orbit,concept,{...concept,data:{pattern:'cycle',nodes}},{...concept,data:{pattern:'branch',nodes}},bars])('accepts reviewed toolkit data in both loaders %#',figure=>{
+ it.each([orbit,concept,{...concept,data:{pattern:'cycle',nodes}},{...concept,data:{pattern:'branch',nodes}},bars,chain,{...chain,data:{style:'lowest-wins',links:links.slice(0,2),result:{label:'Result'}}}])('accepts reviewed toolkit data in both loaders %#',figure=>{
   expect(validatePresentationExtensions({figure},'adult','adult')).toEqual([]);
   expect(evaluateLessonPullRequest(candidate(figure))).toMatchObject({applicable:true});
  });
@@ -51,6 +53,17 @@ describe('reusable figure contracts and trusted-base parity',()=>{
   {...bars,data:{style:'proportional',items:[{label:'A',value:-1,display:'-1'},{label:'B',value:2,display:'2'}]}},
   {...bars,data:{style:'proportional',items:[{label:'A',value:Infinity,display:'inf'},{label:'B',value:2,display:'2'}]}},
   {...bars,data:{...bars.data,unit:'<script>'}},
+  {...chain,data:{...chain.data,style:'highest-wins'}},
+  {...chain,data:{...chain.data,links:[links[0]]}},
+  {...chain,data:{...chain.data,links:[...links,links[0],links[1]]}},
+  {...chain,data:{...chain.data,links:[links[0],{...links[1],value:0}]}},
+  {...chain,data:{...chain.data,links:[links[0],{...links[1],value:-5}]}},
+  {...chain,data:{...chain.data,links:[links[0],{...links[1],symbol:'plug-icon'}]}},
+  {...chain,data:{...chain.data,links:[links[0],{...links[1],x:20}]}},
+  {...chain,data:{...chain.data,result:{label:'Laptop gets',value:100}}},
+  {...chain,data:{...chain.data,result:{label:'charger offers'}}},
+  {...chain,data:{...chain.data,result:undefined}},
+  {...chain,data:{...chain.data,unit:'<b>W</b>'}},
  ])('rejects unsafe data in both boundaries %#',figure=>{
   expect(validatePresentationExtensions({figure},'adult','adult').length).toBeGreaterThan(0);
   expect(()=>evaluateLessonPullRequest(candidate(figure))).toThrow();

@@ -12,8 +12,10 @@ export const FIGURE_SYMBOLS = Object.freeze({
   object: 'M12 18 32 8l20 10v28L32 56 12 46ZM12 18l20 10 20-10M32 28v28',
   document: 'M14 8h26l10 10v38H14ZM38 8v14h12M22 32h20M22 42h20',
   decision: 'M32 6 58 32 32 58 6 32ZM24 24c0-12 22-10 16 2l-8 6v6M32 46v1',
+  cable: 'M24 8h16v14H24ZM28 8V3M36 8V3M32 22v10c0 12-20 8-20 18 0 8 10 10 20 10h18',
+  device: 'M14 14h36v26H14ZM6 46h52l-4 6H10Z',
 });
-export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion']);
+export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain']);
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
   && [Object.prototype, null].includes(Object.getPrototypeOf(v));
 const only = (v, names) => Object.keys(v).every(key => names.includes(key));
@@ -38,6 +40,18 @@ export function validateToolkitData(type, data) {
     if (!data.nodes.every(n => object(n) && only(n, ['label', 'symbol']) && plain(n.label, 28)
       && typeof n.symbol === 'string' && Object.hasOwn(FIGURE_SYMBOLS, n.symbol))) return ['Each node needs a bounded label and an approved semantic symbol.'];
     if (!unique(data.nodes.map(n => n.label))) return ['Concept-flow labels must be unique.'];
+    return [];
+  }
+  if (type === 'limit-chain') {
+    if (!only(data, ['style', 'links', 'result', 'unit']) || data.style !== 'lowest-wins'
+      || (data.unit !== undefined && !plain(data.unit, 40))) return ['Expected a lowest-wins limit chain with a bounded optional unit.'];
+    if (!Array.isArray(data.links) || data.links.length < 2 || data.links.length > 4) return ['A limit chain requires 2–4 links.'];
+    if (!data.links.every(n => object(n) && only(n, ['label', 'symbol', 'value', 'display']) && plain(n.label, 24)
+      && typeof n.symbol === 'string' && Object.hasOwn(FIGURE_SYMBOLS, n.symbol)
+      && typeof n.value === 'number' && Number.isFinite(n.value) && n.value > 0 && n.value <= 1_000_000_000
+      && plain(n.display, 16))) return ['Each limit-chain link needs a bounded label, an approved symbol, a positive value and a display value.'];
+    if (!object(data.result) || !only(data.result, ['label']) || !plain(data.result.label, 24)) return ['A limit chain needs a bounded result label; the application computes its value.'];
+    if (!unique([...data.links.map(n => n.label), data.result.label])) return ['Limit-chain labels must be unique.'];
     return [];
   }
   if (type === 'comparison-bars') {

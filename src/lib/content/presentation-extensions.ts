@@ -14,6 +14,7 @@ export interface FigureText {
 export interface FlowStep { label: string; detail?: string; }
 export interface ComparisonItem { label: string; value: number; display: string; }
 export interface ConceptNode { label: string; symbol: keyof typeof FIGURE_SYMBOLS; }
+export interface LimitLink { label: string; symbol: keyof typeof FIGURE_SYMBOLS; value: number; display: string; }
 export type LessonFigure = FigureText & (
   | { type: 'seasons-orbit'; data: { tiltDegrees: 23.4 | 23.5 } }
   | { type: 'process-flow'; data: { style: 'filter-reclaim'; steps: FlowStep[] } }
@@ -21,6 +22,7 @@ export type LessonFigure = FigureText & (
   | { type: 'comparison-bars'; data: { style: 'doubling-growth' | 'proportional'; items: ComparisonItem[]; unit?: string } }
   | { type: 'concept-flow'; data: { pattern: 'sequence' | 'cycle' | 'branch'; nodes: ConceptNode[] } }
   | { type: 'orbital-motion'; data: { style: 'shared-free-fall' } }
+  | { type: 'limit-chain'; data: { style: 'lowest-wins'; links: LimitLink[]; result: { label: string }; unit?: string } }
   | { type: 'image'; src: string; width: number; height: number }
 );
 export interface LessonVisual {id:string;role:'lead'|'explanation'|'evidence';figure:LessonFigure;}
