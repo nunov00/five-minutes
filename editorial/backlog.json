@@ -1232,7 +1232,7 @@
       "kind": "new",
       "slug": "why-usb-c-cables-charge-differently",
       "title": "Why two USB-C cables can charge the same phone differently",
-      "state": "queued",
+      "state": "complete",
       "priority": 200,
       "queuedAt": "2026-10-18T14:37:41Z",
       "reason": "Separate the connector shape from negotiated power and cable capabilities, without recommending products or promising model-specific charging speeds.",
@@ -1240,7 +1240,10 @@
         "Verify authoritative accessible sources and current catalogue overlap.",
         "Teach the mechanism in distinct Adult and Teen editions; assess useful figures and Teen prediction.",
         "2026-10-23 reassessment record (not a new publication gate; weekly ranking not activated): Weekly pool screen: develop-reserve. Strong practical puzzle; current official power-negotiation and cable-capability evidence is still required. No product recommendations. See docs/editorial/weekly-pool-reassessment-2026-10-23.md."
-      ]
+      ],
+      "completedAt": "2026-12-08T05:00:00+01:00",
+      "destinationId": "0a0426c1-fa70-4b25-949f-281c1c94f70c",
+      "destinationSlug": "why-usb-c-cables-charge-differently"
     },
     {
       "key": "idea-why-mirrors-seem-to-reverse-left-and-right",
@@ -1432,18 +1435,6 @@
     "summary": "5 December rolling selection. Screened 86 records including 67 queued, reviewed catalogue overlap and retained 10 distinct feasible treatments. No additions. USB-C leads on an everyday one-variable puzzle. Map projection and JPEG revisions offer concrete visual comparisons on existing identities. The mirror carryover remains outside the shortlist; preserve all feedback and original entries. Reader appeal is editorial judgement. Selection waits for reviewed merge.",
     "ranking": [
       {
-        "key": "idea-why-usb-c-cables-charge-differently",
-        "headline": "Why can two cables with the same USB-C plug charge a laptop differently?",
-        "description": "Keep the charger and laptop fixed. Swap the cable and follow what limits the power they can agree on.",
-        "hook": "If the charger says 100 W, what would a 60 W cable allow?",
-        "rankReason": "First: the cable swap is a familiar puzzle with one variable. A three-part diagram can show the charger offer, cable limit and device request. The cable rating is a ceiling. Compare with a low-demand device where the swap makes no difference.",
-        "relevance": "USB-IF guidance checked on 5 December. Evergreen explanation; no buying advice or device-specific performance promise.",
-        "evidenceUrls": [
-          "https://www.usb.org/usb-charger-pd",
-          "https://usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_jan26_final.pdf"
-        ]
-      },
-      {
         "key": "lesson-b6fbc2e0-bcad-4ad7-8336-2fed9576e788",
         "headline": "Why a bigger Greenland on a map does not mean a bigger country",
         "description": "Show which properties a flat map can preserve and which it must distort, using a concrete projection comparison.",
@@ -1538,6 +1529,7 @@
           "https://www.wgtn.ac.nz/scps/about/staff/pdf/darkerwhenwet.pdf"
         ]
       }
-    ]
+    ],
+    "shortfall": "The next selection run will reassess the remaining topics."
   }
 }
