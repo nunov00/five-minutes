@@ -10,8 +10,8 @@ const axes=(cx:number)=>({northX:cx+56*Math.sin(angle),southX:cx-56*Math.sin(ang
 const panels=[{key:'june',month:'June',earth:78,sun:242,hemisphere:'North'},{key:'december',month:'December',earth:222,sun:58,hemisphere:'South'}];
 const flow=figure.type==='process-flow'||figure.type==='cycle-flow'?figure.data.steps:[];
 const bars=figure.type==='comparison-bars'?figure.data.items:[];
-const visualStyle=figure.type==='process-flow'||figure.type==='cycle-flow'||figure.type==='comparison-bars'||figure.type==='orbital-motion'?figure.data.style:figure.type==='concept-flow'?figure.data.pattern:'';
-const toolkit=figure.type==='concept-flow'||figure.type==='orbital-motion'||(figure.type==='comparison-bars'&&figure.data.style==='proportional');
+const visualStyle=figure.type==='process-flow'||figure.type==='cycle-flow'||figure.type==='comparison-bars'||figure.type==='orbital-motion'||figure.type==='limit-chain'?figure.data.style:figure.type==='concept-flow'?figure.data.pattern:'';
+const toolkit=figure.type==='concept-flow'||figure.type==='orbital-motion'||figure.type==='limit-chain'||(figure.type==='comparison-bars'&&figure.data.style==='proportional');
 const cycleCentre=visualStyle==='heat-transfer'?'Heat moves':visualStyle==='feedback-loop'?'Check · adjust':'';
 ---
 <figure class="lesson-figure" data-figure-type={figure.type} data-figure-style={visualStyle||undefined} aria-labelledby={`${id}-caption`} data-opening-lead={openingLead || undefined}>

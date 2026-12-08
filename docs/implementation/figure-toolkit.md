@@ -12,10 +12,11 @@ Start with the explanatory relationship, not a decorative picture. Existing seas
 | `concept-flow`, `pattern: cycle` | 3–4 illustrated stages connected in a loop; the final stage returns to the first. |
 | `concept-flow`, `pattern: branch` | Exactly one source and two outcomes; not a causal chain between outcomes. |
 | `comparison-bars`, `style: proportional` | 2–6 non-negative values, at least one positive, all measured from zero on the same scale. Values up to 1 billion; no artificial minimum length. |
+| `limit-chain`, `style: lowest-wins` | 2–4 limits in a chain (for example charger, cable, device) and the result they allow. Each link has a label, an approved symbol, a positive value and a display value on one shared scale from zero. The application finds the lowest link, highlights it and draws the result from it, so the lesson cannot supply a result that contradicts its own links. Use it when the point is "the smallest limit decides". |
 | `orbital-motion`, `style: shared-free-fall` | A specific station/astronaut/pencil scene for orbital free fall, with tangent motion and inward gravity. Its fixed artwork and wording are unsuitable for other mechanisms or cabin examples; use another toolkit type or the raster fallback. Not a general orbit simulator. |
 | `image` | A local, reviewed, non-animated PNG/WebP when the structured toolkit is insufficient. |
 
-Concept nodes contain only `{label, symbol}`. Labels are unique, bounded plain text (28 characters). The application owns all geometry and a closed symbol set: `source`, `filter`, `container`, `output`, `energy`, `clock`, `sensor`, `adjustment`, `person`, `object`, `document`, `decision`. Choose symbols that convey the mechanism; a chain of arbitrary icons or generic text labels is not an adequate diagram. Layout coordinates, CSS, SVG paths, arbitrary icons, links and executable drawing instructions are rejected. The visible legend is part of the figure, not its collapsed full description.
+Concept nodes contain only `{label, symbol}`. Labels are unique, bounded plain text (28 characters). The application owns all geometry and a closed symbol set: `source`, `filter`, `container`, `output`, `energy`, `clock`, `sensor`, `adjustment`, `person`, `object`, `document`, `decision`, `cable`, `device`. Choose symbols that convey the mechanism; a chain of arbitrary icons or generic text labels is not an adequate diagram. Layout coordinates, CSS, SVG paths, arbitrary icons, links and executable drawing instructions are rejected. The visible legend is part of the figure, not its collapsed full description.
 
 ```yaml
 figure:
@@ -30,6 +31,23 @@ figure:
   caption: Feedback closes the loop between action and its measured result.
   description: The sensor measures the result. Comparison identifies a difference from the goal. Adjustment changes the system, and the sensor measures the new result.
 ```
+
+```yaml
+figure:
+  type: limit-chain
+  data:
+    style: lowest-wins
+    unit: Power at 20 volts
+    links:
+      - {label: Charger offers, symbol: energy, value: 100, display: 100 W}
+      - {label: Cable carries, symbol: cable, value: 60, display: 60 W}
+      - {label: Laptop accepts, symbol: device, value: 100, display: 100 W}
+    result: {label: Laptop gets}
+  alt: The charger offers 100 watts and the laptop accepts 100, but the cable carries only 60, so the laptop gets 60 watts.
+  caption: The lowest limit in the chain sets the power.
+```
+
+Limit-chain labels (links and result together) are unique, up to 24 characters; display text up to 16; the optional unit up to 40. The result has only a label: its value is computed. Editorial review checks that the displayed values and units agree with the numbers and the sources, and that the chain is a real chain of limits rather than unrelated quantities.
 
 Proportional items retain the existing `{label, value, display}` fields, with labels up to 24, display text up to 16 and an optional unit up to 40 characters. Editorial review must verify that displayed values and units agree with the numeric values; schema checks cannot establish factual accuracy. All types retain required alt text and captions, optional descriptions and validated paragraph placement.
 

@@ -11,6 +11,7 @@ const figures:Figure[]=[
  ...(['sequence','cycle','branch'] as const).map(pattern=>({type:'concept-flow' as const,data:{pattern,nodes:[{label:'Source material',symbol:'source' as const},{label:'Selective filtering',symbol:'filter' as const},{label:'Collected output',symbol:'container' as const},{label:'Final destination',symbol:'output' as const}].slice(0,pattern==='branch'?3:4)},...words})),
  {type:'concept-flow',data:{pattern:'cycle',nodes:[{label:'Measure the result',symbol:'sensor'},{label:'Compare with the goal',symbol:'decision'},{label:'Adjust the system',symbol:'adjustment'}]},...words},
  {type:'comparison-bars',data:{style:'proportional',unit:'Illustrative values',items:[{label:'First value',value:0,display:'0'},{label:'Second value',value:.001,display:'0.001'},{label:'Third value',value:.002,display:'0.002'}]},...words},
+ {type:'limit-chain',data:{style:'lowest-wins',unit:'Illustrative watts',links:[{label:'Charger offers',symbol:'energy',value:100,display:'100 W'},{label:'Cable carries',symbol:'cable',value:60,display:'60 W'},{label:'Laptop accepts',symbol:'device',value:100,display:'100 W'}],result:{label:'Laptop gets'}},...words},
  {type:'image',src:'/lesson-media/daytime-moon-horizon.png',width:1080,height:900,...words},
 ];
 ---

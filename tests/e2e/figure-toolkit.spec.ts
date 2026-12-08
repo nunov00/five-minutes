@@ -9,7 +9,7 @@ test('toolkit figures remain readable and proportional on phones and desktop',as
  for(const width of [320,393,1440])for(const colorScheme of ['light','dark'] as const){
   await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme});
   await page.goto('/figure-fixtures/toolkit');
-  await expect(page.locator('.lesson-figure')).toHaveCount(7);
+  await expect(page.locator('.lesson-figure')).toHaveCount(8);
   // A single SVG path with three subpaths only draws its final marker: each body needs an arrow.
   await expect(page.locator('.free-fall-cabin .gravity-vector[marker-end]')).toHaveCount(3);
   for(const figure of await page.locator('.lesson-figure').all()){
@@ -23,8 +23,15 @@ test('toolkit figures remain readable and proportional on phones and desktop',as
   }
   const lengths=await page.locator('.proportional-track span').evaluateAll(elements=>elements.map(el=>el.getBoundingClientRect().width));
   expect(lengths[0]).toBe(0);expect(lengths[2]).toBeCloseTo(2*lengths[1],0);
+  // Limit chain: the application highlights the lowest link and the result bar matches it.
+  const chain=page.locator('.limit-chain');
+  await expect(chain.locator('.limit-link.is-limit')).toHaveCount(1);
+  await expect(chain.locator('.limit-link.is-limit')).toContainText('Cable carries');
+  await expect(chain.locator('.limit-result')).toContainText('60 W');
+  const chainLengths=await chain.locator('.proportional-track span').evaluateAll(elements=>elements.map(el=>el.getBoundingClientRect().width));
+  expect(chainLengths[3]).toBeCloseTo(chainLengths[1],0);expect(chainLengths[1]).toBeCloseTo(.6*chainLengths[0],0);
   if(testInfo.project.name==='desktop-chromium'){
-   for(let index=0;index<7;index++)await page.locator(`[data-fixture="${index}"]`).screenshot({path:testInfo.outputPath(`visual-toolkit-${index}-${width}-${colorScheme}.png`),animations:'disabled'});
+   for(let index=0;index<8;index++)await page.locator(`[data-fixture="${index}"]`).screenshot({path:testInfo.outputPath(`visual-toolkit-${index}-${width}-${colorScheme}.png`),animations:'disabled'});
   }
  }
 });
@@ -32,14 +39,14 @@ test('toolkit figures remain readable and proportional on phones and desktop',as
 test('toolkit figures remain available without scripts and with enlarged text',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:700}}),page=await context.newPage();
  await page.goto('http://127.0.0.1:4321/figure-fixtures/toolkit');
- await expect(page.locator('.lesson-figure')).toHaveCount(7);
+ await expect(page.locator('.lesson-figure')).toHaveCount(8);
  await page.locator('.figure-description summary').first().click();await expect(page.locator('.figure-description p').first()).toBeVisible();
  await page.evaluate(()=>document.documentElement.style.fontSize='200%');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await context.close();
 });
 
 // New toolkit figures also get evidence inside their actual Adult/Teen reading pages.
-const usesToolkit=(figure:LessonFigure|undefined)=>figure&&(figure.type==='image'||figure.type==='concept-flow'||figure.type==='orbital-motion'||(figure.type==='comparison-bars'&&figure.data.style==='proportional'));
+const usesToolkit=(figure:LessonFigure|undefined)=>figure&&(figure.type==='image'||figure.type==='concept-flow'||figure.type==='orbital-motion'||figure.type==='limit-chain'||(figure.type==='comparison-bars'&&figure.data.style==='proportional'));
 const toolkitLessons=(await loadPublishedLessons('src/content/lessons',routeOwnership)).filter(l=>lessonVisuals(l.adult).some(v=>usesToolkit(v.figure)));
 for(const lesson of toolkitLessons)for(const edition of ['adult'] as const)for(const visual of lessonVisuals(lesson[edition])){
  const figure=visual.figure;if(!usesToolkit(figure)||!figure)continue;

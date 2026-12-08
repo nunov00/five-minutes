@@ -7,9 +7,27 @@ const nodes=figure.type==='concept-flow'?figure.data.nodes:[];
 const pattern=figure.type==='concept-flow'?figure.data.pattern:'';
 const items=figure.type==='comparison-bars'?figure.data.items:[];
 const maximum=Math.max(...items.map(item=>item.value))||1;
+// The application, not the lesson, decides which link limits the result, so the picture cannot contradict its own data.
+const links=figure.type==='limit-chain'?figure.data.links:[];
+const lowest=links.length?Math.min(...links.map(link=>link.value)):0;
+const limit=links.find(link=>link.value===lowest);
+const chainMaximum=Math.max(...links.map(link=>link.value))||1;
 const cycleNodes=nodes.map((node,index)=>({node,index,x:150+100*Math.sin(2*Math.PI*index/nodes.length),y:150-100*Math.cos(2*Math.PI*index/nodes.length)}));
 ---
-{figure.type==='orbital-motion' ? <div class="toolkit-figure orbit-mechanism" role="img" aria-label={figure.alt} aria-describedby={figure.description ? `${id}-description` : undefined}>
+{figure.type==='limit-chain' && limit ? <div class="toolkit-figure limit-chain" role="img" aria-label={figure.alt} aria-describedby={figure.description ? `${id}-description` : undefined}>
+ <ol class="limit-links" aria-hidden="true">{links.map(link=><li class:list={["limit-link",{"is-limit":link.value===lowest}]} data-visual-label>
+  <span class="concept-symbol"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d={FIGURE_SYMBOLS[link.symbol]}/></svg></span>
+  <div class="limit-body">
+   <div class="bar-copy"><strong data-visual-copy>{link.label}</strong><span data-visual-copy>{link.display}</span></div>
+   <div class="proportional-track"><span style={`width:${100*link.value/chainMaximum}%`}></span></div>
+  </div>
+ </li>)}</ol>
+ <div class="limit-result" aria-hidden="true" data-visual-label>
+  <div class="bar-copy"><strong data-visual-copy>{figure.data.result.label}</strong><span data-visual-copy>{limit.display}</span></div>
+  <div class="proportional-track"><span style={`width:${100*lowest/chainMaximum}%`}></span></div>
+ </div>
+ <p class="toolkit-note" aria-hidden="true">{figure.data.unit ? `${figure.data.unit}. ` : ''}The lowest limit wins. Bars share one scale from zero.</p>
+ </div> : figure.type==='orbital-motion' ? <div class="toolkit-figure orbit-mechanism" role="img" aria-label={figure.alt} aria-describedby={figure.description ? `${id}-description` : undefined}>
  <svg viewBox="0 0 360 270" aria-hidden="true" focusable="false" data-visual-canvas>
   <defs>
    <marker id={`${id}-orbit-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" class="motion-arrowhead"/></marker>
