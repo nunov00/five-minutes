@@ -1431,16 +1431,16 @@
     }
   ],
   "pipeline": {
-    "assessedAt": "2026-12-05T07:52:01Z",
-    "summary": "5 December rolling selection. Screened 86 records including 67 queued, reviewed catalogue overlap and retained 10 distinct feasible treatments. No additions. USB-C leads on an everyday one-variable puzzle. Map projection and JPEG revisions offer concrete visual comparisons on existing identities. The mirror carryover remains outside the shortlist; preserve all feedback and original entries. Reader appeal is editorial judgement. Selection waits for reviewed merge.",
+    "assessedAt": "2026-12-09T07:17:06Z",
+    "summary": "9 December selection. Screened all 86 pool entries and 40 published lessons. Of 66 queued records, ten distinct treatments meet the current feasibility screen. Rank ten existing ideas and add none. Greenland leads because the reader can test the same coastlines on two maps. JPEG makes rounding visible in a familiar photo. The shots example explains how changing the mix reverses a total. These are editorial predictions. Longitude enters with an east/west test. Retain the blocked mirror draft and all feedback outside this selection.",
     "ranking": [
       {
         "key": "lesson-b6fbc2e0-bcad-4ad7-8336-2fed9576e788",
-        "headline": "Why a bigger Greenland on a map does not mean a bigger country",
-        "description": "Show which properties a flat map can preserve and which it must distort, using a concrete projection comparison.",
-        "hook": "The world map quietly changes the apparent size of familiar places.",
-        "rankReason": "Second: show the same patch of Greenland on Mercator and equal-area maps, then ask which can compare land areas. Visually immediate and supported by USGS, though it returns to Earth geometry just after Eratosthenes.",
-        "relevance": "Evergreen; judge recent geography coverage at the next refresh.",
+        "headline": "Why does Greenland look nearly as big as Africa on some maps?",
+        "description": "Switch between two projections of the same coastlines. Watch the apparent size of Greenland change, then choose a map for comparing land areas.",
+        "hook": "Cover the map labels. Would you still pick the larger landmass?",
+        "rankReason": "A familiar outline invites an immediate guess. Matched maps can explain why high latitudes expand on Mercator and why an equal-area view answers the size question. This gives the published orange-peel analogy a concrete test.",
+        "relevance": "Evergreen revision of the existing map lesson. The mechanism is projection scale, distinct from measuring Earth with shadows.",
         "evidenceUrls": [
           "https://www.usgs.gov/faqs/how-are-different-map-projections-used"
         ]
@@ -1450,10 +1450,33 @@
         "headline": "What does a JPEG throw away when you save a photo?",
         "description": "Enlarge one small light-to-dark edge. Follow how rounding its pattern strengths changes the reconstructed picture.",
         "hook": "Can you predict where the lost detail will show up?",
-        "rankReason": "Third: repairs a documented comprehension gap in the published lesson. A worked before-and-after patch gives a concrete payoff; the example must bridge pixels to patterns without making readers learn transform notation.",
+        "rankReason": "A blurred edge gives the reader a place to look for lost information. One enlarged patch can bridge pixels, patterns and rounding in the published lesson. That extra step makes the opening less immediate than the map comparison.",
         "relevance": "Existing revision on its original identity. Recheck the numerical example against the actual encoding before drafting.",
         "evidenceUrls": [
-          "https://jpeg.org/jpeg/"
+          "https://jpeg.org/jpeg/",
+          "https://www.eecs.umich.edu/courses/eecs455/jpeg_wallace.pdf"
+        ]
+      },
+      {
+        "key": "legacy-simpsons-paradox",
+        "headline": "How can every group improve while the total gets worse?",
+        "description": "Two players practise easy and difficult shots. Pool their results and predict how better accuracy on both kinds of shot can still give a lower total.",
+        "hook": "Both percentages went up. How could the overall score go down?",
+        "rankReason": "Two rows of made and attempted shots let a reader discover how the mix changes the total. A stronger third card than another engineering lesson immediately after USB-C, though it asks the reader to track four counts.",
+        "relevance": "Evergreen statistics; a future import needs the original-page comparison and suitable teaching sources before drafting.",
+        "evidenceUrls": [
+          "https://www.stat.berkeley.edu/~rgiordano/imgs/JSM-2013-MH.pdf"
+        ]
+      },
+      {
+        "key": "legacy-roman-concrete",
+        "headline": "How can some concrete seal its own cracks?",
+        "description": "Follow water entering a crack and reacting with lime-rich material in the studied mixtures.",
+        "hook": "The crack can provide the route for its own repair.",
+        "rankReason": "Water entering a crack offers a clear visual mechanism. Limit the claim to the studied mixtures and inspect the original transfer before drafting.",
+        "relevance": "Evergreen research explanation; original 2023 work is not fresh news.",
+        "evidenceUrls": [
+          "https://dspace.mit.edu/entities/publication/d114c164-bdc9-4faf-8cd2-bb5075acfc0e"
         ]
       },
       {
@@ -1466,17 +1489,6 @@
         "evidenceUrls": [
           "https://www.faa.gov/sites/faa.gov/files/2022-10/G-ALYP_Report_0.pdf",
           "https://www.faa.gov/lessons_learned/transport_airplane/accidents/G-ALYV"
-        ]
-      },
-      {
-        "key": "legacy-roman-concrete",
-        "headline": "How can some concrete seal its own cracks?",
-        "description": "Follow water entering a crack and reacting with lime-rich material in the studied mixtures.",
-        "hook": "The crack can provide the route for its own repair.",
-        "rankReason": "Water entering a crack offers a clear visual mechanism. Limit the claim to the studied mixtures and inspect the original transfer before drafting.",
-        "relevance": "Evergreen research explanation; original 2023 work is not fresh news.",
-        "evidenceUrls": [
-          "https://dspace.mit.edu/entities/publication/d114c164-bdc9-4faf-8cd2-bb5075acfc0e"
         ]
       },
       {
@@ -1498,13 +1510,15 @@
         "evidenceUrls": []
       },
       {
-        "key": "legacy-simpsons-paradox",
-        "headline": "How can every group improve while the total gets worse?",
-        "description": "Compare two small groups, then change how much each contributes to the combined result.",
-        "hook": "The groups can tell one story while the weighted total tells another.",
-        "rankReason": "A reversal in two small groups makes a compact worked example. Verify the group weights and original import.",
-        "relevance": "Evergreen statistics; a future import needs the original-page comparison and suitable teaching sources before drafting.",
-        "evidenceUrls": []
+        "key": "idea-why-a-wet-towel-looks-darker",
+        "headline": "Why does a wet towel look darker?",
+        "description": "Use a familiar observation to ask how wet fibres change the light reaching your eyes.",
+        "hook": "The same towel can look like two different colours.",
+        "rankReason": "The reader can test the observation immediately. Fabric-specific evidence still needs corroboration.",
+        "relevance": "Evergreen; no current news or measured reader demand claim.",
+        "evidenceUrls": [
+          "https://www.wgtn.ac.nz/scps/about/staff/pdf/darkerwhenwet.pdf"
+        ]
       },
       {
         "key": "idea-why-the-sky-is-not-violet",
@@ -1519,17 +1533,14 @@
         ]
       },
       {
-        "key": "idea-why-a-wet-towel-looks-darker",
-        "headline": "Why does a wet towel look darker?",
-        "description": "Use a familiar observation to ask how wet fibres change the light reaching your eyes.",
-        "hook": "The same towel can look like two different colours.",
-        "rankReason": "The reader can test the observation immediately. Fabric-specific evidence still needs corroboration.",
-        "relevance": "Evergreen; no current news or measured reader demand claim.",
-        "evidenceUrls": [
-          "https://www.wgtn.ac.nz/scps/about/staff/pdf/darkerwhenwet.pdf"
-        ]
+        "key": "lesson-99b24089-9f36-404c-8b44-8cb594115dac",
+        "headline": "How can a clock tell you which way you sailed?",
+        "description": "Compare local noon with a clock kept on home time. Swap an eastbound voyage for a westbound one and predict which clock is ahead.",
+        "hook": "At local noon your home clock reads ten. Which way did you travel?",
+        "rankReason": "A paired east and west example gives the existing longitude lesson a concrete prediction. Map projections already offer a geography treatment with a more striking opening.",
+        "relevance": "Evergreen revision on its existing identity. Preserve the historical distinction between local solar time and civil time.",
+        "evidenceUrls": []
       }
-    ],
-    "shortfall": "The next selection run will reassess the remaining topics."
+    ]
   }
 }
