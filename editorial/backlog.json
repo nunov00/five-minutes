@@ -937,7 +937,7 @@
       "kind": "revision",
       "lessonId": "b6fbc2e0-bcad-4ad7-8336-2fed9576e788",
       "slug": "why-every-flat-map-lies",
-      "state": "queued",
+      "state": "complete",
       "priority": 18,
       "queuedAt": "2026-10-18T10:21:24Z",
       "reason": "The orange analogy works, but Adult's conformal terminology adds little developed reasoning beyond Teen's Mercator explanation.",
@@ -948,7 +948,10 @@
       ],
       "legacySlugs": [
         "map-projections"
-      ]
+      ],
+      "completedAt": "2026-12-11T05:00:00+01:00",
+      "destinationId": "b6fbc2e0-bcad-4ad7-8336-2fed9576e788",
+      "destinationSlug": "why-every-flat-map-lies"
     },
     {
       "key": "lesson-b740183b-adaf-4ce4-ad6b-1eb12345f7d8",
@@ -1435,17 +1438,6 @@
     "summary": "9 December selection. Screened all 86 pool entries and 40 published lessons. Of 66 queued records, ten distinct treatments meet the current feasibility screen. Rank ten existing ideas and add none. Greenland leads because the reader can test the same coastlines on two maps. JPEG makes rounding visible in a familiar photo. The shots example explains how changing the mix reverses a total. These are editorial predictions. Longitude enters with an east/west test. Retain the blocked mirror draft and all feedback outside this selection.",
     "ranking": [
       {
-        "key": "lesson-b6fbc2e0-bcad-4ad7-8336-2fed9576e788",
-        "headline": "Why does Greenland look nearly as big as Africa on some maps?",
-        "description": "Switch between two projections of the same coastlines. Watch the apparent size of Greenland change, then choose a map for comparing land areas.",
-        "hook": "Cover the map labels. Would you still pick the larger landmass?",
-        "rankReason": "A familiar outline invites an immediate guess. Matched maps can explain why high latitudes expand on Mercator and why an equal-area view answers the size question. This gives the published orange-peel analogy a concrete test.",
-        "relevance": "Evergreen revision of the existing map lesson. The mechanism is projection scale, distinct from measuring Earth with shadows.",
-        "evidenceUrls": [
-          "https://www.usgs.gov/faqs/how-are-different-map-projections-used"
-        ]
-      },
-      {
         "key": "lesson-5d0eaefd-39c4-404e-9dbb-7e75e88474f6",
         "headline": "What does a JPEG throw away when you save a photo?",
         "description": "Enlarge one small light-to-dark edge. Follow how rounding its pattern strengths changes the reconstructed picture.",
@@ -1541,6 +1533,7 @@
         "relevance": "Evergreen revision on its existing identity. Preserve the historical distinction between local solar time and civil time.",
         "evidenceUrls": []
       }
-    ]
+    ],
+    "shortfall": "The next selection run will reassess the remaining topics."
   }
 }

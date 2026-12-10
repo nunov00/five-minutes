@@ -3,6 +3,7 @@ id: b6fbc2e0-bcad-4ad7-8336-2fed9576e788
 slug: why-every-flat-map-lies
 aliases: []
 publishedAt: 2026-10-03T18:00:00+02:00
+revisedAt: '2026-12-11T05:00:00+01:00'
 topic: society
 subtopic: geography
 concepts: [map-projections, distortion, mercator]
@@ -17,13 +18,36 @@ sources:
   - title: Map Projection
     url: https://arxiv.org/abs/1412.7690
     publisher: arXiv
-    accessedAt: 2026-10-03
+    accessedAt: 2026-12-10
     note: Mathematical overview of unavoidable projection distortion and the trade-offs among area, shape, angle and length.
   - title: Map Projections — A Working Manual
     url: https://pubs.usgs.gov/publication/pp1395
     publisher: U.S. Geological Survey
-    accessedAt: 2026-10-03
+    accessedAt: 2026-12-10
     note: Authoritative cartographic reference for Mercator's straight rhumb lines, high-latitude area enlargement and equal-area projection trade-offs.
+  - title: Correcting the world map
+    url: https://news.harvard.edu/gazette/story/2026/10/correcting-the-world-map/
+    publisher: Harvard Gazette
+    accessedAt: 2026-12-10
+    note: Reports the approximate fourteen-to-one area comparison between Africa and Greenland.
+  - title: Equal Area Cylindrical
+    url: https://proj.org/en/stable/operations/projections/cea.html
+    publisher: PROJ
+    accessedAt: 2026-12-10
+    note: The equal-area cylindrical projection with true scale at 45 degrees is Gall–Peters.
+imageRights:
+  - src: /lesson-media/why-every-flat-map-lies-vglobe.webp
+    origin: original-code
+    creator: Five Minutes with Natural Earth
+    licence: Original cartographic rendering using public-domain Natural Earth vector data.
+    sourceUrl: https://www.naturalearthdata.com/about/terms-of-use/
+    evidence: Orthographic Atlantic view of Natural Earth 1:110m Admin 0 outlines, original shading and graticule. Greenland and Africa highlighted. Cycle art brief 7578226597.
+  - src: /lesson-media/why-every-flat-map-lies-vcompare.webp
+    origin: original-code
+    creator: Five Minutes with Natural Earth
+    licence: Original cartographic rendering using public-domain Natural Earth vector data.
+    sourceUrl: https://www.naturalearthdata.com/about/terms-of-use/
+    evidence: Identical Natural Earth outlines transformed by spherical Mercator and cylindrical equal-area equations with standard parallel 45 degrees, translated without individual rescaling. Cycle art brief 7578226597.
 provenance:
   createdAt: 2026-10-03T16:21:11+02:00
   createdBy: { type: ai, provider: openai, model: gpt-5.6-sol, promptVersion: editorial-calibration-v1 }
