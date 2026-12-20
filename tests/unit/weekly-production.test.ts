@@ -148,8 +148,9 @@ describe('rolling publication after the weekly handover', () => {
     expect(assessWeeklyPublication(rollingPublication())).toMatchObject({eligible: true, cycle: '2026-12-10', cycleDay: 3});
   });
 
-  it('accepts ten rolling reservations including a replacement, but rejects eleven', () => {
-    // The helper sees an ordered ledger. The daily reservations are checked on #210.
+  it('accepts ten reservations for a day-12 technical retry but rejects eleven', () => {
+    // Assume editorial approval by day ten and a later release-date refresh.
+    // The Manager checks these facts and daily reservations on #210, outside the helper.
     const input: ReturnType<typeof publication> = JSON.parse(JSON.stringify(rollingPublication())
       .replaceAll('2026-12-11', '2026-12-20')
       .replaceAll('2026-12-12', '2026-12-21'));
@@ -157,7 +158,7 @@ describe('rolling publication after the weekly handover', () => {
     input.rounds = Array.from({length: 10}, (_, i) => ({
       round: i + 1, head: i < 8 ? String(i).repeat(40) : head,
     }));
-    expect(assessWeeklyPublication(input).eligible).toBe(true);
+    expect(assessWeeklyPublication(input)).toMatchObject({eligible: true, cycleDay: 12});
     input.rounds.push({round: 11, head});
     expect(() => assessWeeklyPublication(input)).toThrow(/ledger/);
   });
