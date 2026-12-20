@@ -1,5 +1,7 @@
 # Ranked lesson pipeline
 
+**Rolling selections.** Use the [rolling workflow](automation/rolling-publication.md#daily-decision) for timing, roles and PR scope. Rank and replenish only in the queue PR. Keep its actual assessment date and selected identity. The lesson PR completes that entry and removes its brief without refreshing the pool. The Sunday and daily dispatch rules below apply only to their original paths.
+
 After ADR-0015 activation, weekly candidates use the reviewed Sunday pipeline and freeze its assessment/briefs; the lesson PR completes only its selected entry and removes that ranked brief, with the deterministic shortfall note if necessary. The weekly contract supersedes the current-run-day assessment/daily refresh requirement for this path only. Schema and all other identity/history limits remain. See [weekly contract](automation/weekly-publication.md), #210.
 
 22 October 2026: [ADR-0013](adr/0013-single-lesson-version.md) replaces audience editions with one published lesson. Ranking and review assess that single version; historical edition comparisons are not selection requirements.

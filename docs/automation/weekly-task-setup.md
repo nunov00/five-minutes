@@ -1,10 +1,10 @@
 # Weekly task setup and configuration record
 
-Status: provider setup procedure. Use these instructions only from current main after qualifying independent review, successful checks and merge; an unmerged branch never authorises setup. The live ChatGPT task remains governed by the already merged [weekly contract](weekly-publication.md) and its [#210 activation record](https://github.com/nunov00/five-minutes/issues/210).
+**Historical weekly configuration.** For active schedules, prompts and authority use the [rolling contract](rolling-publication.md#handover). Reuse only the provider verification and replacement procedure here when explicitly authorised. The weekday windows and weekly prompts below are historical. Never install them for rolling production.
 
 ## Source of truth
 
-The weekly contract defines editorial authority, budgets, review receipts, publication gates and the two exact saved prompts. This page defines how to install and reconcile those prompts on the two providers. Read current-main AGENTS.md, GOVERNANCE.md, ADR-0015, the weekly contract and #210 before setup. Never use an unmerged proposal or a PR comment as new authority. This page grants no extra editorial review, publication opportunity or budget.
+For the original weekly path, the weekly contract defines editorial authority, budgets, review receipts, publication gates and the two exact saved prompts. This page defines how to install and reconcile those prompts on the two providers. Read current-main AGENTS.md, GOVERNANCE.md, ADR-0015, the weekly contract and #210 before setup. Never use an unmerged proposal or a PR comment as new authority. This page grants no extra editorial review, publication opportunity or budget.
 
 ## Required schedules
 

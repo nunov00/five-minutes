@@ -1,6 +1,6 @@
 # Publication entry check
 
-For the separately activated weekly path, use [weekly-publication.md](weekly-publication.md) and ADR-0015 instead of these daily schedules/role rules. This document remains the disabled daily/rollback reference; it cannot grant weekly publication authority. Activation evidence is on #210.
+**Disabled daily workflow.** Use the [rolling contract](rolling-publication.md) for active selections. These schedules, role assignments, revision limits and same-run merge rules are retained for historical reference. See [weekly publication](weekly-publication.md) for the later weekly path and #210 for activation records.
 
 Single-version publication: read `docs/adr/0013-single-lesson-version.md`. Every lesson authoring, review, render and live-route check below now concerns the sole `adult.md` presentation at `/adult/<slug>`. Do not author or revise `teen.md`. This supersedes historical audience distinctions without changing any other safeguard.
 

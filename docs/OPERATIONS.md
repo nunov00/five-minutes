@@ -1,23 +1,14 @@
 # Operations and Delivery
 
-**Next-cycle amendment (2 December 2026).** The [rolling publication contract](automation/rolling-publication.md) takes effect after a completed weekly cycle and recorded task handover on #210. It governs only new rolling selections. Finish the active weekly candidate under its existing contract.
-
-30 October 2026 weekly-production amendment: [ADR-0015](adr/0015-weekly-production.md) and [the weekly contract](automation/weekly-publication.md) define the Owner-approved Sunday selection, Monday–Thursday author/Claude reviews and Friday publication path using one ChatGPT task. Only after mandatory implementation review, checks, merge and saved-task readback on #210, this path supersedes the daily cadence/same-day/Coordinator-child/same-reviewer-run rules for `weekly-lesson/<Sunday>/<slug>` candidates alone. Both final-head lesson-quality ratings ≥9 are required in addition to every Ready/source/render/CI gate; topic appeal remains advisory. Four content-review rounds maximum; failed Friday work stays in backlog with history and counters. Legacy tasks remain disabled. The old #200 trial is historical, not extended or retroactively successful.
-
+**Active publication rules.** Follow the [rolling contract](automation/rolling-publication.md) on current main. It governs selection, review, revision, release and recovery. Earlier schedules, review limits and merge roles apply only to their original workflows. Legacy tasks stay disabled.
 
 Visual foundation: [ADR-0014](adr/0014-positioned-lesson-visuals.md) defines positioned collections, bounded sources and trusted static card/share derivatives. It does not activate weekly scheduling or re-enable the Publisher.
 
 22 October 2026 single-version direction: [ADR-0013](adr/0013-single-lesson-version.md) supersedes all earlier Adult/Teen requirements. Publish and review one lesson from `lesson.yaml` and `adult.md`; retired `teen.md` sources are inert archive material. All non-edition safeguards remain.
 
-
-22 October 2026 lightweight-entry amendment: after its mandatory review, checks, merge and verified Publisher prompt readback, `docs/automation/publication-entry.md` is the small scheduled entry point. Its bounded read-only checks may precede full policy loading to stop quietly on a confirmed open off switch, or to prove that today's release is already on current main, its production checks succeeded and the canonical lesson is live and post-merge parent reconciliation is recorded, then exit quietly. Missing or uncertain evidence loads the complete Coordinator contract and required policy before any further inspection/action. This grants no authoring/review/merge authority and changes no schedule, off switch or publication safeguards. The previous Coordinator bootstrap remains the rollback prompt.
-
 Reader-facing naming (updated 31 October 2026): `/` is labelled **Home** in navigation. The featured lesson title is the page heading; there is no separate tagline above the card. Lesson fallback links say **Back to home**; the 404 link says **Go to the home page**. References to Today below describe the existing internal homepage surface or historical decisions; selection, routes, dates and automation are unchanged.
 
-19 October 2026 single-task amendment: once activated, the Coordinator task in `docs/automation/publication-task-contracts.md` supersedes the separate scheduled-task/session requirements and alternating role timing below. One scheduled parent performs Writer work and delegates the complete Reviewer role to a fresh real child with `fork_turns="none"`; only that child may review and merge the exact head in the same child invocation. Each changed head requires a new child. All source/render/feedback checks, revision/history budgets, off switch, same-day and expected-head safeguards remain. Legacy role sections and schedules remain rollback references. Activation requires mandatory different-provider review, green checks, merge and verified task readback; direction alone does not activate it.
-
-
-18 October 2026 ranked-pipeline amendment: `docs/editorial-pipeline.md` supersedes backlog-first selection and permits the bounded data-only next-shortlist refresh in the daily lesson PR; new ideas and revisions compete on merit and changing relevance. All other pre-existing pool records remain intact. Editorial renewal amendment: ADR-0012 and the shared ranked-pipeline contract in docs/automation/publication-task-contracts.md supersede earlier new-only/import-exclusion/correction-exclusion wording for selected daily backlog candidates. Reader date labels and Today/Earlier eligibility apply globally as ADR-0012 defines. Existing review, source, off-switch, exact-head, same-day and guarded-merge safeguards remain. Direction is Owner-approved; activation waits for the implementation PR's mandatory different-provider review and checks.
+18 October 2026 ranked-pipeline amendment: `docs/editorial-pipeline.md` supersedes backlog-first selection and permits the bounded data-only next-shortlist refresh only in the legacy daily lesson PR; new ideas and revisions compete on merit and changing relevance. All other pre-existing pool records remain intact. Editorial renewal amendment: ADR-0012 and the shared ranked-pipeline contract in docs/automation/publication-task-contracts.md supersede earlier new-only/import-exclusion/correction-exclusion wording for selected daily backlog candidates. Reader date labels and Today/Earlier eligibility apply globally as ADR-0012 defines. Existing review, source, off-switch, exact-head, same-day and guarded-merge safeguards remain. Direction is Owner-approved; activation waits for the implementation PR's mandatory different-provider review and checks.
 
 ## Repository structure
 
@@ -179,7 +170,11 @@ Removal requires a reviewed deploy that first stops reads/writes and then adds a
 
 ## Automated publication operations
 
-ADR-0007 is the authority for automated lesson publication. The following midnight drafting and bounded revision direction was approved by the Owner on 2026-10-18; qualifying final-change review/merge and live schedule readback on the implementing PR are required before activation:
+Use the [rolling contract](automation/rolling-publication.md) and #210 for live runs. Preserve the shared guard, check verification, pause, recovery and deployment safeguards below. The times, same-day expiry, three-revision limit and same-run reviewer merge in this section describe the disabled daily path.
+
+### Original daily procedure (historical)
+
+ADR-0007 governs that original procedure. The following midnight drafting and bounded revision direction was approved by the Owner on 2026-10-18; qualifying final-change review/merge and live schedule readback on the implementing PR are required before activation:
 
 - Writer task (initially ChatGPT): at 00:00/03:00/05:00/07:00/09:00/11:00/13:00 Europe/Zurich, retaining the 14:00 late-start cutoff. Draft at midnight after the off-switch, complete open/closed same-day candidate history and daily-slot checks; at most one initial candidate per date. Later runs resume or consolidate requested IMPORTANT revisions on that same eligible open PR under the three-round budget. No replacement of closed/rejected candidates. Complete the authoring brief, source work and critical self-edit before first submission; preserve the required figure and prediction activity decisions within the existing toolkit/asset boundaries;
 - Reviewer task (ChatGPT/OpenAI; same-provider separate-pass review permitted): at 02:00/04:00/06:00/08:00/10:00/12:00/14:00/16:00/18:00/20:00 Europe/Zurich. The Owner arranges Claude's advisory review around 01:00; inspect all available comments/reviews/inline threads and verify findings independently. Missing external reviews do not by themselves block; incomplete retrieval fails closed. IMPORTANT requests revision while keeping the same eligible PR open; Block/staleness/exhausted failed review closes. The Reviewer never edits lesson content;
@@ -316,7 +311,6 @@ Before architecture discovery closes:
 - clean-build and deployment approach is reproducible;
 - current hosting limits are documented as operational thresholds;
 - implementation can proceed in bounded issues without reopening core architecture.
-
 
 ## M1 foundation integration gate
 
