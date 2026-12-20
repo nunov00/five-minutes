@@ -1,19 +1,14 @@
 # Five Minutes Architecture
 
-30 October 2026 weekly-production amendment: [ADR-0015](adr/0015-weekly-production.md) and [the weekly contract](automation/weekly-publication.md) define the Owner-approved Sunday selection, Monday–Thursday author/Claude reviews and Friday publication path using one ChatGPT task. Only after mandatory implementation review, checks, merge and saved-task readback on #210, this path supersedes the daily cadence/same-day/Coordinator-child/same-reviewer-run rules for `weekly-lesson/<Sunday>/<slug>` candidates alone. Both final-head lesson-quality ratings ≥9 are required in addition to every Ready/source/render/CI gate; topic appeal remains advisory. Four content-review rounds maximum; failed Friday work stays in backlog with history and counters. Legacy tasks remain disabled. The old #200 trial is historical, not extended or retroactively successful.
-
+**Active publication rules.** Follow the [rolling contract](automation/rolling-publication.md) on current main. It governs selection, review, revision, release and recovery. Earlier schedules, review limits and merge roles apply only to their original workflows. Legacy tasks stay disabled.
 
 Visual foundation: [ADR-0014](adr/0014-positioned-lesson-visuals.md) defines positioned collections, bounded sources and trusted static card/share derivatives. It does not activate weekly scheduling or re-enable the Publisher.
 
 22 October 2026 single-version direction: [ADR-0013](adr/0013-single-lesson-version.md) supersedes all earlier Adult/Teen requirements. Publish and review one lesson from `lesson.yaml` and `adult.md`; retired `teen.md` sources are inert archive material. All non-edition safeguards remain.
 
-
 Reader-facing naming (updated 31 October 2026): `/` is labelled **Home** in navigation. The featured lesson title is the page heading. The home masthead shows the serif wordmark with the tagline “One worthwhile idea, in five minutes”; the featured lesson shows only its date, with no "Today" or "Latest" label, because the newest release may be several days old under weekly publication. Lesson fallback links say **Back to home**; the 404 link says **Go to the home page**. References to Today below describe the existing internal homepage surface or historical decisions; selection, routes, dates and automation are unchanged.
 
-19 October 2026 single-task amendment: once activated, the Coordinator task in `docs/automation/publication-task-contracts.md` supersedes the separate scheduled-task/session requirements and alternating role timing below. One scheduled parent performs Writer work and delegates the complete Reviewer role to a fresh real child with `fork_turns="none"`; only that child may review and merge the exact head in the same child invocation. Each changed head requires a new child. All source/render/feedback checks, revision/history budgets, off switch, same-day and expected-head safeguards remain. Legacy role sections and schedules remain rollback references. Activation requires mandatory different-provider review, green checks, merge and verified task readback; direction alone does not activate it.
-
-
-18 October 2026 ranked-pipeline amendment: `docs/editorial-pipeline.md` supersedes backlog-first selection and permits the bounded data-only next-shortlist refresh in the daily lesson PR; new ideas and revisions compete on merit and changing relevance. All other pre-existing pool records remain intact. Editorial renewal amendment: ADR-0012 and the shared ranked-pipeline contract in docs/automation/publication-task-contracts.md supersede earlier new-only/import-exclusion/correction-exclusion wording for selected daily backlog candidates. Reader date labels and Today/Earlier eligibility apply globally as ADR-0012 defines. Existing review, source, off-switch, exact-head, same-day and guarded-merge safeguards remain. Direction is Owner-approved; activation waits for the implementation PR's mandatory different-provider review and checks.
+18 October 2026 ranked-pipeline amendment: `docs/editorial-pipeline.md` supersedes backlog-first selection and permits the bounded data-only next-shortlist refresh only in the legacy daily lesson PR; new ideas and revisions compete on merit and changing relevance. All other pre-existing pool records remain intact. Editorial renewal amendment: ADR-0012 and the shared ranked-pipeline contract in docs/automation/publication-task-contracts.md supersede earlier new-only/import-exclusion/correction-exclusion wording for selected daily backlog candidates. Reader date labels and Today/Earlier eligibility apply globally as ADR-0012 defines. Existing review, source, off-switch, exact-head, same-day and guarded-merge safeguards remain. Direction is Owner-approved; activation waits for the implementation PR's mandatory different-provider review and checks.
 
 Status: accepted target architecture, based on architecture discovery, reproducible 10,000-lesson benchmarks and Owner-approved ADRs. Significant changes require Owner approval under docs/GOVERNANCE.md.
 
@@ -108,13 +103,9 @@ The optional feedback surface collects only a category and bounded message. It h
 
 ### Publication pipeline
 
-Routine automated publication follows ADR-0007's subscription-based, fail-closed contract:
+The [rolling workflow](automation/rolling-publication.md) uses a reviewed queue PR, one lesson draft and separate author and independent reviewer assessments. Verify provider attribution and checks for the exact revision before a guarded merge. Both providers use the same repository identity, so a username, label or comment alone cannot establish approval. Auto-merge stays disabled. [ADR-0007](adr/0007-publication-lifecycle.md) retains the original daily design.
 
-Midnight Writer -> research and critical self-edit -> single lesson draft and provenance -> lesson-only Pull Request -> named automated checks -> separate Reviewer at 02:00 with available external feedback -> Ready and same-run guarded merge, or IMPORTANT findings -> bounded Writer revision of the same open candidate -> fresh checks and a complete later Reviewer pass -> deployment. The loop has at most three editorial revision rounds per identity/Zurich date; Block, staleness or exhausted failed review ends the candidate.
-
-The writer and reviewer currently act through the Owner's GitHub identity, so separation of powers is procedural and reinforced by the lesson-only guard, current-`main` base requirement, named-check verification and `expectedHeadSha` merge. Saved reviews, comments and labels never authorise a later merge. Auto-merge is not used.
-
-Published production state derives from the repository. Draft/reviewed/published lifecycle state remains Git/PR state rather than canonical lesson metadata. A candidate that misses its Europe/Zurich publication date, cannot be independently sourced or encounters infrastructure/allowance uncertainty does not publish; Today continues to show the latest published lesson.
+Published production state derives from the repository. Draft/reviewed/published lifecycle state remains Git/PR state rather than canonical lesson metadata. Hold publication on a stale Zurich release date, unverified sources or technical or budget uncertainty. Use rolling recovery for a missed release date. Today continues to show the latest published lesson.
 
 ### Testing and quality gates
 

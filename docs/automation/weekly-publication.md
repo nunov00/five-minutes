@@ -1,8 +1,8 @@
 # Weekly publication: one ChatGPT task
 
-**Next-cycle amendment (2 December 2026).** The [rolling publication contract](rolling-publication.md) takes effect after a completed weekly cycle and recorded task handover on #210. It governs only new rolling selections. Finish the active weekly candidate under its existing contract.
+**Scope.** The [rolling contract](rolling-publication.md) governs all new selections. For rolling work, use this file only for shared safeguards and evidence at the corresponding stage. The weekday headings, old branches and dates, four-review and three-revision limits, Friday freeze, weekly expiry, setup status and saved prompts below describe the original weekly path. Never apply them to rolling lessons.
 
-Implementation #211 is merged and the single ChatGPT task is configured; activation/readback evidence is on [#210](https://github.com/nunov00/five-minutes/issues/210). Claude-side scheduling remains unverified until its own setup/readback is recorded. See [weekly task setup](weekly-task-setup.md) for both schedules and provider setup instructions; use that procedure from current main once its own qualifying review, checks and merge are verified. Authority: [ADR-0015](../adr/0015-weekly-production.md), Owner direction 30 October 2026. This contract supersedes only the weekly-specific rules explicitly listed there. Do not load proposal drafts as authority.
+Historical setup record. Implementation #211 is merged and the single ChatGPT task is configured; activation/readback evidence is on [#210](https://github.com/nunov00/five-minutes/issues/210). Claude-side scheduling remains unverified until its own setup/readback is recorded. See [weekly task setup](weekly-task-setup.md) for both schedules and provider setup instructions; use that procedure from current main once its own qualifying review, checks and merge are verified. Authority: [ADR-0015](../adr/0015-weekly-production.md), Owner direction 30 October 2026. This contract supersedes only the weekly-specific rules explicitly listed there. Do not load proposal drafts as authority.
 
 ## Activation and off switch
 

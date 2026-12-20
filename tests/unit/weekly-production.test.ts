@@ -113,7 +113,6 @@ describe('Friday publication decision',()=>{
   });
 });
 
-
 describe('weekly snapshot image transport',()=>{
   it('restores exactly the API-fetched binary bytes across JSON transport',()=>{
     const input:any=publication();input.guardInput.blobs['public/lesson-media/shadows.png']={size:4,bytes:Buffer.from([0,127,128,255])};
@@ -147,6 +146,21 @@ describe('rolling publication after the weekly handover', () => {
 
   it('publishes the reviewed lesson on Saturday and preserves its selection identity', () => {
     expect(assessWeeklyPublication(rollingPublication())).toMatchObject({eligible: true, cycle: '2026-12-10', cycleDay: 3});
+  });
+
+  it('accepts ten reservations for a day-12 technical retry but rejects eleven', () => {
+    // Assume editorial approval by day ten and a later release-date refresh.
+    // The Manager checks these facts and daily reservations on #210, outside the helper.
+    const input: ReturnType<typeof publication> = JSON.parse(JSON.stringify(rollingPublication())
+      .replaceAll('2026-12-11', '2026-12-20')
+      .replaceAll('2026-12-12', '2026-12-21'));
+    const head = input.guardInput.pr.headSha;
+    input.rounds = Array.from({length: 10}, (_, i) => ({
+      round: i + 1, head: i < 8 ? String(i).repeat(40) : head,
+    }));
+    expect(assessWeeklyPublication(input)).toMatchObject({eligible: true, cycleDay: 12});
+    input.rounds.push({round: 11, head});
+    expect(() => assessWeeklyPublication(input)).toThrow(/ledger/);
   });
 
   it('keeps the original cycle out of the rolling path', () => {

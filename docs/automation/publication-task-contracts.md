@@ -1,6 +1,6 @@
 # Automated publication task contracts
 
-For the separately activated weekly path, use [weekly-publication.md](weekly-publication.md) and ADR-0015 instead of these daily schedules/role rules. This document remains the disabled daily/rollback reference; it cannot grant weekly publication authority. Activation evidence is on #210.
+**Disabled daily workflow.** Use the [rolling contract](rolling-publication.md) for active selections. These schedules, role assignments, revision limits and same-run merge rules are retained for historical reference. See [weekly publication](weekly-publication.md) for the later weekly path and #210 for activation records.
 
 Single-version publication: read `docs/adr/0013-single-lesson-version.md`. Every lesson authoring, review, render and live-route check below now concerns the sole `adult.md` presentation at `/adult/<slug>`. Do not author or revise `teen.md`. This supersedes historical audience distinctions without changing any other safeguard.
 
@@ -156,7 +156,6 @@ Owner-approved direction: 18 October 2026. This is an extension of the existing 
 6. After a changed head, all earlier CI, source/render approval and Ready evidence is inapplicable to publication. Keep the two eligibility labels and leave the PR open for fresh baseline/e2e/lesson-guard/privacy, preview/render evidence and a complete later Reviewer pass on that head. Do not approve, merge, request auto-merge or manufacture a Ready record. Pending checks are resumed, not redrafted or repeatedly pushed. Minor-only polish does not trigger another round; the Reviewer may accept documented non-blocking MINORs.
 7. After three reserved rounds, author no further revision. A final Reviewer may still publish the last revised head if fully Ready; otherwise it records the remaining findings, labels and closes the exhausted candidate and reports the material failure once. IMPORTANT with no scheduled Writer opportunity left today follows the same terminal report/closure path, even with unused rounds. Any candidate still unmerged at Zurich midnight is stale. Later odd-hour Writer/even-hour Reviewer runs permit at most the remaining bounded rounds when the 06:00 target is missed; they never extend the date or relax gates.
 
-
 ## Reviewer task
 
 Run at 02:00, 04:00, 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00 and 20:00 Europe/Zurich. The 02:00 run assesses the first draft and available external feedback and may publish immediately when Ready. Clock changes may duplicate or skip that scheduler occurrence: duplicate runs must reconcile actual state, and a skipped spring run is recovered by 04:00, without inventing a new task or relaxing gates. The 03:00/05:00 Writer and 04:00/06:00 Reviewer runs provide two revision opportunities around the 06:00 availability target. Later runs retain same-day recovery when that target is missed. Every run repeats the complete eligibility, editorial and guarded-merge checks; this schedule grants no authority to publish before the candidate’s release timestamp (`revisedAt ?? publishedAt`) or bypass a gate.
@@ -175,7 +174,6 @@ Run at 02:00, 04:00, 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00 and 20:00 E
 12. Never trust an earlier Ready comment, review or label; never enable auto-merge. On uncertainty, source/network/render failure, scheduling failure or exhausted allowance, publish nothing.
 13. Close an unmerged automated candidate after its intended Zurich date passes.
 
-
 ### Reviewer verification of revision history
 
 The guard checks the final additions against main; it does not prove the Writer respected the revision protocol. On every candidate, obtain the first submitted head/base from GitHub submission/check evidence corroborated with the actual initial commit, not just PR prose. Inspect the complete commit ancestry, reservations/proposal records and actual submitted Reviewer assessments through the current head. Record the verified original/current heads, each transition's parent, triggering assessment, changed files, immutable-field comparisons and unique reserved/landed round counts in the review.
@@ -185,7 +183,6 @@ The guard checks the final additions against main; it does not prove the Writer 
 - Independently count unique reserved rounds (including unlanded reservations) and actual editorial transitions: neither may exceed three per identity/date and they must reconcile. Apply the Writer reconciliation cases above so unlanded losing/superseded proposals are not counted as extra landed changes. Verify every landed proposal was recorded before its update. A distinct change without the required assessment/reservation is a violation even if the final text is good.
 - A separately documented technical-recovery merge is exempt from the editorial count only after independently verifying ALL existing recovery limits, including byte-identical candidate blobs and unchanged route ownership across that refresh. It does not excuse any editorial transition, erase history or renew the three-round budget.
 - Missing/incomplete ancestry or submission evidence, mismatched identity/dates/scope, a fourth round, two rewrites without intervening assessment, a force rewrite or an unreconciled ledger means no Ready: label editorial-blocked, close and report the specific reason. This is separate Reviewer verification within the accepted shared-identity procedural model; self-reported provider identity is not authenticated.
-
 
 ## Bounded technical recovery within the Reviewer task
 
