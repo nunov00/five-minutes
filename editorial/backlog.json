@@ -1434,41 +1434,54 @@
     }
   ],
   "pipeline": {
-    "assessedAt": "2026-12-09T07:17:06Z",
-    "summary": "9 December selection. Screened all 86 pool entries and 40 published lessons. Of 66 queued records, ten distinct treatments meet the current feasibility screen. Rank ten existing ideas and add none. Greenland leads because the reader can test the same coastlines on two maps. JPEG makes rounding visible in a familiar photo. The shots example explains how changing the mix reverses a total. These are editorial predictions. Longitude enters with an east/west test. Retain the blocked mirror draft and all feedback outside this selection.",
+    "assessedAt": "2026-12-21T07:49:46Z",
+    "summary": "21 December selection. Screened 86 pool records against 40 published lessons and open work. Of 65 queued records, ten have distinct feasible treatments. Rank those ten and add no new ideas. JPEG leads: the existing lesson names rounding but never shows which pixels it changes. Roman concrete offers a paired crack test. Simpson’s paradox gives the reader a reversal they can calculate. Dark adaptation enters with a sourced threshold graph. These are editorial predictions. The blocked mirror draft remains outside the selection.",
     "ranking": [
       {
         "key": "lesson-5d0eaefd-39c4-404e-9dbb-7e75e88474f6",
         "headline": "What does a JPEG throw away when you save a photo?",
         "description": "Enlarge one small light-to-dark edge. Follow how rounding its pattern strengths changes the reconstructed picture.",
-        "hook": "Can you predict where the lost detail will show up?",
-        "rankReason": "A blurred edge gives the reader a place to look for lost information. One enlarged patch can bridge pixels, patterns and rounding in the published lesson. That extra step makes the opening less immediate than the map comparison.",
-        "relevance": "Existing revision on its original identity. Recheck the numerical example against the actual encoding before drafting.",
+        "hook": "If you round the strength of a pattern, can you tell which pixels will change?",
+        "rankReason": "The existing lesson names rounding and ringing but shows neither. Enlarge the same eight-by-eight patch before and after coarser rounding. The reader can predict the damage, inspect the decoded edge and explain why it cannot be restored.",
+        "relevance": "Evergreen revision on the existing JPEG identity. Use the actual reconstructed values at two quantisation settings. Distinguish the reversible change of representation from the loss during rounding.",
         "evidenceUrls": [
           "https://jpeg.org/jpeg/",
-          "https://www.eecs.umich.edu/courses/eecs455/jpeg_wallace.pdf"
+          "https://web.stanford.edu/class/ee398a/handouts/papers/Wallace%20-%20JPEG%20-%201992.pdf"
+        ]
+      },
+      {
+        "key": "legacy-roman-concrete",
+        "headline": "How can water help a crack in concrete seal itself?",
+        "description": "Compare water flowing through two cracked test samples. Trace the calcium from a lime-rich fragment to the carbonate that fills part of the crack.",
+        "hook": "Two samples crack. Water keeps passing through one. What changed in the other?",
+        "rankReason": "A paired experiment makes a hidden repair visible. The modern test supports the mechanism in a particular mixture. The transfer still needs an original-page comparison before drafting.",
+        "relevance": "The 2023 experiment supports a bounded mechanism. The later Pompeii excavation provides historical evidence about mixing. It did not test cracks in every ancient structure.",
+        "evidenceUrls": [
+          "https://doi.org/10.1126/sciadv.add1602",
+          "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+          "https://news.mit.edu/2025/pompeii-offers-insights-ancient-roman-building-technology-1209"
         ]
       },
       {
         "key": "legacy-simpsons-paradox",
         "headline": "How can every group improve while the total gets worse?",
-        "description": "Two players practise easy and difficult shots. Pool their results and predict how better accuracy on both kinds of shot can still give a lower total.",
+        "description": "One player practises easy and difficult shots in two sessions. Compare accuracy for each shot type, then pool the attempts and predict the overall result.",
         "hook": "Both percentages went up. How could the overall score go down?",
-        "rankReason": "Two rows of made and attempted shots let a reader discover how the mix changes the total. A stronger third card than another engineering lesson immediately after USB-C, though it asks the reader to track four counts.",
+        "rankReason": "A reader can verify the reversal with four counts and no special equipment. The explanation turns on which shots the player attempted most often. It asks more arithmetic of the reader than either visible comparison.",
         "relevance": "Evergreen statistics; a future import needs the original-page comparison and suitable teaching sources before drafting.",
         "evidenceUrls": [
           "https://www.stat.berkeley.edu/~rgiordano/imgs/JSM-2013-MH.pdf"
         ]
       },
       {
-        "key": "legacy-roman-concrete",
-        "headline": "How can some concrete seal its own cracks?",
-        "description": "Follow water entering a crack and reacting with lime-rich material in the studied mixtures.",
-        "hook": "The crack can provide the route for its own repair.",
-        "rankReason": "Water entering a crack offers a clear visual mechanism. Limit the claim to the studied mixtures and inspect the original transfer before drafting.",
-        "relevance": "Evergreen research explanation; original 2023 work is not fresh news.",
+        "key": "legacy-dark-adaptation",
+        "headline": "Why does a faint star appear only after you have waited in the dark?",
+        "description": "Follow the faintest light a person can detect after the room goes dark. Use a threshold plot to see where rods take over from cones under the illustrated conditions.",
+        "hook": "The lights are already off. Why can you now see something you missed a few minutes ago?",
+        "rankReason": "The two-part threshold curve gives the reader a prediction and a reason for the change of slope. The source and figure address the earlier deferral. Explain the graph direction and avoid promising a fixed time for everyone.",
+        "relevance": "Evergreen sensory biology. Distinct from daylight colour perception. The visual should show changing sensitivity, not just a dark room.",
         "evidenceUrls": [
-          "https://dspace.mit.edu/entities/publication/d114c164-bdc9-4faf-8cd2-bb5075acfc0e"
+          "https://www.webvision.pitt.edu/book/part-viii-psychophysics-of-vision/light-and-dark-adaptation/"
         ]
       },
       {
@@ -1529,11 +1542,10 @@
         "headline": "How can a clock tell you which way you sailed?",
         "description": "Compare local noon with a clock kept on home time. Swap an eastbound voyage for a westbound one and predict which clock is ahead.",
         "hook": "At local noon your home clock reads ten. Which way did you travel?",
-        "rankReason": "A paired east and west example gives the existing longitude lesson a concrete prediction. Map projections already offer a geography treatment with a more striking opening.",
+        "rankReason": "Swapping east and west gives the existing longitude lesson a testable prediction. Lower priority immediately after the map lesson because both start from geography and require spatial reasoning.",
         "relevance": "Evergreen revision on its existing identity. Preserve the historical distinction between local solar time and civil time.",
         "evidenceUrls": []
       }
-    ],
-    "shortfall": "The next selection run will reassess the remaining topics."
+    ]
   }
 }
