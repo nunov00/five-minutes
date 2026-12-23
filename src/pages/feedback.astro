@@ -6,37 +6,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <article class="feedback-page">
     <p class="eyebrow">Private reader feedback</p>
     <h1>Send anonymous feedback</h1>
-    <p class="lede">Report a problem or suggest an improvement. Your message is saved privately for the site owner and authorised AI workers to consider.</p>
+    <p class="lede">Tell us what you enjoyed, what went wrong or how we can improve a lesson.</p>
 
-    <form class="feedback-form card" data-feedback-form>
-      <label for="feedback-category">What is this about?</label>
-      <select id="feedback-category" name="category" required>
-        <option value="bug">Something is broken</option>
-        <option value="enhancement">An improvement or new idea</option>
-        <option value="content">A lesson or its content</option>
-        <option value="other">Something else</option>
-      </select>
-
-      <label for="feedback-message">Your message</label>
-      <textarea id="feedback-message" name="message" minlength="10" maxlength="2000" rows="8" required aria-describedby="feedback-help"></textarea>
-      <p id="feedback-help" class="form-help">10–2,000 characters. Please do not include personal or confidential information.</p>
-
+    <form class="feedback-form card" data-feedback-form method="post" action="/api/feedback" autocomplete="off">
+      <div class="feedback-step" data-feedback-edit>
+        <label for="feedback-category">What is this about?</label>
+        <select id="feedback-category" name="category" required>
+          <option value="Bug">A problem with the site or a lesson</option>
+          <option value="Feature">An improvement or new idea</option>
+          <option value="Praise">Something I enjoyed</option>
+          <option value="Other">Something else</option>
+        </select>
+        <label for="feedback-message">Your message</label>
+        <textarea id="feedback-message" name="message" maxlength="500" rows="5" required aria-describedby="feedback-help" spellcheck="false"></textarea>
+        <p id="feedback-help" class="form-help">Up to 500 characters. Leave out names, contact details and secrets. Younger readers, ask an adult to send feedback for you.</p>
+      </div>
+      <div class="feedback-step" data-feedback-preview hidden>
+        <strong data-feedback-heading tabindex="-1"></strong>
+        <p data-feedback-text dir="auto"></p>
+        <p>Check for personal details the filter missed. An AI may review your message for Five Minutes.</p>
+        <button class="button button-secondary" type="button" data-feedback-back>Edit message</button>
+      </div>
       <div class="feedback-honeypot" aria-hidden="true">
         <label for="feedback-website">Website</label>
         <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
-
       <div class="turnstile-slot" data-turnstile-widget aria-label="Abuse-prevention verification"></div>
-      <button class="button" type="submit" data-feedback-submit disabled>Send feedback</button>
+      <button class="button" type="button" data-feedback-next disabled>Preview message</button>
+      <button class="button" type="submit" data-feedback-submit hidden disabled>Send feedback</button>
       <p class="feedback-status" data-feedback-status role="status" aria-live="polite">Preparing secure feedback…</p>
       <noscript><p class="feedback-status" data-kind="error">JavaScript is required to verify and send feedback.</p></noscript>
     </form>
 
     <section aria-labelledby="feedback-privacy">
-      <h2 id="feedback-privacy">What is saved</h2>
-      <p>Five Minutes asks only for a category and message. It does not ask for your name or email address, add analytics, or attach your IP address, browser details or reading history to the saved feedback.</p>
-      <p>Cloudflare processes the request and abuse-prevention check. GitHub stores the resulting message as a private issue. Infrastructure providers may process normal connection metadata under their own policies.</p>
+      <h2 id="feedback-privacy">What gets shared?</h2>
+      <p>Sending is optional. We send your category, the message you preview and a random reference that prevents duplicate submissions. We do not attach your reading history.</p>
+      <p>Cloudflare checks for abuse. OpenAI processes the feedback for private review. We clear the message after review. Unreviewed messages expire after 30 days and are deleted during cleanup. Hosting providers may log IP addresses. Logs and backups may last longer.</p>
     </section>
   </article>
   <script>import '../lib/feedback';</script>
 </BaseLayout>
+<style>
+  .feedback-step { display: grid; gap: var(--space-3); min-width: 0; }
+  [data-feedback-text] { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

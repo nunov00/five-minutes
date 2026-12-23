@@ -16,10 +16,8 @@
   // Runtime values are managed in the Cloudflare dashboard. Preserve them
   // across repository-driven deploys rather than replacing them from config.
   "keep_vars": true,
-  "vars": {
-    // Hostname guards are derived by prepare-origin.mjs; previews remain empty.
-    "FEEDBACK_GITHUB_REPOSITORY": "nunov00/five-minutes-feedback"
-  },
+  // Hostname guards are derived by prepare-origin.mjs. Previews remain empty.
+  "vars": {},
   "durable_objects": {
     "bindings": [
       {
