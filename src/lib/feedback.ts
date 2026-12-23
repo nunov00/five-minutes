@@ -20,10 +20,20 @@ const widget = document.querySelector<HTMLElement>('[data-turnstile-widget]');
 const submit = document.querySelector<HTMLButtonElement>('[data-feedback-submit]');
 const statusElement = document.querySelector<HTMLElement>('[data-feedback-status]');
 
-function setStatus(message: string, kind: 'quiet' | 'error' | 'success' = 'quiet') {
+let verificationIssue = '';
+let notice = 'Verification complete.';
+let noticeKind: 'quiet' | 'error' | 'success' = 'quiet';
+
+function renderStatus() {
   if (!statusElement) return;
-  statusElement.textContent = message;
-  statusElement.dataset.kind = kind;
+  statusElement.textContent = verificationIssue || notice;
+  statusElement.dataset.kind = verificationIssue ? 'error' : noticeKind;
+}
+
+function setStatus(message: string, kind: typeof noticeKind = 'quiet') {
+  notice = message;
+  noticeKind = kind;
+  renderStatus();
 }
 
 function loadTurnstile(): Promise<TurnstileApi> {
@@ -57,10 +67,12 @@ async function initialise() {
     const turnstile = await loadTurnstile();
     let verificationToken = '';
     let sending = false;
-    let draft: { category: string; message: string; ref: string } | undefined;
+    let needsReload = false;
+    let draft: { category: string; message: string } | undefined;
+    let lastAttempt: { category: string; message: string; ref: string } | undefined;
     const updateButtons = () => {
-      next.disabled = sending || !verificationToken;
-      submit.disabled = sending || !verificationToken || preview.hidden;
+      next.disabled = needsReload || sending || !verificationToken;
+      submit.disabled = next.disabled || preview.hidden;
       back.disabled = sending;
     };
     const showEditor = () => {
@@ -80,9 +92,7 @@ async function initialise() {
         setStatus('Feedback requires a secure connection.', 'error');
         return;
       }
-      if (draft?.category !== category.value || draft.message !== screened) {
-        draft = { category: category.value, message: screened, ref: crypto.randomUUID() };
-      }
+      draft = { category: category.value, message: screened };
       edit.hidden = next.hidden = true;
       preview.hidden = submit.hidden = false;
       heading.textContent = category.selectedOptions[0].textContent + ' · Preview';
@@ -93,35 +103,33 @@ async function initialise() {
     });
     back.addEventListener('click', () => {
       showEditor();
-      setStatus('');
+      if (!needsReload) setStatus('');
       message.focus();
     });
+    const setVerification = (token: string, issue = '') => {
+      verificationToken = token;
+      verificationIssue = issue;
+      updateButtons();
+      renderStatus();
+    };
     const widgetId = turnstile.render(widget, {
       sitekey: config.siteKey,
       action: 'feedback',
-      callback(token) {
-        verificationToken = token;
-        updateButtons();
-        if (!statusElement?.dataset.kind || statusElement.dataset.kind === 'quiet') setStatus('Verification complete.');
-      },
-      'error-callback'() {
-        verificationToken = '';
-        updateButtons();
-        setStatus('Verification could not be completed. Please try again.', 'error');
-      },
-      'expired-callback'() {
-        verificationToken = '';
-        updateButtons();
-        setStatus('Verification expired. Please verify again.', 'error');
-      },
+      callback(token) { setVerification(token); },
+      'error-callback'() { setVerification('', 'Verification could not be completed. Please try again.'); },
+      'expired-callback'() { setVerification('', 'Verification expired. Please verify again.'); },
     });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (sending || preview.hidden || !draft || !verificationToken) return;
+      if (needsReload || sending || preview.hidden || !draft || !verificationToken) return;
       if (!navigator.onLine) {
         setStatus('You’re offline. Reconnect and try again. Nothing is queued.', 'error');
         return;
+      }
+      // Previewing a different message must not replace the retry reference.
+      if (lastAttempt?.category !== draft.category || lastAttempt.message !== draft.message) {
+        lastAttempt = { ...draft, ref: crypto.randomUUID() };
       }
       sending = true;
       updateButtons();
@@ -134,17 +142,22 @@ async function initialise() {
           referrerPolicy: 'strict-origin', signal: controller.signal,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            ...draft,
+            ...lastAttempt,
             website: new FormData(form).get('website'),
             turnstileToken: verificationToken,
           }),
         });
         const body = await result.json().catch(() => null) as null | { ok?: unknown; error?: unknown };
+        if (result.status === 202) {
+          needsReload = true;
+          setStatus('Your message was not saved. Copy it, reload this page and fill in the form without autofill.', 'error');
+          return;
+        }
         if (result.status !== 201 || body?.ok !== true) {
           setStatus(typeof body?.error === 'string' ? body.error : 'Delivery unconfirmed. Please retry here.', 'error');
           return;
         }
-        draft = undefined;
+        draft = lastAttempt = undefined;
         form.reset();
         showEditor();
         setStatus('Thank you. Your feedback was sent privately.', 'success');

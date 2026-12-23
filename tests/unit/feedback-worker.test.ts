@@ -185,6 +185,24 @@ describe('Cloudflare feedback Worker', () => {
     expect(await response.json()).toEqual({ error: 'Delivery unconfirmed. Retry here to avoid sending a duplicate.' });
   });
 
+  it.each([
+    [400, 'Please edit your comment and remove any sensitive details.'],
+    [429, 'The inbox is busy. Please try again later.'],
+    [502, 'Delivery unconfirmed. Retry here to avoid sending a duplicate.'],
+  ] as const)('handles rejection or timeout without exposing service details (%s)', async (status, error) => {
+    const fetcher = vi.fn(async (input: RequestInfo | URL) => {
+      if (String(input).includes('siteverify')) {
+        return Response.json({ success: true, hostname: new URL(origin).hostname, action: 'feedback' });
+      }
+      if (status === 502) throw new DOMException('private upstream details', 'TimeoutError');
+      return Response.json({ error: 'private upstream details' }, { status });
+    });
+    const response = await handleRequest(submission(validBody), env(), fetcher);
+    expect(response.status).toBe(status);
+    expect(await response.json()).toEqual({ error });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
   it('drops honeypot submissions without contacting Turnstile or the shared service', async () => {
     const fetcher = vi.fn();
     const response = await handleRequest(submission({ ...validBody, website: 'spam.example' }), env(), fetcher);

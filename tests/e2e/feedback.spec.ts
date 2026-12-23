@@ -10,7 +10,10 @@ test.describe('anonymous feedback', () => {
     await page.route('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', (route) => route.fulfill({
       status: 200,
       contentType: 'application/javascript',
-      body: `let retry;window.turnstile={render:(element,options)=>{element.textContent='Verified';retry=()=>options.callback('test-token');setTimeout(retry,0);return 'test-widget'},reset:()=>setTimeout(retry,0)};`,
+      body: `let retry;window.turnstile={render:(element,options)=>{element.textContent='Verified';retry=()=>options.callback('test-token');
+        window.addEventListener('expire-token',options['expired-callback']);
+        window.addEventListener('refresh-token',retry);
+        setTimeout(retry,0);return 'test-widget'},reset:()=>setTimeout(retry,0)};`,
     }));
   });
 
@@ -56,6 +59,12 @@ test.describe('anonymous feedback', () => {
     expect(refs).toEqual([]);
     await send.click();
     await expect(page.getByRole('status')).toContainText('Delivery unconfirmed');
+    await page.getByRole('button', { name: 'Edit message' }).click();
+    await page.getByLabel('Your message').fill('Different preview.');
+    await next.click();
+    await page.getByRole('button', { name: 'Edit message' }).click();
+    await page.getByLabel('Your message').fill('Good!');
+    await next.click();
     await send.click();
     await expect(send).toBeEnabled();
     expect(refs).toHaveLength(2);
@@ -67,6 +76,35 @@ test.describe('anonymous feedback', () => {
     await expect(send).toBeEnabled();
     expect(refs).toHaveLength(3);
     expect(refs[2]).not.toBe(refs[1]);
+  });
+
+  test('verification refresh restores the preview notice after expiry', async ({ page }) => {
+    await page.goto('/feedback');
+    await page.getByLabel('Your message').fill('Thank you! name@example.com');
+    await page.getByRole('button', { name: 'Preview message' }).click();
+    const status = page.getByRole('status');
+    const send = page.getByRole('button', { name: 'Send feedback' });
+    await page.evaluate(() => window.dispatchEvent(new Event('refresh-token')));
+    await expect(status).toHaveText('Some details were removed.');
+    await page.evaluate(() => window.dispatchEvent(new Event('expire-token')));
+    await expect(send).toBeDisabled();
+    await expect(status).toContainText('Verification expired');
+    await page.evaluate(() => window.dispatchEvent(new Event('refresh-token')));
+    await expect(send).toBeEnabled();
+    await expect(status).toHaveText('Some details were removed.');
+  });
+
+  test('a dropped submission gives recovery advice without encouraging a duplicate send', async ({ page }) => {
+    await page.route('**/api/feedback', route => route.fulfill({ json: { ok: true }, status: 202 }));
+    await page.goto('/feedback');
+    await page.getByLabel('Your message').fill('Great quiz!');
+    await page.getByRole('button', { name: 'Preview message' }).click();
+    const send = page.getByRole('button', { name: 'Send feedback' });
+    await send.click();
+    await expect(page.getByRole('status')).toContainText('reload this page');
+    await page.evaluate(() => window.dispatchEvent(new Event('refresh-token')));
+    await expect(send).toBeDisabled();
+    await expect(page.locator('[data-feedback-text]')).toHaveText('Great quiz!');
   });
 
   test('keeps the form disabled when runtime configuration is unavailable', async ({ page }) => {

@@ -10,7 +10,7 @@ src/ (Astro, provider-neutral) --npm run build--> dist/ (plain static files)
                      any static host  <--------------+-------------->  Cloudflare static assets
                                                                             |
                                                 /api/feedback -------> Worker adapter
-                                                                       (Turnstile + GitHub)
+                                                                       (Turnstile + shared Feedback)
                                                 /api/analytics ------> Worker adapter
                                                                        (daily aggregate DO)
 ```
