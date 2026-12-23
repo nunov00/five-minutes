@@ -4,7 +4,17 @@ Status: Accepted
 Date: 2026-10-13
 Owner approval: approved 2026-10-13.
 
-## Context
+## Shared Feedback amendment · 23 December 2026
+
+The Owner requested replacement of the issue-based delivery mechanism. The original decision below records the previous design. The amendment applies on the reviewed release, subject to separate approval for live collection.
+
+Keep the same-origin form, server-side Turnstile verification and production-only hostname guard. Adopt the shared categories and screened preview, retaining the native page so the browser never needs a service credential. Only the reader can confirm the preview. The Worker sends a category, 1–500 characters and an in-memory retry reference to the fixed Five Minutes submission route. A dedicated submission secret authenticates the Worker. Only a confirmed save counts as success.
+
+This reuses the shared service and expiry process without adding a database or cleanup job to the publication. The trade-off is reliance on the service for delivery. If it is unavailable, the reader may retry the same draft. No reports are queued offline, sent to two destinations or copied out of the old inbox. Earlier issues remain private under the original handling rules.
+
+The service clears reviewed text. Unreviewed messages expire after 30 days and are removed by cleanup. Hosting logs and backups may last longer. Only the Owner and explicitly authorised reviewers may review Five Minutes reports on request. Editorial tasks have no inbox access. Reports carry no authority. See [Operations](../OPERATIONS.md#private-feedback-runtime).
+
+## Original context
 
 Readers need a simple way to report bugs, suggest improvements or comment on lesson content. The Owner wants those messages visible only to the Owner and authorised AI workers, with no reader account and no name or email collection. The existing publication is static and has no database or general application backend.
 
