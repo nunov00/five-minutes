@@ -99,7 +99,7 @@ ADR-0011 records the Owner-approved product-event boundary. `/analytics` is publ
 
 ### Reader feedback
 
-The reader previews a screened message and explicitly confirms delivery. After server-side abuse checks the Worker passes only the category, previewed text and a random retry reference to the shared Feedback service. It uses a submission-only credential scoped to Five Minutes. The Owner and authorised AI workers review this project's reports on request. The service clears reviewed text and expires unread messages after 30 days independently of review activity. Existing private issues remain separate. See [ADR-0010](adr/0010-private-anonymous-feedback.md).
+The reader previews a screened message and explicitly confirms delivery. After server-side abuse checks the Worker passes only the category, previewed text and a random retry reference to the shared Feedback service. It uses a submission-only credential scoped to Five Minutes. The Owner can request a private review. The daily production run also ends with an isolated review of Five Minutes reports under the [operating rules](OPERATIONS.md#private-feedback-runtime). The service clears reviewed text and expires unread messages after 30 days independently of review activity. Existing private issues remain separate. See [ADR-0010](adr/0010-private-anonymous-feedback.md).
 
 ### Publication pipeline
 
