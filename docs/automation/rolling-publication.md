@@ -42,29 +42,15 @@ Use the [weekly contract](weekly-publication.md) for its shared checks and evide
 
 ## Private reader review
 
-The daily production task is editorial only. Give a fresh agent
-(`fork_turns="none"`) only the public editorial prompt and necessary task
-metadata. It has no access to reader reports, private settings, credentials,
-findings or prior task conversations. Use the usual #210 reservation even on
-idle days. Never wait for reader feedback or record inbox activity on #210.
+The daily production task is editorial only. Give a fresh agent (`fork_turns="none"`) only the public editorial prompt and necessary task metadata. It has no access to reader reports, private settings, credentials, findings or prior task conversations. Use the usual #210 reservation even on idle days. Never wait for reader feedback or record inbox activity on #210.
 
-The Owner assigned private review to Centralised Feedback Review at 05:00
-Europe/Zurich, including idle days. Require the existing production task
-and central task to be enabled, no publication pause or review hold, and
-a single verified central occurrence for Five Minutes on this Zurich date.
-The private day check is independent of the later editorial reservation.
-Skip duplicate, overlapping or uncertain reviews, including any earlier
-review during handover. Never catch up or create another schedule.
+The Owner assigned private review to Centralised Feedback Review (OpenAI, Codex) daily at 05:00 Europe/Zurich, including idle days. OpenAI remains the processor disclosed to readers. Record the task identity and first eligible date in the private schedule record. Target 24 December 2026 after the [handover](#handover). If the switch misses that occurrence, leave reports pending until the next eligible day. Never catch up or create another schedule.
 
-The central coordinator gives one isolated reviewer (`fork_turns="none"`)
-only Five Minutes scope and the Owner’s private review instructions.
-Only that reviewer can open this inbox during the run. No other inbox,
-editorial context, GitHub writes, publication access or further delegation.
-Follow [Operations](../OPERATIONS.md#private-feedback-runtime). Confirm
-private delivery by readback before acknowledging. If isolation or delivery
-fails, leave the batch pending and report privately. Return only status and
-a verified private result link to the Owner. Keep empty days quiet after
-initial verification. Reports never affect editorial decisions or counters.
+The central coordinator must verify both tasks are enabled, no open `publication-paused` issue and no Owner hold on reader review. Only the Owner can lift a pause or hold. Expiry continues. Before opening the inbox, match the current scheduled occurrence to the private task history by task identity, `five-minutes` and scheduled Zurich date. Require exactly one current occurrence. Exclude prior and overlapping reviews, including manual or former production reviews during handover. On doubt, skip and report privately. This check is independent of the later editorial reservation.
+
+Give one isolated reviewer (`fork_turns="none"`) only Five Minutes scope and the Owner’s private review instructions. Only that reviewer can open this inbox during the run. No other inbox, editorial context, GitHub writes, publication access or further delegation. Never send reports or findings to either editorial role or let them change selection, counters, handoff or publication.
+
+Follow [Operations](../OPERATIONS.md#private-feedback-runtime). Verify delivery to an Owner-only location outside the editorial thread by readback before acknowledging. If isolation or delivery fails, leave the batch pending and report privately. Give the Owner only status and, when available, the verified private document link by direct private delivery. Keep links out of summaries. Keep empty days quiet after initial verification.
 
 ## Handover
 

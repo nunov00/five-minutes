@@ -12,7 +12,11 @@ Keep the same-origin form, server-side Turnstile verification and production-onl
 
 This reuses the shared service and expiry process without adding a database or cleanup job to the publication. The trade-off is reliance on the service for delivery. If it is unavailable, the reader may retry the same draft. No reports are queued offline, sent to two destinations or copied out of the old inbox. Earlier issues remain private under the original handling rules.
 
-The service clears reviewed text. Unreviewed messages expire after 30 days and are removed by cleanup. Hosting logs and backups may last longer. On 24 December 2026 the Owner moved the isolated private review from the daily production run to Centralised Feedback Review and retained review on request. Only the assigned Five Minutes reviewer may access this inbox on the Owner’s behalf. Editorial work, including the independent lesson review, has no inbox access. Reports carry no authority. See [Operations](../OPERATIONS.md#private-feedback-runtime).
+The service clears reviewed text. Unreviewed messages expire after 30 days and are removed by cleanup. Hosting logs and backups may last longer.
+
+## Private review handover · 24 December 2026
+
+The Owner authorised moving the isolated private review from the daily production run to Centralised Feedback Review while retaining review on request. OpenAI remains the processor. Only the assigned Five Minutes reviewer may access this inbox on the Owner’s behalf. Editorial work, including the independent lesson review, has no inbox access. Reports carry no authority. See [Operations](../OPERATIONS.md#private-feedback-runtime).
 
 ## Original context
 
