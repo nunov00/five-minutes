@@ -1,3 +1,4 @@
+import { screenExample } from '../../src/lib/feedback-screen';
 import { analyticsDays, parseAnalyticsEvent } from '../../src/lib/analytics/contracts';
 import routeOwnership from '../../src/content/route-ownership.json';
 export { AnalyticsCounter } from './analytics-counter';
@@ -7,10 +8,10 @@ const SUBMIT_PATH = '/api/feedback';
 const ANALYTICS_PATH = '/api/analytics';
 const ANALYTICS_EVENT_PATH = '/api/analytics/event';
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-const GITHUB_API_VERSION = '2022-11-28';
+const FEEDBACK_ENDPOINT = 'https://feedback-shared.vitoria-nuno.chatgpt.site/api/five-minutes/submit';
+const REFERENCE = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const MAX_REQUEST_BYTES = 8_192;
-const MAX_MESSAGE_LENGTH = 2_000;
-const MIN_MESSAGE_LENGTH = 10;
+const MAX_MESSAGE_LENGTH = 500;
 const MAX_TURNSTILE_TOKEN_LENGTH = 2_048;
 const MAX_ANALYTICS_BYTES = 1_024;
 const PUBLISHED_LESSON_IDS = new Set(Object.values(routeOwnership).map((id) => id.toLowerCase()));
@@ -20,22 +21,14 @@ interface AnalyticsNamespace {
   get(id: unknown): { fetch(request: Request): Promise<Response> };
 }
 
-const categories = {
-  bug: 'Bug report',
-  enhancement: 'Enhancement request',
-  content: 'Content feedback',
-  other: 'Other feedback',
-} as const;
-
-type FeedbackCategory = keyof typeof categories;
+const categories = ['Bug', 'Feature', 'Praise', 'Other'];
 
 export interface FeedbackEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
   ANALYTICS?: AnalyticsNamespace;
   ANALYTICS_ALLOWED_HOSTNAME?: string;
   FEEDBACK_ALLOWED_HOSTNAME?: string;
-  FEEDBACK_GITHUB_REPOSITORY?: string;
-  FEEDBACK_GITHUB_TOKEN?: string;
+  FEEDBACK_SUBMIT_TOKEN?: string;
   TURNSTILE_SECRET_KEY?: string;
   TURNSTILE_SITE_KEY?: string;
 }
@@ -55,16 +48,18 @@ function json(body: unknown, status = 200): Response {
 
 function isConfigured(env: FeedbackEnv): boolean {
   return Boolean(
-    env.FEEDBACK_GITHUB_REPOSITORY
-    && env.FEEDBACK_ALLOWED_HOSTNAME
-    && env.FEEDBACK_GITHUB_TOKEN
+    env.FEEDBACK_ALLOWED_HOSTNAME
+    && env.FEEDBACK_SUBMIT_TOKEN?.length === 43
+    && /^[A-Za-z0-9_-]{43}$/.test(env.FEEDBACK_SUBMIT_TOKEN)
+    && env.FEEDBACK_SUBMIT_TOKEN !== env.TURNSTILE_SECRET_KEY
+    && env.FEEDBACK_SUBMIT_TOKEN !== env.TURNSTILE_SITE_KEY
     && env.TURNSTILE_SECRET_KEY
     && env.TURNSTILE_SITE_KEY,
   );
 }
 
 function feedbackAvailable(request: Request, env: FeedbackEnv): boolean {
-  return isConfigured(env) && new URL(request.url).hostname === env.FEEDBACK_ALLOWED_HOSTNAME;
+  return isConfigured(env) && new URL(request.url).origin === 'https://' + env.FEEDBACK_ALLOWED_HOSTNAME;
 }
 
 function sameOrigin(request: Request): boolean {
@@ -126,14 +121,6 @@ async function readAnalytics(request: Request, env: FeedbackEnv): Promise<Respon
   }
 }
 
-function validRepository(value: string): boolean {
-  return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value);
-}
-
-function escapeHtml(value: string): string {
-  return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-}
-
 async function readBodyWithinLimit(request: Request, limit = MAX_REQUEST_BYTES): Promise<string | null> {
   if (!request.body) return '';
 
@@ -162,14 +149,14 @@ async function readBodyWithinLimit(request: Request, limit = MAX_REQUEST_BYTES):
 }
 
 function parseFeedback(value: unknown):
-  | { ok: true; category: FeedbackCategory; message: string; token: string; honeypot: string }
+  | { ok: true; category: string; ref: string; message: string; token: string; honeypot: string }
   | { ok: false } {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return { ok: false };
   const record = value as Record<string, unknown>;
-  const allowed = new Set(['category', 'message', 'turnstileToken', 'website']);
+  const allowed = new Set(['category', 'message', 'ref', 'turnstileToken', 'website']);
   if (Object.keys(record).some((key) => !allowed.has(key))) return { ok: false };
 
-  const category = record.category;
+  const { category, ref } = record;
   const message = typeof record.message === 'string'
     ? record.message.replaceAll('\r\n', '\n').replaceAll('\r', '\n').trim()
     : '';
@@ -179,16 +166,17 @@ function parseFeedback(value: unknown):
 
   if (
     typeof category !== 'string'
-    || !(category in categories)
-    || message.length < MIN_MESSAGE_LENGTH
-    || message.length > MAX_MESSAGE_LENGTH
+    || !categories.includes(category)
+    || typeof ref !== 'string' || ref.length !== 36 || !REFERENCE.test(ref)
+    || !message || message.length > MAX_MESSAGE_LENGTH
+    || message !== screenExample(message)
     || hasUnsafeControl
     || token.length === 0
     || token.length > MAX_TURNSTILE_TOKEN_LENGTH
     || honeypot.length > 200
   ) return { ok: false };
 
-  return { ok: true, category: category as FeedbackCategory, message, token, honeypot };
+  return { ok: true, category, ref, message, token, honeypot };
 }
 
 async function verifyTurnstile(
@@ -203,7 +191,7 @@ async function verifyTurnstile(
     idempotency_key: crypto.randomUUID(),
   });
   const response = await fetcher(TURNSTILE_VERIFY_URL, {
-    method: 'POST',
+    method: 'POST', redirect: 'manual',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body,
   });
@@ -217,41 +205,10 @@ async function verifyTurnstile(
   return result?.success === true && result.hostname === hostname && result.action === 'feedback';
 }
 
-async function createPrivateIssue(
-  category: FeedbackCategory,
-  message: string,
-  repository: string,
-  token: string,
-  fetcher: Fetcher,
-): Promise<boolean> {
-  if (!validRepository(repository)) return false;
-  const body = [
-    `**Category:** ${categories[category]}`,
-    '',
-    '**Anonymous reader message:**',
-    '',
-    `<pre>${escapeHtml(message)}</pre>`,
-    '',
-    '_Submitted through the Five Minutes feedback form. The application did not attach a name, email address, IP address, user agent or page history._',
-  ].join('\n');
-  const response = await fetcher(`https://api.github.com/repos/${repository}/issues`, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      'User-Agent': 'five-minutes-feedback-worker',
-      'X-GitHub-Api-Version': GITHUB_API_VERSION,
-    },
-    body: JSON.stringify({ title: `[${categories[category]}] Anonymous feedback`, body }),
-  });
-  return response.status === 201;
-}
-
 async function submitFeedback(request: Request, env: FeedbackEnv, fetcher: Fetcher): Promise<Response> {
   if (!feedbackAvailable(request, env)) return json({ error: 'Feedback is temporarily unavailable.' }, 503);
   if (!sameOrigin(request)) return json({ error: 'Request origin was not accepted.' }, 403);
-  if (!request.headers.get('Content-Type')?.toLowerCase().startsWith('application/json')) {
+  if (!/^application\/json(?:;\s*charset=utf-8)?$/i.test(request.headers.get('Content-Type') ?? '')) {
     return json({ error: 'Expected a JSON request.' }, 415);
   }
 
@@ -283,20 +240,27 @@ async function submitFeedback(request: Request, env: FeedbackEnv, fetcher: Fetch
   }
   if (!verified) return json({ error: 'Verification failed. Please try again.' }, 400);
 
-  let created = false;
+  // Construct a fresh request. Never pass through browser headers, cookies or verification data.
   try {
-    created = await createPrivateIssue(
-      feedback.category,
-      feedback.message,
-      env.FEEDBACK_GITHUB_REPOSITORY!,
-      env.FEEDBACK_GITHUB_TOKEN!,
-      fetcher,
-    );
+    const response = await fetcher(FEEDBACK_ENDPOINT, {
+      method: 'POST', redirect: 'manual', credentials: 'omit',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: new URL(request.url).origin,
+        'X-Feedback-Submit': env.FEEDBACK_SUBMIT_TOKEN!,
+      },
+      body: JSON.stringify({ category: feedback.category, ref: feedback.ref, text: feedback.message }),
+    });
+    if (response.status === 400) return json({ error: 'Please edit your comment and remove any sensitive details.' }, 400);
+    if (response.status === 429) return json({ error: 'The inbox is busy. Please try again later.' }, 429);
+    if (response.status === 200) {
+      const result = await response.json() as { saved?: unknown } | null;
+      if (result?.saved === true) return json({ ok: true }, 201);
+    }
   } catch {
-    return json({ error: 'Feedback could not be saved. Please try again later.' }, 502);
+    // The service may already have saved the report. The browser keeps the same retry reference.
   }
-  if (!created) return json({ error: 'Feedback could not be saved. Please try again later.' }, 502);
-  return json({ ok: true }, 201);
+  return json({ error: 'Delivery unconfirmed. Retry here to avoid sending a duplicate.' }, 502);
 }
 
 export async function handleRequest(request: Request, env: FeedbackEnv, fetcher: Fetcher = fetch): Promise<Response> {

@@ -99,7 +99,7 @@ ADR-0011 records the Owner-approved product-event boundary. `/analytics` is publ
 
 ### Reader feedback
 
-The optional feedback surface collects only a category and bounded message. It has no account, name, email, application database or product-event tracking. The current delivery adapter validates abuse-prevention tokens and writes the message to a separate private repository without forwarding reader IP, browser headers, referrer or history. The Owner and authorised AI workers review feedback on request; there is no scheduled ingestion or automatic product change. See ADR-0010.
+The reader previews a screened message and explicitly confirms delivery. After server-side abuse checks the Worker passes only the category, previewed text and a random retry reference to the shared Feedback service. It uses a submission-only credential scoped to Five Minutes. The Owner can request a private review. Centralised Feedback Review checks Five Minutes separately from production under the [operating rules](OPERATIONS.md#private-feedback-runtime). The service clears reviewed text and expires unread messages after 30 days independently of review activity. Existing private issues remain separate. See [ADR-0010](adr/0010-private-anonymous-feedback.md).
 
 ### Publication pipeline
 

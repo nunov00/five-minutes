@@ -3,7 +3,7 @@ import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 import {configuredOrigin} from '../../src/lib/site-origin.mjs';
 import {deploymentConfig} from '../../deploy/cloudflare/prepare-origin.mjs';
-const template={vars:{FEEDBACK_GITHUB_REPOSITORY:'owner/feedback'},previews:{},assets:{directory:'../../dist'}};
+const template={vars:{},previews:{},assets:{directory:'../../dist'}};
 describe('portable publication origin',()=>{
  it('preserves an explicitly absent origin and normalises a configured HTTPS origin',()=>{
   expect(configuredOrigin(undefined)).toBeUndefined();expect(configuredOrigin('')).toBeUndefined();
