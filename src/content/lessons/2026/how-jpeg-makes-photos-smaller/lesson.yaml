@@ -3,6 +3,7 @@ id: 5d0eaefd-39c4-404e-9dbb-7e75e88474f6
 slug: how-jpeg-makes-photos-smaller
 aliases: []
 publishedAt: 2026-10-03T18:00:00+02:00
+revisedAt: '2026-12-25T05:00:00+01:00'
 topic: technology
 subtopic: computing
 concepts: [jpeg, lossy-compression, quantization]
@@ -24,6 +25,23 @@ sources:
     publisher: arXiv
     accessedAt: 2026-10-03
     note: Technical overview of the major stages in baseline JPEG compression.
+  - title: The JPEG Still Picture Compression Standard
+    url: https://web.stanford.edu/class/ee398a/handouts/papers/Wallace%20-%20JPEG%20-%201992.pdf
+    publisher: IEEE Transactions on Consumer Electronics
+    accessedAt: 2026-12-22
+    note: Wallace explains the baseline eight-by-eight transform, quantisation, reconstruction and zero-run coding.
+imageRights:
+  - src: /lesson-media/how-jpeg-makes-photos-smaller-vfeather.webp
+    origin: generated
+    creator: OpenAI image generation for Five Minutes
+    licence: Generated output under applicable OpenAI Europe terms.
+    sourceUrl: https://openai.com/policies/eu-terms-of-use/
+    evidence: Original text-only conceptual illustration, image request 1, planning and reservation on issue 210 comment 7942041642. No reference image.
+  - src: /lesson-media/how-jpeg-makes-photos-smaller-vedge.webp
+    origin: original-code
+    creator: Five Minutes
+    licence: Original explanatory graphic created for Five Minutes.
+    evidence: Original grayscale input, eight identical rows with three pixels at 32 and five at 200. Pillow JPEG quality 95 and 10, decoded brightness values drawn directly from the first pixel row.
 provenance:
   createdAt: 2026-10-03T16:21:11+02:00
   createdBy: { type: ai, provider: openai, model: gpt-5.6-sol, promptVersion: editorial-calibration-v1 }

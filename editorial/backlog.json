@@ -814,7 +814,7 @@
       "kind": "revision",
       "lessonId": "5d0eaefd-39c4-404e-9dbb-7e75e88474f6",
       "slug": "how-jpeg-makes-photos-smaller",
-      "state": "queued",
+      "state": "complete",
       "priority": 11,
       "queuedAt": "2026-10-18T10:21:24Z",
       "reason": "Adult jumps from pixels to a discrete cosine transform without an accessible worked image; both editions finish with artefact lists.",
@@ -822,7 +822,10 @@
         "Use a concrete image detail to explain representation and rounding; assess an image/diagram that reveals the trade-off and give Adult a developed extra layer.",
         "Re-fetch material sources and review both editions, figures and activity decisions against the complete current standard.",
         "2026-10-23 reassessment record (not a new publication gate; weekly ranking not activated): Weekly pool screen: defer-correction. Needs a comprehension correction: bridge pixels to patterns with a concrete block example; do not wait for a weekly slot. Published text screen: needs correction. Pixels jump to discrete cosine transform and spatial-frequency patterns without an accessible bridge; add one small worked image. See docs/editorial/weekly-pool-reassessment-2026-10-23.md."
-      ]
+      ],
+      "completedAt": "2026-12-25T05:00:00+01:00",
+      "destinationId": "5d0eaefd-39c4-404e-9dbb-7e75e88474f6",
+      "destinationSlug": "how-jpeg-makes-photos-smaller"
     },
     {
       "key": "lesson-3cebf076-45ac-49ea-9b01-bd0917fb1c13",
@@ -1438,18 +1441,6 @@
     "summary": "21 December selection. Screened 86 pool records against 40 published lessons and open work. Of 65 queued records, ten have distinct feasible treatments. Rank those ten and add no new ideas. JPEG leads: the existing lesson names rounding but never shows which pixels it changes. Roman concrete offers a paired crack test. Simpson’s paradox gives the reader a reversal they can calculate. Dark adaptation enters with a sourced threshold graph. These are editorial predictions. The blocked mirror draft remains outside the selection.",
     "ranking": [
       {
-        "key": "lesson-5d0eaefd-39c4-404e-9dbb-7e75e88474f6",
-        "headline": "What does a JPEG throw away when you save a photo?",
-        "description": "Enlarge one small light-to-dark edge. Follow how rounding its pattern strengths changes the reconstructed picture.",
-        "hook": "If you round the strength of a pattern, can you tell which pixels will change?",
-        "rankReason": "The existing lesson names rounding and ringing but shows neither. Enlarge the same eight-by-eight patch before and after coarser rounding. The reader can predict the damage, inspect the decoded edge and explain why it cannot be restored.",
-        "relevance": "Evergreen revision on the existing JPEG identity. Use the actual reconstructed values at two quantisation settings. Distinguish the reversible change of representation from the loss during rounding.",
-        "evidenceUrls": [
-          "https://jpeg.org/jpeg/",
-          "https://web.stanford.edu/class/ee398a/handouts/papers/Wallace%20-%20JPEG%20-%201992.pdf"
-        ]
-      },
-      {
         "key": "legacy-roman-concrete",
         "headline": "How can water help a crack in concrete seal itself?",
         "description": "Compare water flowing through two cracked test samples. Trace the calcium from a lime-rich fragment to the carbonate that fills part of the crack.",
@@ -1546,6 +1537,7 @@
         "relevance": "Evergreen revision on its existing identity. Preserve the historical distinction between local solar time and civil time.",
         "evidenceUrls": []
       }
-    ]
+    ],
+    "shortfall": "The next selection run will reassess the remaining topics."
   }
 }
