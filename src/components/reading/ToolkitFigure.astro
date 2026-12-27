@@ -93,7 +93,7 @@ const cycleNodes=nodes.map((node,index)=>({node,index,x:150+100*Math.sin(2*Math.
  <p class="toolkit-note" aria-hidden="true">{figure.data.unit ? `${figure.data.unit}. ` : ''}All bars start at zero and share one scale.</p>
  </div>}
 {explore && <FigureGuide id={id} label={explore.label} states={explore.choices.map(choice=>({
-  title:`${choice.label} · ${items[items.length-1].label} ${choice.display}`, note:choice.note,
+  option:choice.label, title:`${items[items.length-1].label} ${choice.display}`, note:choice.note,
   width:100*choice.value/maximum, display:choice.display,
 }))}/>}
 {stepNotes && <FigureGuide id={id} states={stepNotes.map((note,index)=>({

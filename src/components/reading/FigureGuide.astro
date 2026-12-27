@@ -2,25 +2,26 @@
 interface Props {
   id: string;
   label?: string;
-  states: { title: string; note: string; width?: number; display?: string }[];
+  states: { option?: string; title: string; note: string; width?: number; display?: string }[];
 }
 const {id, label, states} = Astro.props;
 ---
 <div data-figure-guide={label ? 'compare' : 'sequence'}>
-  {label ? <>
-    <label for={`${id}-choice`}>{label}</label>
-    <div data-guide-controls hidden>
-      <input type="range" id={`${id}-choice`} min="0" max={states.length-1} step="1" value="0"
-        list={`${id}-ticks`} autocomplete="off" aria-valuetext={states[0].title}/>
-      <datalist id={`${id}-ticks`}>{states.map((_,index)=><option value={index}/>)}</datalist>
+  {label ? <fieldset data-guide-controls hidden>
+    <legend>{label}</legend>
+    <div class="guide-options">
+      {states.map((state, index)=><label class="activity-choice">
+        <input type="radio" name={`${id}-choice`} value={index} checked={index===0} autocomplete="off"/>
+        <span>{state.option}</span>
+      </label>)}
     </div>
-  </> : <div class="guide-buttons" data-guide-controls hidden>
+  </fieldset> : <div class="guide-buttons" data-guide-controls hidden>
     <button type="button" class="button button-secondary" data-previous>Previous</button>
     <button type="button" class="button" data-next>Next</button>
   </div>}
   <div class="guide-notes" role="status" aria-live="polite" aria-atomic="true">
     {states.map(state=><div data-guide-note data-width={state.width} data-display={state.display}>
-      <strong>{state.title}</strong>
+      <strong>{state.option && <span class="guide-option">{state.option} · </span>}{state.title}</strong>
       {state.note}
     </div>)}
   </div>
@@ -36,21 +37,19 @@ const {id, label, states} = Astro.props;
     const selectNote = (index: number) =>
       notes.forEach((note, i) => note.toggleAttribute('data-current', i === index));
 
-    const range = controls.querySelector('input');
-    if (range) {
+    if (guide.dataset.figureGuide === 'compare') {
+      const options = [...controls.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
       const value = figure.querySelector<HTMLElement>('[data-guide-value]');
       const bar = figure.querySelector<HTMLElement>('li:last-child .proportional-track span');
-      if (!value || !bar || range.type !== 'range') continue;
-      const compare = () => {
-        const index = range.valueAsNumber;
+      if (!value || !bar || options.length !== notes.length) continue;
+      const compare = (index: number) => {
         const note = notes[index];
         value.textContent = note.dataset.display!;
         bar.style.width = `${Number(note.dataset.width)}%`;
-        range.setAttribute('aria-valuetext', note.querySelector('strong')!.textContent!);
         selectNote(index);
       };
-      range.addEventListener('input', compare);
-      compare();
+      options.forEach((option, i) => option.addEventListener('change', () => compare(i)));
+      compare(Math.max(0, options.findIndex(option => option.checked)));
     } else {
       const nodes = [...figure.querySelectorAll<HTMLElement>('.concept-node')];
       const previous = controls.querySelector<HTMLButtonElement>('[data-previous]');
@@ -83,16 +82,11 @@ const {id, label, states} = Astro.props;
     padding-top: var(--space-3);
     border-top: 1px solid var(--color-border);
   }
-  [data-figure-guide] label { font-weight: 650; }
-  [data-guide-controls] { margin-bottom: var(--space-2); }
-  [data-guide-controls] input {
-    display: block;
-    width: 100%;
-    min-height: var(--tap-target);
-    margin: 0;
-    accent-color: var(--color-accent);
-    cursor: pointer;
-  }
+  [data-guide-controls] { margin: 0 0 var(--space-2); min-width: 0; padding: 0; border: 0; }
+  [data-guide-controls] legend { padding: 0; font-weight: 650; }
+  .guide-options { display: flex; flex-wrap: wrap; column-gap: var(--space-4); }
+  .guide-options .activity-choice { max-width: 100%; gap: var(--space-2); }
+  [data-figure-guide][data-ready] .guide-option { display: none; }
   [data-guide-controls][hidden] { display: none; }
   .guide-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   .guide-buttons button.button { padding-inline: var(--space-2); font-weight: 600; overflow-wrap: anywhere; }
@@ -111,6 +105,8 @@ const {id, label, states} = Astro.props;
     overflow-wrap: anywhere;
   }
   .guide-values i { font-style: normal; }
+  .concept-sequence:has(+ [data-figure-guide]) .concept-nodes { gap: 32px; }
+  .concept-sequence:has(+ [data-figure-guide]) .concept-arrow { top: calc(100% + 6px); }
   .concept-node[data-current] .concept-symbol {
     background: var(--color-accent);
     color: var(--color-accent-contrast);

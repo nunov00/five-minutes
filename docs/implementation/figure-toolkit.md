@@ -53,45 +53,55 @@ Proportional items retain the existing `{label, value, display}` fields, with la
 
 ## Let the reader try one change
 
-Both options are optional schema-v2 data. The app renders every outcome in ordinary text first. The reader can skip the controls. Add one only if the comparison or the timing explains something the static version misses. Keep the caption and alt text true across states. Keep the essential explanation in the core.
+Use these optional schema-v2 fields only when changing one input or pausing between steps helps explain the mechanism. Keep the essential explanation in the core. Readers can skip the controls. Without JavaScript, the app shows every outcome in order as ordinary text. Keep the caption and alt text accurate in every state.
 
-**Adjustable comparison.** Add `explore` to proportional bars. The first items are fixed references. Only the last bar moves. The app sets the scale once from zero to the largest value across all items and choices. Here the route stays the same length.
+**Adjustable comparison.** Add `explore` to proportional bars. Name the reference and result bars in the alt text or caption. Only the last bar changes. The scale stays fixed from zero to the largest value across all items and choices. In this example a train covers 60 km each way. Changing its return speed shows why it can never average 60 km/h once the outward trip has taken two hours.
 
 ```yaml
 type: comparison-bars
-alt: Journey times for the same sixty kilometres at different speeds.
-caption: Compare each trip with an hour at 60 km/h.
+alt: Target time for a 60 km/h average is 120 minutes. Round trip time always exceeds it because the first 60 km at 30 km/h take all 120 minutes.
+caption: A train travels 60 km at 30 km/h, then returns along the same route. Can it cover all 120 km in 120 minutes to average 60 km/h?
 data:
   style: proportional
-  unit: Minutes
+  unit: 60 km out at 30 km/h, then 60 km back
   items:
-    - {label: At 60 km/h, value: 60, display: 60 min}
-    - {label: Your time, value: 48, display: 48 min}
+    - {label: Target time, value: 120, display: 120 min}
+    - {label: Round trip time, value: 180, display: 180 min}
   explore:
-    label: Choose a speed for the same 60 km
+    label: Choose a return speed
     choices:
-      - {label: 75 km/h, value: 48, display: 48 min, note: You save twelve minutes.}
-      - {label: 90 km/h, value: 40, display: 40 min, note: The next increase saves only eight more minutes.}
+      - label: 60 km/h
+        value: 180
+        display: 180 min
+        note: At 30 km/h the first 60 km take all 120 minutes. The return trip adds another 60 minutes.
+      - label: 120 km/h
+        value: 150
+        display: 150 min
+        note: At twice the target speed, the train gets home in 30 minutes. The outward trip still takes 120 minutes.
+      - label: 240 km/h
+        value: 135
+        display: 135 min
+        note: Even at 240 km/h the train needs 15 minutes to get back. Any return trip pushes the total past 120 minutes.
 ```
 
-Give the control a label of up to 40 characters. Use 2–5 distinct choice labels (24 characters each), the same bounds as bar values and displays (16 characters per display), and short notes (120 characters). Match the initial choice to the last bar exactly. At least one choice must change the value. Each stop selects a supplied case. There is no interpolation or formula language.
+Give the control a label of up to 40 characters. Supply 2–5 distinct choices with labels up to 24 characters, notes up to 120 characters and the usual bar value and display limits. The first choice must match the last bar's value and display exactly. At least one choice must change the value. Each radio button selects one supplied case. Button spacing carries no information about the distance between values. The app never interpolates between them.
 
-**Reader-paced sequence.** Add `stepNotes` to the data of a `concept-flow` sequence. Write one short explanation per node in order, up to 120 characters each. All nodes stay visible. Previous, Next and Replay move the emphasis only when requested. Respect reduced motion.
+**Reader-paced sequence.** Add `stepNotes` to a `concept-flow` sequence only when pausing at each step helps the reader see why the next step can happen. Write one note per node in order, up to 120 characters each. In a canal lock the lower gate holds the water in, so the boat can rise until the pressure across the upper gate balances. All nodes stay visible as the reader moves between steps with Previous, Next and Replay.
 
 ```yaml
 type: concept-flow
-alt: A parcel arrives after the van has gone.
-caption: Spare time cannot be set aside for later.
+alt: The lower gate closes behind the boat. Water fills the lock and lifts the boat until the levels match across the upper gate. The gate then opens.
+caption: How does a canal lock lift a boat from the lower canal to the upper canal?
 data:
   pattern: sequence
   nodes:
-    - {label: The van waits, symbol: clock}
-    - {label: The van leaves, symbol: output}
-    - {label: A late parcel, symbol: object}
+    - {label: Close the lower gate, symbol: source}
+    - {label: Raise the boat, symbol: container}
+    - {label: Open the upper gate, symbol: output}
   stepNotes:
-    - At 8.55 am the van is ready. Five minutes to spare.
-    - At nine the driver leaves on time.
-    - The parcel arrives a minute later. The spare minutes came too early.
+    - The boat enters from the lower canal. Closing the gate behind it keeps water from draining out as the lock fills.
+    - With both gates shut, water flows in through valves from the upper canal. The boat floats up with the water.
+    - Once the water levels match, pressure balances on both sides of the upper gate. The gate opens and the boat leaves.
 ```
 
 Check every choice, number, label, note and step against the sources in the usual figure assessment. Verify touch, keyboard, replay, motion preferences and the complete no-script reading. Keep a fixed reference visible. Reject changes that hide the cause, require a second explanation to operate or imply unsupported precision. Authoring examples here are illustrative and confer no approval to publish.

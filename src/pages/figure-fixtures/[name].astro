@@ -13,17 +13,28 @@ const figures:Figure[]=[
  {type:'comparison-bars',data:{style:'proportional',unit:'Illustrative values',items:[{label:'First value',value:0,display:'0'},{label:'Second value',value:.001,display:'0.001'},{label:'Third value',value:.002,display:'0.002'}]},...words},
  {type:'limit-chain',data:{style:'lowest-wins',unit:'Illustrative watts',links:[{label:'Charger offers',symbol:'energy',value:100,display:'100 W'},{label:'Cable carries',symbol:'cable',value:60,display:'60 W'},{label:'Laptop accepts',symbol:'device',value:100,display:'100 W'}],result:{label:'Laptop gets'}},...words},
  {type:'image',src:'/lesson-media/daytime-moon-horizon.png',width:1080,height:900,...words},
- {type:'comparison-bars',alt:'Travel times for the same sixty kilometres at different speeds.',caption:'Increasing speed saves less time on each step.',data:{
-   style:'proportional',unit:'Minutes',items:[{label:'At 60 km/h',value:60,display:'60 min'},{label:'Your time',value:48,display:'48 min'}],
-   explore:{label:'Choose a speed for the same 60 km',choices:[
-     {label:'75 km/h',value:48,display:'48 min',note:'You save twelve minutes compared with the first trip.'},
-     {label:'90 km/h',value:40,display:'40 min',note:'Another 15 km/h saves eight more minutes.'},
-     {label:'105 km/h',value:240/7,display:'≈34 min',note:'The same increase now saves less than six minutes.'}
+ {type:'comparison-bars',
+  alt:'Target time for a 60 km/h average is 120 minutes. Round trip time always exceeds it because the first 60 km at 30 km/h take all 120 minutes.',
+  caption:'A train travels 60 km at 30 km/h, then returns along the same route. Can it cover all 120 km in 120 minutes to average 60 km/h?',
+  data:{
+   style:'proportional',unit:'60 km out at 30 km/h, then 60 km back',
+   items:[{label:'Target time',value:120,display:'120 min'},{label:'Round trip time',value:180,display:'180 min'}],
+   explore:{label:'Choose a return speed',choices:[
+     {label:'60 km/h',value:180,display:'180 min',note:'At 30 km/h the first 60 km take all 120 minutes. The return trip adds another 60 minutes.'},
+     {label:'120 km/h',value:150,display:'150 min',note:'At twice the target speed, the train gets home in 30 minutes. The outward trip still takes 120 minutes.'},
+     {label:'240 km/h',value:135,display:'135 min',note:'Even at 240 km/h the train needs 15 minutes to get back. Any return trip pushes the total past 120 minutes.'}
    ]}
  }},
- {type:'concept-flow',alt:'A delayed parcel misses the van even though the van waited earlier.',caption:'Five spare minutes and a parcel that misses the van by one.',data:{
-   pattern:'sequence',nodes:[{label:'The van waits',symbol:'clock'},{label:'The van leaves',symbol:'output'},{label:'A late parcel',symbol:'object'}],
-   stepNotes:['At 8.55 am the van is ready. The driver has five minutes to spare.','At nine the driver leaves on time.','The parcel arrives a minute later. Those five spare minutes came too early.']
+ {type:'concept-flow',
+  alt:'The lower gate closes behind the boat. Water fills the lock and lifts the boat until the levels match across the upper gate. The gate then opens.',
+  caption:'How does a canal lock lift a boat from the lower canal to the upper canal?',
+  data:{
+   pattern:'sequence',nodes:[{label:'Close the lower gate',symbol:'source'},{label:'Raise the boat',symbol:'container'},{label:'Open the upper gate',symbol:'output'}],
+   stepNotes:[
+     'The boat enters from the lower canal. Closing the gate behind it keeps water from draining out as the lock fills.',
+     'With both gates shut, water flows in through valves from the upper canal. The boat floats up with the water.',
+     'Once the water levels match, pressure balances on both sides of the upper gate. The gate opens and the boat leaves.'
+   ]
  }},
 ];
 ---
