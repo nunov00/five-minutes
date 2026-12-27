@@ -8,7 +8,7 @@ This guide governs the single published lesson. Use the [ranked pipeline](editor
 
 Accuracy, usefulness and attention each have to stand up independently. A lively story with an unsupported claim, an accurate list of facts and a useful answer buried under qualifications all need work. Respect the reader's time, language and trust. Five minutes is a promise of focus. There is no reading-time quota.
 
-Apply this standard to new lessons and substantial revisions, including imports. Review a single version for the general reader. Leave historical versions inert. Preserve the rules a candidate started under through every subsequent revision and verification. The [earlier transition terms](https://github.com/nunov00/five-minutes/blob/2453c624553a6facbeb2e008fee5eb0ed2b506c3/docs/EDITORIAL.md) apply to older work. Nothing here orders a bulk retrofit or changes the current cycle.
+Apply this standard to new lessons and substantial revisions, including imports. Review a single version for the general reader. Leave historical versions inert. Apply these rules when the first draft commit is created after this standard merges. If it predates the merge, all later revisions, reviews and publication checks keep the rules the candidate started under. The [earlier standard and transition terms](https://github.com/nunov00/five-minutes/blob/2453c624553a6facbeb2e008fee5eb0ed2b506c3/docs/EDITORIAL.md) apply to older work. Nothing here orders a bulk retrofit or changes the current cycle.
 
 ## Challenge the topic before drafting
 
@@ -68,7 +68,7 @@ Connect the central explanation, important numbers, material historical and expe
 
 Use the ordered `sources` array in `lesson.yaml`. Include known author or organisation, work title and publication year in `title`, plus `publisher`, direct HTTP(S) `url` and actual `accessedAt`. Never invent missing details. Use an optional plain-text `note` or PR evidence for research notes. Put reader-critical qualifications beside the claim.
 
-In prose, `[^1]` points to the first source. Reuse markers as needed and recheck after reordering. Factual diagrams require a caption reference. Descriptions may also cite. Keep markers out of headings, link labels, alt text, diagram labels and other presentation fields. Code stays literal. No footnote definitions or second bibliography. Ordinary descriptive links remain available. Check the numbering, targets, compact Sources list and return via browser Back on phone and wide layouts, including keyboard and no-script navigation. Backfill only through reviewed substantive revision.
+In prose, `[^1]` points to the first source. Reuse markers as needed and recheck after reordering. Factual diagrams require a caption reference. Figure descriptions may also cite. Keep markers out of headings, link labels, alt text, diagram labels and other presentation fields. Code stays literal. No footnote definitions or second bibliography. Ordinary descriptive links remain available. Check the numbering, targets, compact Sources list and return via browser Back on phone and wide layouts, including keyboard and no-script navigation. Backfill only through reviewed substantive revision.
 
 ## Visual appeal and artwork quality
 
@@ -131,7 +131,7 @@ Report body word counts before and after revision. If adding material, identify 
 - **IMPORTANT** requires revision. Examples include a missing causal step, unsupported central claim, failed comprehension, misleading title, substantial duplication, weak recall, patronising language or a generic treatment without a reason to care, memorable explanation or payoff.
 - **MINOR** means local polish that leaves accuracy, comprehension and reader value intact. Record and explicitly accept any remaining minor findings before merge.
 
-For a narrow correction only, pre-existing weaknesses in interest, memorability, payoff or depth may be deferred to a linked issue if the change neither introduces nor worsens them. Review the lesson and keep every other safeguard, including accuracy, sourcing, safety, essential reasoning and visual verification.
+Only for a narrow correction to an already published lesson, pre-existing weaknesses in interest, memorability, payoff or depth may be deferred to a linked issue if the change neither introduces nor worsens them. Ratings must stay within the correction’s scope. Unpublished drafts, new lessons and substantial revisions must meet the full reader-value standard. Review the lesson and keep every other safeguard, including accuracy, sourcing, safety, essential reasoning and visual verification.
 
 **Ready** requires all automated gates and no unresolved BLOCKER or IMPORTANT. Use **Revise** or **Block** on deficiencies or uncertainty. Withhold Ready for a straightforward, specific improvement that would materially help the reader. A minor wording preference can wait.
 

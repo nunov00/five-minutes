@@ -18,7 +18,7 @@ Change only the ranking and append permitted new ideas in the queue PR. Preserve
 
 Use one revision entry per published lesson. Through reviewed queue administration, preserve the identity, outstanding criteria and feedback. In `reason` record the safe feedback source, reviewed commit when known, severity and reason. Put specific required changes and verification limits in `criteria`. Never include private reader material. Return completed transfers and new lessons as revisions of their published destination using the existing owner-return path.
 
-Keep the lesson published while queued. Record the shortlist position or reason for deferral. Close a superseded tracking issue only after merge, linking the entry and distinguishing tracking from correction. No new issue per flag. Keep required recovery records. Priority zero is reserved for owner returns and conveys no permanent ranking advantage. Honour explicit urgent direction. Handle factual errors promptly through the correction path regardless of rank.
+Keep the lesson published while queued. Record the shortlist position or reason for deferral. Close a superseded tracking issue only after merge, linking the entry and distinguishing tracking from correction. No new issue per flag. Keep required recovery records. Priority zero is reserved for owner returns and conveys no permanent ranking advantage. Honour explicit urgent direction from the owner. Handle factual errors promptly through the correction path regardless of rank.
 
 ## Ranking judgement
 
