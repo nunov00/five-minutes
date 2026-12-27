@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync, chmodSync, readFileSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -6,10 +6,6 @@ import { join, dirname } from 'node:path';
 import { prepareLessonSubmission, assessPublicationChecks, PUBLICATION_CHECKS } from '../../scripts/lesson-submission.mjs';
 import { weeklyCandidate } from '../fixtures/weekly-candidate';
 import { lessonBranchName } from '../../scripts/lesson-guard-core.mjs';
-
-vi.mock('../../scripts/weekly-cycle.mjs', async original => ({
-  ...await original<typeof import('../../scripts/weekly-cycle.mjs')>(), HANDOFFS_FROM: '2026-12-27',
-}));
 
 const repos: string[] = [];
 afterEach(() => repos.splice(0).forEach(path => rmSync(path, { recursive: true, force: true })));
@@ -68,6 +64,21 @@ describe('initial lesson submission preflight', () => {
       .replaceAll('2026-10-05T04:30', '2026-12-27T11:30').replaceAll('2026-10-09T05:00', '2026-12-27T12:00'));
     const result = prepareLessonSubmission({ ...repo, now: '2026-12-27T10:00:00Z', weekly: 'rolling-2026-12-27' });
     expect(result).toMatchObject({ status: 'PREPARED', branch, base: repo.base, head: repo.git('rev-parse', 'HEAD') });
+  });
+  it.each([
+    { name: 'a daily branch for an activated selection', day: '2026-12-27', daily: true,
+      release: '10:00:00Z', error: /Active handoffs require the rolling branch/ },
+    { name: 'a release one second before the trusted queue assessment', day: '2026-12-27', daily: false,
+      release: '07:59:59Z', error: /Release cannot precede the trusted queue assessment/ },
+    { name: 'selection-day writing before activation', day: '2026-12-26', daily: false,
+      release: '10:00:00Z', error: /Rolling writing begins after selection day/ },
+  ])('rejects $name in a real checkout', ({ day, daily, release, error }) => {
+    const weekly = daily ? undefined : 'rolling-' + day;
+    const branch = daily ? 'lesson/' + slug : 'weekly-lesson/' + weekly + '/' + slug;
+    const repo = candidate(branch, true, text => text.replaceAll('2026-10-04T08:00:00Z', day + 'T08:00:00Z')
+      .replaceAll('2026-10-05T04:30:00+02:00', day + 'T09:00:00Z')
+      .replaceAll('2026-10-09T05:00:00+02:00', day + 'T' + release));
+    expect(() => prepareLessonSubmission({ ...repo, now: day + 'T10:00:00Z', weekly })).toThrow(error);
   });
   it('derives the exact branch, validates real Git blobs and leaves all refs unchanged', () => {
     const repo = candidate('draft');

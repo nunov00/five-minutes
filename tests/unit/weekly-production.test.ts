@@ -1,16 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { weeklyCycle, weeklyLessonBranch } from '../../scripts/weekly-cycle.mjs';
 import { evaluateLessonPullRequest } from '../../scripts/lesson-guard-core.mjs';
 import { assessWeeklyPublication, parseWeeklySnapshot } from '../../scripts/weekly-publication.mjs';
 import { weeklyCandidate } from '../fixtures/weekly-candidate';
 import { assessHandoff } from '../../scripts/rolling-handoffs.mjs';
 import { assessPublicationChecks } from '../../scripts/lesson-submission.mjs';
-
-// Only this fixture changes the trusted activation boundary. No snapshot,
-// environment option or lesson branch can select its own policy.
-vi.mock('../../scripts/weekly-cycle.mjs', async original => ({
-  ...await original<typeof import('../../scripts/weekly-cycle.mjs')>(), HANDOFFS_FROM: '2026-12-27',
-}));
 
 function publication() {
   const guardInput = weeklyCandidate(), head = guardInput.pr.headSha;
@@ -218,7 +212,9 @@ describe('immediate handoffs from a trusted activation boundary', () => {
     input.guardInput.pr.headRef = weeklyLessonBranch('rolling-' + selection, 'why-shadows-change');
     delete input.rounds;
     input.pairs = [pair(1, queueHead, date('06:10'), 'queue'), pair(2, finalHead, date('09:10'))];
-    input.queue = { prNumber: 209, head: queueHead, provider: 'anthropic', outcome: 'Ready',
+    input.author.appSlug = 'chatgpt-codex-connector';
+    input.reviewer.appSlug = 'claude';
+    input.queue = { appSlug: 'claude', prNumber: 209, head: queueHead, provider: 'anthropic', outcome: 'Ready',
       createdAt: date('06:30'), updatedAt: date('06:30'), mergedAt: date('07:00') };
     return input;
   }
@@ -250,6 +246,16 @@ describe('immediate handoffs from a trusted activation boundary', () => {
     expect('/adult/' + result.slug).toBe(deployment.route);
     input.published = true;
     expect(() => assessWeeklyPublication(input)).toThrow(/unsafe/);
+  });
+
+  it('rejects missing or swapped GitHub apps even with matching logins and declared providers', () => {
+    for (const key of ['author', 'queue', 'reviewer']) {
+      const input = snapshot();
+      delete input[key].appSlug;
+      expect(() => assessWeeklyPublication(input)).toThrow(/native GitHub app/);
+      input[key].appSlug = key === 'author' ? 'claude' : 'chatgpt-codex-connector';
+      expect(() => assessWeeklyPublication(input)).toThrow(/native GitHub app/);
+    }
   });
 
   it('limits each Zurich day and counts missed attempts, including queue retries', () => {

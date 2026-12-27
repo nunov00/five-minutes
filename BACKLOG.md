@@ -6,8 +6,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## In progress
 
-- **Simplify lesson publishing and verify handoffs** — Prove selection, independent review, revision, safe release and recovery before changing the live schedule.
-- **Offer installation help and sharing** — Keep the existing app identity and online reading. Share only the fixed public Home link and test accessibility and cancellation.
+None.
 
 ## Ready
 
@@ -28,4 +27,5 @@ None.
 
 ## Done
 
-None.
+- **Simplify lesson publishing and verify handoffs** — Selection, revision and recovery exercised in draft 253. Release and duplicate prevention verified in isolation. Change 254 requires the matching activation on issue 210.
+- **Offer installation help and sharing** — Change 254 adds Saved → Settings help, with only the fixed public Home link for sharing. Browser tests cover cancellation, unsupported installation and retry.

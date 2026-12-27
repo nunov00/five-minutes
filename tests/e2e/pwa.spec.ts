@@ -147,6 +147,26 @@ test.describe('Saved settings app action', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 
+  test('shows manual steps when Web Install fails and accepts a successful retry', async ({ page }) => {
+    await page.addInitScript(() => {
+      let attempts = 0;
+      Object.defineProperty(navigator, 'install', { value: async () => {
+        if (++attempts === 1) throw new DOMException('Unavailable', 'NotSupportedError');
+      } });
+    });
+    await page.goto('/saved');
+    await page.locator(summary).click();
+    const button = page.getByRole('button', { name: 'Install Five Minutes' });
+    await button.click();
+    const guide = page.getByRole('dialog', { name: 'Install Five Minutes' });
+    await expect(guide).toBeVisible();
+    await guide.getByRole('button', { name: 'Close' }).click();
+    await button.click();
+    if (process.env.SITE_URL) await expect(page.locator(action)).toHaveText('Share Five Minutes');
+    else await expect(page.locator(action)).toBeHidden();
+    await expect(guide).toHaveCount(0);
+  });
+
   test('standalone shares the public home only and leaves native cancellation alone', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperties(navigator, {

@@ -66,7 +66,9 @@ function checkPairs(input, releasing) {
   }
   if (!releasing && weeklyCycle(last.reservedAt).day !== today.day) fail('Do not dispatch an old reservation.');
   if (stage === 'lesson') {
-    if (queue?.prNumber !== lastQueue.prNumber || queue.head !== lastQueue.head || queue.provider !== 'anthropic'
+    if (queue?.appSlug !== 'claude' || author?.appSlug !== 'chatgpt-codex-connector' || (releasing && reviewer?.appSlug !== 'claude'))
+      fail('Require native GitHub app attribution for the queue, author and final review.');
+    if (queue.prNumber !== lastQueue.prNumber || queue.head !== lastQueue.head || queue.provider !== 'anthropic'
       || queue.outcome !== 'Ready' || queue.updatedAt !== queue.createdAt || time(queue.createdAt) <= time(lastQueue.reservedAt)
       || time(queue.mergedAt) < time(queue.createdAt) || time(queue.mergedAt) >= time(pairs[lastQueue.round].reservedAt))
       fail('Require the unedited independent Ready review and merge of the last reserved queue before lesson review.');
