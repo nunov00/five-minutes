@@ -2,38 +2,34 @@
 
 ## When to start
 
-Start with the first rolling selection whose first daily reservation on #210 follows the merge of the discovery guidance, both reader-controlled figures and this procedure into `main`. Exclude earlier selections and drafts, even if revised or released later.
+Use the first daily reservation on [#210](https://github.com/nunov00/five-minutes/issues/210) for each rolling selection. Include only selections first reserved after both the discovery guidance and this procedure merge into `main`. Exclude previously started drafts, even if revised or released later.
 
-Use the [rolling contract](../automation/rolling-publication.md) and the active cycle on [#210](https://github.com/nunov00/five-minutes/issues/210). Only the scheduled starter can select. All publication checks and limits stay in force. Stop counting at three. The pilot adds no run, review round, score or release condition.
+Only the scheduled starter selects. Follow the [rolling contract](../automation/rolling-publication.md), [ranking](../editorial-pipeline.md#ranking-judgement) and independent reviews unchanged. No extra runs, scores or publication conditions. The pilot can use existing pictures or plain prose.
 
-## Choose the treatment
+## What counts
 
-Keep the [usual top-three comparison](../editorial-pipeline.md#ranking-judgement) and independent queue review. Follow the merged ranking. Count the first three qualifying **new lessons** that reach verified publication, each on a different subject and each using a different main approach.
+Follow the merged ranking. Observe the first three verified releases that each add both an unused `topic` from the lesson metadata and an unused approach below. Only first publications of queue entries with `kind: new` qualify. Imports and revisions continue normally outside the three.
 
-- **Experiment.** Change one thing in a safe observation. Show what happens even if the reader cannot try it.
-- **Visual explanation.** Keep the original in view so the reader can see what changed and why.
-- **Story or mystery.** Let a concrete clue change how the reader understands the opening.
+- **Experiment.** The reader changes one thing or makes a safe observation. Give the result even if they cannot try it.
+- **Visual explanation.** A fixed reference lets the reader see what changed and why.
+- **Story or mystery.** A clue changes how the reader understands the opening.
 
-Choose by what makes the idea click. If the subject or best approach repeats, or a plain explanation suits the topic better, give that lesson its normal turn and leave the remaining pilot place open. Never rerank, skip a topic, force an interaction or count a revision to fill a place.
+Choose what best explains the idea. For a mixture, use the approach that delivers the key insight. If none dominates, the topic or approach repeats, or a direct explanation works best, publish normally and leave the place open. Never skip, rerank or require a control to fill a place.
 
-## A worked editorial contrast
-
-Two labelled perimeters give away the numbers while leaving the reason unclear. Arrange the same twelve square tiles in two rows of six and three rows of four. Trace the outer edges side by side. More edges meet inside the second arrangement, so the outside shrinks from 16 tile edges to 14. A reader who understands the change can explain why a single row would need a longer border.
+For example, put twelve tiles in two rows of six. Split the arrangement into two blocks of six tiles each. Stack one block above the other. The blocks now touch along three edges instead of two. Each extra join hides two sides, so the border shrinks from sixteen tile edges to fourteen. To check the idea, ask what happens to the border if a single row of twelve is cut in half and stacked.
 
 ## Review and handover
 
-Before the first assessment, choose one earlier published lesson with a similar teaching problem. Record the version and reason for the match. This is a comparison for the later evaluation, never an agreed scoring benchmark. Keep the comparator out of the cold read.
+Before assessing a prospective case, choose an earlier published lesson that poses a similar teaching problem. Keep its revision, reason for the match, intended effect, approach, topic and selection date in the existing separate author assessment on that exact lesson commit. Keep the comparison out of the cold read. Keep pilot notes out of the queue brief, title, PR description, ledger and review request. Preserve all operational evidence. Use the usual separate queue evidence for opening ideas.
 
-Use the existing [assessments](../EDITORIAL.md#required-review-record). Codex identifies the pilot lesson and explains the treatment. Claude first judges the same commit independently before reading author scores. Both check the first phone screen, the early answer and the complete explanation with any interaction skipped. Use the changed example and failure rules in [the topic challenge](../EDITORIAL.md#challenge-the-topic-before-drafting).
+Follow the [assessment order](../EDITORIAL.md#required-review-record). Claude records an independent judgement before consulting author evidence and discloses any prior exposure, including the queue review. Both assess the first phone screen, early answer, explanation with the activity skipped and the changed example. If the treatment changes, reconsider the match before the next assessment.
 
-Keep the selection date, treatment, subject and earlier comparator in the normal public PR notes. Determine the remaining places from those notes and the release outcomes on #210. Only a verified release counts. A revised head, retry or parked draft never consumes another place. Record a repeat or plain explanation in one line so it is clear why it did not count. When in doubt, leave the pilot count unresolved and carry on with normal publication.
+Count in release order using each final published commit, its assessments and the verified release on #210. For example, an experiment revised into a story counts only as a story, provided its topic and the story place are both free. A parked draft or retry takes no place. Resolve uncertain counts in product review. Continue publication as usual. Stop at three cases. After six eligible new releases with fewer than three cases, report the shortfall in the next product review without filling places artificially or changing the schedule.
 
-## Comparison evidence
+## Comparing the lessons
 
-The following examples illustrate how to look for a weak spot even when the reader gets the answer right. Three fresh AI readers each saw one earlier lesson as text with available figure alternatives, then received one new example after retelling it. These are qualitative rehearsal notes. They say nothing about real readers, visual comprehension or the effect of the new treatments.
+A rehearsal using three older lessons showed why correctness alone is a weak test. Each AI reader saw text and available figure alternatives. The [USB-C](https://github.com/nunov00/five-minutes/blob/2453c624553a6facbeb2e008fee5eb0ed2b506c3/src/content/lessons/2026/why-usb-c-cables-charge-differently/adult.md) result was already printed. The [map](https://github.com/nunov00/five-minutes/blob/2453c624553a6facbeb2e008fee5eb0ed2b506c3/src/content/lessons/2026/why-every-flat-map-lies/adult.md) question could be solved from geometry alone. The [JPEG](https://github.com/nunov00/five-minutes/blob/2453c624553a6facbeb2e008fee5eb0ed2b506c3/src/content/lessons/2026/how-jpeg-makes-photos-smaller/adult.md) reader applied the rounding rule correctly but had to reread what was being added. None of these readings is a benchmark.
 
-- [USB-C](https://github.com/nunov00/five-minutes/blob/2453c624553a6facbeb2e008fee5eb0ed2b506c3/src/content/lessons/2026/why-usb-c-cables-charge-differently/adult.md). The reader correctly limited an 80 W laptop to 60 W on a three-amp cable at 20 V. The explanation of a different device choosing five amps needed a second read.
-- [Maps](https://github.com/nunov00/five-minutes/blob/2453c624553a6facbeb2e008fee5eb0ed2b506c3/src/content/lessons/2026/why-every-flat-map-lies/adult.md). Tripling a small pool’s width while keeping it round meant nine times the area. Picturing both boats crossing the same two lines took extra effort.
-- [JPEG](https://github.com/nunov00/five-minutes/blob/2453c624553a6facbeb2e008fee5eb0ed2b506c3/src/content/lessons/2026/how-jpeg-makes-photos-smaller/adult.md). The reader rounded a strength of seven to zero with steps of twenty and to five with steps of five. The earlier instruction to add contributions made sense only after the word “strength” appeared.
+After three cases, compare each pair afresh outside publication. Cite exact revisions and reviews. Use fresh readers under matched conditions for both lessons. Prepare changed examples, answers, reasons and supporting passages first. Require the idea taught in the material shown. Keep the first unaided result. Record the opening, hesitation, reasoning, payoff and effort. Compare like with like or record the gap.
 
-After the third qualifying release, a separate product evaluation should cite all three exact revisions and their reviews. Compare first-screen appeal, unaided reasoning, points of hesitation, payoff and effort against the chosen earlier lessons under comparable conditions. Compare text with text and rendered pages with rendered pages. If the evidence differs, report the limitation. Separate observations from hypotheses. Use only authorised, non-identifying summaries if reader evidence exists. State what is missing. Recommend keeping, simplifying or dropping each treatment with a reason. Require independent Claude review before merging any evaluation or adjustment. Keep it outside the editorial slot. No automatic changes.
+Label each observation at the point of use as AI reading, editorial judgement or authorised, non-identifying reader evidence. State when human evidence is absent. AI predictions cannot establish audience appeal. Topics, presentation and explanations differ together. Describe each case and what to try next. Three cases cannot establish cause, rank formats or justify dropping one. Obtain independent Claude review before merging an evaluation or adjustment. No automatic changes.
