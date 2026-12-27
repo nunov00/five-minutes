@@ -1,0 +1,125 @@
+---
+interface Props {
+  id: string;
+  label?: string;
+  states: { title: string; note: string; width?: number; display?: string }[];
+}
+const {id, label, states} = Astro.props;
+---
+<div data-figure-guide={label ? 'compare' : 'sequence'}>
+  {label ? <>
+    <label for={`${id}-choice`}>{label}</label>
+    <div data-guide-controls hidden>
+      <input type="range" id={`${id}-choice`} min="0" max={states.length-1} step="1" value="0"
+        list={`${id}-ticks`} autocomplete="off" aria-valuetext={states[0].title}/>
+      <datalist id={`${id}-ticks`}>{states.map((_,index)=><option value={index}/>)}</datalist>
+    </div>
+  </> : <div class="guide-buttons" data-guide-controls hidden>
+    <button type="button" class="button button-secondary" data-previous>Previous</button>
+    <button type="button" class="button" data-next>Next</button>
+  </div>}
+  <div class="guide-notes" role="status" aria-live="polite" aria-atomic="true">
+    {states.map(state=><div data-guide-note data-width={state.width} data-display={state.display}>
+      <strong>{state.title}</strong>
+      {state.note}
+    </div>)}
+  </div>
+</div>
+
+<script>
+  // Leave the complete text in normal flow until this figure's controls are wired.
+  for (const guide of document.querySelectorAll<HTMLElement>('[data-figure-guide]')) {
+    const figure = guide.closest('figure');
+    const controls = guide.querySelector<HTMLElement>('[data-guide-controls]');
+    const notes = [...guide.querySelectorAll<HTMLElement>('[data-guide-note]')];
+    if (!figure || !controls || notes.length < 2) continue;
+    const selectNote = (index: number) =>
+      notes.forEach((note, i) => note.toggleAttribute('data-current', i === index));
+
+    const range = controls.querySelector('input');
+    if (range) {
+      const value = figure.querySelector<HTMLElement>('[data-guide-value]');
+      const bar = figure.querySelector<HTMLElement>('li:last-child .proportional-track span');
+      if (!value || !bar || range.type !== 'range') continue;
+      const compare = () => {
+        const index = range.valueAsNumber;
+        const note = notes[index];
+        value.textContent = note.dataset.display!;
+        bar.style.width = `${Number(note.dataset.width)}%`;
+        range.setAttribute('aria-valuetext', note.querySelector('strong')!.textContent!);
+        selectNote(index);
+      };
+      range.addEventListener('input', compare);
+      compare();
+    } else {
+      const nodes = [...figure.querySelectorAll<HTMLElement>('.concept-node')];
+      const previous = controls.querySelector<HTMLButtonElement>('[data-previous]');
+      const next = controls.querySelector<HTMLButtonElement>('[data-next]');
+      if (!previous || !next || nodes.length !== notes.length) continue;
+      let current = 0;
+      const step = (index: number) => {
+        if (current !== index) figure.setAttribute('data-stepping', '');
+        current = index;
+        nodes.forEach((node, i) => node.toggleAttribute('data-current', i === index));
+        selectNote(index);
+        if (index === 0 && document.activeElement === previous) next.focus();
+        previous.disabled = index === 0;
+        next.textContent = index === nodes.length-1 ? 'Replay' : 'Next';
+      };
+      previous.addEventListener('click', () => step(current-1));
+      next.addEventListener('click', () => step((current+1) % nodes.length));
+      step(0);
+    }
+    guide.setAttribute('data-ready', '');
+    controls.hidden = false;
+  }
+</script>
+
+<style is:global>
+  [data-figure-guide] {
+    font: var(--text-sm)/1.5 var(--font-sans);
+    overflow-wrap: anywhere;
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+  [data-figure-guide] label { font-weight: 650; }
+  [data-guide-controls] { margin-bottom: var(--space-2); }
+  [data-guide-controls] input {
+    display: block;
+    width: 100%;
+    min-height: var(--tap-target);
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+  [data-guide-controls][hidden] { display: none; }
+  .guide-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .guide-buttons button.button { padding-inline: var(--space-2); font-weight: 600; overflow-wrap: anywhere; }
+  .guide-notes { display: grid; gap: var(--space-3); }
+  [data-guide-note] strong { display: block; color: var(--color-accent); margin-bottom: var(--space-1); }
+
+  /* Stack the options to reserve the tallest note and widest value at any text size. */
+  [data-figure-guide][data-ready] [data-guide-note], .guide-values > * { grid-area: 1/1; }
+  [data-figure-guide][data-ready] [data-guide-note]:not([data-current]), .guide-values i { visibility: hidden; }
+  .guide-values {
+    display: grid;
+    max-width: 55%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+    overflow-wrap: anywhere;
+  }
+  .guide-values i { font-style: normal; }
+  .concept-node[data-current] .concept-symbol {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .concept-node[data-current] strong { color: var(--color-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-stepping] .concept-symbol { transition: background-color .2s, color .2s, transform .2s; }
+    [data-stepping] .concept-node[data-current] .concept-symbol { transform: scale(1.06); }
+  }
+</style>

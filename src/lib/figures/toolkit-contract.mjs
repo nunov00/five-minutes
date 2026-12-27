@@ -21,6 +21,8 @@ const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
 const only = (v, names) => Object.keys(v).every(key => names.includes(key));
 const plain = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max
   && !/[<>`]|!\[|\[[^\]]*\]\(|\*\*|(?:^|\n)\s*(?:#|[-*]\s)|[\u0000-\u001f]/.test(v);
+const barValue = item => typeof item.value === 'number' && Number.isFinite(item.value)
+  && item.value >= 0 && item.value <= 1_000_000_000 && plain(item.display, 16);
 const unique = labels => new Set(labels.map(s => s.trim().toLowerCase().replace(/\s+/g, ' '))).size === labels.length;
 
 /** Returns plain diagnostic strings; used by both the canonical loader and trusted-base guard.
@@ -34,12 +36,16 @@ export function validateToolkitData(type, data) {
     return only(data, ['style']) && data.style === 'shared-free-fall' ? [] : ['Unknown orbital-motion style or fields.'];
   }
   if (type === 'concept-flow') {
-    if (!only(data, ['pattern', 'nodes']) || !['sequence', 'cycle', 'branch'].includes(data.pattern)) return ['Expected an approved concept-flow pattern.'];
+    if (!only(data, ['pattern', 'nodes', 'stepNotes']) || !['sequence', 'cycle', 'branch'].includes(data.pattern)) return ['Expected an approved concept-flow pattern.'];
     const min = data.pattern === 'sequence' ? 2 : 3;
     if (!Array.isArray(data.nodes) || data.nodes.length < min || data.nodes.length > (data.pattern==='branch'?3:4)) return ['Sequences require 2–4 nodes, cycles 3–4, and a branch exactly one source and two outcomes.'];
     if (!data.nodes.every(n => object(n) && only(n, ['label', 'symbol']) && plain(n.label, 28)
       && typeof n.symbol === 'string' && Object.hasOwn(FIGURE_SYMBOLS, n.symbol))) return ['Each node needs a bounded label and an approved semantic symbol.'];
     if (!unique(data.nodes.map(n => n.label))) return ['Concept-flow labels must be unique.'];
+    if ('stepNotes' in data && (data.pattern !== 'sequence' || !Array.isArray(data.stepNotes)
+      || data.stepNotes.length !== data.nodes.length || !data.stepNotes.every(note => plain(note, 120)))) {
+      return ['Only a sequence can have step notes. Supply one short explanation per node.'];
+    }
     return [];
   }
   if (type === 'limit-chain') {
@@ -55,13 +61,26 @@ export function validateToolkitData(type, data) {
     return [];
   }
   if (type === 'comparison-bars') {
-    if (!only(data, ['style', 'items', 'unit']) || data.style !== 'proportional'
+    if (!only(data, ['style', 'items', 'unit', 'explore']) || data.style !== 'proportional'
       || (data.unit !== undefined && !plain(data.unit, 40))) return ['Expected proportional bars with a bounded optional unit.'];
     if (!Array.isArray(data.items) || data.items.length < 2 || data.items.length > 6) return ['Proportional bars require 2–6 items.'];
     if (!data.items.every(n => object(n) && only(n, ['label', 'value', 'display']) && plain(n.label, 24)
-      && typeof n.value === 'number' && Number.isFinite(n.value) && n.value >= 0 && n.value <= 1_000_000_000
-      && plain(n.display, 16))) return ['Invalid proportional-bar label, value or display.'];
+      && barValue(n))) return ['Invalid proportional-bar label, value or display.'];
     if (!unique(data.items.map(n => n.label)) || !data.items.some(n => n.value > 0)) return ['Bar labels must be unique and at least one value positive.'];
+    if ('explore' in data) {
+      const e = data.explore;
+      if (!object(e) || !only(e, ['label', 'choices']) || !plain(e.label, 40)
+        || !Array.isArray(e.choices) || e.choices.length < 2 || e.choices.length > 5
+        || !e.choices.every(c => object(c) && only(c, ['label', 'value', 'display', 'note'])
+          && plain(c.label, 24) && barValue(c) && plain(c.note, 120))
+        || !unique(e.choices.map(c => c.label)) || !e.choices.some(c => c.value !== e.choices[0].value)) {
+        return ['Supply 2–5 distinct choices with bounded values, labels and short explanations.'];
+      }
+      const initial = data.items.at(-1);
+      if (initial.value !== e.choices[0].value || initial.display !== e.choices[0].display) {
+        return ['The first choice must match the final bar exactly.'];
+      }
+    }
     return [];
   }
   return ['Unknown toolkit type.'];

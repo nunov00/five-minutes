@@ -51,6 +51,51 @@ Limit-chain labels (links and result together) are unique, up to 24 characters; 
 
 Proportional items retain the existing `{label, value, display}` fields, with labels up to 24, display text up to 16 and an optional unit up to 40 characters. Editorial review must verify that displayed values and units agree with the numeric values; schema checks cannot establish factual accuracy. All types retain required alt text and captions, optional descriptions and validated paragraph placement.
 
+## Let the reader try one change
+
+Both options are optional schema-v2 data. The app renders every outcome in ordinary text first. The reader can skip the controls. Add one only if the comparison or the timing explains something the static version misses. Keep the caption and alt text true across states. Keep the essential explanation in the core.
+
+**Adjustable comparison.** Add `explore` to proportional bars. The first items are fixed references. Only the last bar moves. The app sets the scale once from zero to the largest value across all items and choices. Here the route stays the same length.
+
+```yaml
+type: comparison-bars
+alt: Journey times for the same sixty kilometres at different speeds.
+caption: Compare each trip with an hour at 60 km/h.
+data:
+  style: proportional
+  unit: Minutes
+  items:
+    - {label: At 60 km/h, value: 60, display: 60 min}
+    - {label: Your time, value: 48, display: 48 min}
+  explore:
+    label: Choose a speed for the same 60 km
+    choices:
+      - {label: 75 km/h, value: 48, display: 48 min, note: You save twelve minutes.}
+      - {label: 90 km/h, value: 40, display: 40 min, note: The next increase saves only eight more minutes.}
+```
+
+Give the control a label of up to 40 characters. Use 2–5 distinct choice labels (24 characters each), the same bounds as bar values and displays (16 characters per display), and short notes (120 characters). Match the initial choice to the last bar exactly. At least one choice must change the value. Each stop selects a supplied case. There is no interpolation or formula language.
+
+**Reader-paced sequence.** Add `stepNotes` to the data of a `concept-flow` sequence. Write one short explanation per node in order, up to 120 characters each. All nodes stay visible. Previous, Next and Replay move the emphasis only when requested. Respect reduced motion.
+
+```yaml
+type: concept-flow
+alt: A parcel arrives after the van has gone.
+caption: Spare time cannot be set aside for later.
+data:
+  pattern: sequence
+  nodes:
+    - {label: The van waits, symbol: clock}
+    - {label: The van leaves, symbol: output}
+    - {label: A late parcel, symbol: object}
+  stepNotes:
+    - At 8.55 am the van is ready. Five minutes to spare.
+    - At nine the driver leaves on time.
+    - The parcel arrives a minute later. The spare minutes came too early.
+```
+
+Check every choice, number, label, note and step against the sources in the usual figure assessment. Verify touch, keyboard, replay, motion preferences and the complete no-script reading. Keep a fixed reference visible. Reject changes that hide the cause, require a second explanation to operate or imply unsupported precision. Authoring examples here are illustrative and confer no approval to publish.
+
 ## Multiple positioned visuals (ADR-0014)
 
 Keep the singular `figure` for unchanged lessons. A presentation may instead supply `figures`, one to five `{id, role, figure}` records; never both fields. IDs are unique, at most 20 characters. Roles are `lead`, `explanation` or `evidence`; a single optional lead must be a raster. Each inner figure uses the same closed representation and requires `afterParagraph`. Lead artwork displays its caption and alt text. A supplied description appears as a disclosure for explanation and evidence roles and for legacy singular figures. Placement follows actual top-level prose paragraphs; ties retain array order. Raster originals can hold purpose-drawn diagrams when app-owned types are unsuitable. Do not force the topic into generic icons.

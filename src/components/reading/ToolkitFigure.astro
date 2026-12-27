@@ -1,12 +1,16 @@
 ---
 import type { LessonFigure } from '../../lib/content/presentation-extensions';
 import { FIGURE_SYMBOLS } from '../../lib/figures/toolkit-contract.mjs';
+import FigureGuide from './FigureGuide.astro';
 interface Props { figure: LessonFigure; id: string; }
 const {figure,id}=Astro.props;
 const nodes=figure.type==='concept-flow'?figure.data.nodes:[];
 const pattern=figure.type==='concept-flow'?figure.data.pattern:'';
 const items=figure.type==='comparison-bars'?figure.data.items:[];
-const maximum=Math.max(...items.map(item=>item.value))||1;
+const explore=figure.type==='comparison-bars'&&figure.data.style==='proportional'?figure.data.explore:undefined;
+const stepNotes=figure.type==='concept-flow'&&figure.data.pattern==='sequence'?figure.data.stepNotes:undefined;
+// Keep every position on the same scale so changing the last bar never moves its peers.
+const maximum=Math.max(...items.map(item=>item.value),...(explore?.choices.map(choice=>choice.value)??[]))||1;
 // The application, not the lesson, decides which link limits the result, so the picture cannot contradict its own data.
 const links=figure.type==='limit-chain'?figure.data.links:[];
 const lowest=links.length?Math.min(...links.map(link=>link.value)):0;
@@ -76,9 +80,22 @@ const cycleNodes=nodes.map((node,index)=>({node,index,x:150+100*Math.sin(2*Math.
   </li>)}
  </ol>
  </div> : figure.type==='comparison-bars' && <div class="toolkit-figure proportional-bars" role="img" aria-label={figure.alt} aria-describedby={figure.description ? `${id}-description` : undefined}>
- <ol aria-hidden="true">{items.map(item=><li data-visual-label>
-  <div class="bar-copy"><strong data-visual-copy>{item.label}</strong><span data-visual-copy>{item.display}</span></div>
+ <ol aria-hidden="true">{items.map((item,index)=><li data-visual-label>
+  <div class="bar-copy">
+   <strong data-visual-copy>{item.label}</strong>
+   {explore && index===items.length-1 ? <div class="guide-values">
+    <span data-visual-copy data-guide-value>{item.display}</span>
+    {explore.choices.map(choice=><i>{choice.display}</i>)}
+   </div> : <span data-visual-copy>{item.display}</span>}
+  </div>
   <div class="proportional-track"><span style={`width:${100*item.value/maximum}%`}></span></div>
  </li>)}</ol>
  <p class="toolkit-note" aria-hidden="true">{figure.data.unit ? `${figure.data.unit}. ` : ''}All bars start at zero and share one scale.</p>
  </div>}
+{explore && <FigureGuide id={id} label={explore.label} states={explore.choices.map(choice=>({
+  title:`${choice.label} · ${items[items.length-1].label} ${choice.display}`, note:choice.note,
+  width:100*choice.value/maximum, display:choice.display,
+}))}/>}
+{stepNotes && <FigureGuide id={id} states={stepNotes.map((note,index)=>({
+  title:`Step ${index+1} of ${nodes.length} · ${nodes[index].label}`, note,
+}))}/>}
