@@ -83,6 +83,8 @@ Cloudflare is the initial target. Deployment configuration is replaceable and mu
 
 ## Installable app (PWA): cache and update behaviour
 
+Open Saved → Settings to install. In standalone mode the same action shares only the configured public HTTPS homepage. Cancel without sending or use the copy fallback. Without a configured origin the sharing action stays hidden. This does not change offline behaviour or local reader data.
+
 Five Minutes is installable (iOS/iPadOS Add to Home Screen and supported Chromium platforms) while remaining an ordinary static website.
 
 - **Files:** `public/manifest.webmanifest` (copied unchanged into `dist/`), `public/favicon.svg`, `public/apple-touch-icon.png` (180x180, opaque) and `public/icons/` (192 and 512 "any" icons plus a 512 maskable icon). `src/layouts/BaseLayout.astro` links them from every page, together with `apple-mobile-web-app-title` and light/dark `theme-color`.

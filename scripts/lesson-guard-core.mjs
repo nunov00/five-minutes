@@ -5,6 +5,7 @@ import { isValidTimestamp } from './publication-time.mjs';
 import { BACKLOG_PATH, parseBacklog, verifyBacklogCompletion } from './editorial-backlog.mjs';
 import { parseDocument } from 'yaml';
 import { rollingCycle, weeklyCycle, weeklyLessonBranch, weeklyRemainingPipeline } from './weekly-cycle.mjs';
+import { usesHandoffs } from './rolling-handoffs.mjs';
 import { TOOLKIT_TYPES, validateToolkitData } from '../src/lib/figures/toolkit-contract.mjs';
 import { LOCAL_RASTER_PATH, RASTER_LIMITS, validateRasterBytes } from '../src/lib/figures/raster.mjs';
 import { validateImageRights } from '../src/lib/figures/image-rights.mjs';
@@ -234,7 +235,7 @@ export function evaluateLessonPullRequest(input) {
   if (rolling) {
     if (!branch) fail('Malformed rolling candidate branch.');
     try { cycle = rollingCycle(branch[1], now); } catch { fail('Invalid rolling selection date.'); }
-    if (cycle.age === 1) fail('Rolling writing begins after selection day.');
+    if (cycle.age === 1 && !usesHandoffs(cycle.selection)) fail('Rolling writing begins after selection day.');
   } else if (weeklySignal) {
     try { cycle = weeklyCycle(now); } catch { fail('Invalid weekly run time.'); }
     if (!branch || branch[1] !== cycle.sunday || !['writing','publication'].includes(cycle.stage)) fail('Weekly candidate must belong to this Sunday–Friday cycle and run Monday–Friday.');
@@ -315,8 +316,14 @@ export function evaluateLessonPullRequest(input) {
     try { selected = verifyBacklogCompletion(input.baseBacklogText, headBacklogText, metadata, metadata.revisedAt ?? metadata.publishedAt, {reservedRoutes:Object.keys(baseRegistry), now}); }
     catch(error) { fail(error.message); }
     const pipeline=parseBacklog(headBacklogText).pipeline;
+    const base = parseBacklog(input.baseBacklogText);
+    if (base.pipeline && usesHandoffs(weeklyCycle(base.pipeline.assessedAt).day)) {
+      if (!rolling) fail('Active handoffs require the rolling branch for the trusted selection.');
+      if (Date.parse(metadata.revisedAt ?? metadata.publishedAt) < Date.parse(base.pipeline.assessedAt))
+        fail('Release cannot precede the trusted queue assessment.');
+    }
     if (weeklySignal) {
-      const base = parseBacklog(input.baseBacklogText), head = parseBacklog(headBacklogText);
+      const head = parseBacklog(headBacklogText);
       if (!base.pipeline || weeklyCycle(base.pipeline.assessedAt).day !== (rolling ? cycle.selection : cycle.sunday) || Date.parse(base.pipeline.assessedAt) > Date.parse(now)) fail(rolling ? 'Rolling candidate requires the matching trusted-main selection.' : 'Weekly candidate requires this Sunday’s trusted-main selection.');
       const expected = structuredClone(base);
       Object.assign(expected.entries.find(e => e.key === selected.key), { state: 'complete', completedAt: metadata.revisedAt ?? metadata.publishedAt, destinationId: metadata.id, destinationSlug: metadata.slug });

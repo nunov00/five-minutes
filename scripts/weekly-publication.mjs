@@ -5,6 +5,7 @@ import { RASTER_LIMITS } from '../src/lib/figures/raster.mjs';
 import { rollingCycle, weeklyCycle } from './weekly-cycle.mjs';
 import { evaluateLessonPullRequest } from './lesson-guard-core.mjs';
 import { assessPublicationChecks, PUBLICATION_CHECKS } from './lesson-submission.mjs';
+import { assessHandoffRelease, usesHandoffs } from './rolling-handoffs.mjs';
 
 const SHA = /^[0-9a-f]{40}$/;
 const fail = message => { throw new Error(message); };
@@ -51,7 +52,13 @@ export function assessWeeklyPublication(input) {
   if (!status.readyForReview) fail('All four current-head checks and their workflow producers must pass.');
   const latest = PUBLICATION_CHECKS.map(name => checks.filter(c => c.name === name && c.head_sha === head).sort((a,b) => b.id-a.id)[0]);
   if (latest.some(c => !Number.isFinite(Date.parse(c.completed_at)) || Date.parse(c.completed_at) > Date.parse(now))) fail('Check completion timestamps are incomplete or future.');
-  if (!Array.isArray(rounds) || rounds.length < 1 || rounds.length > (rolling ? 10 : 4)
+  if (rolling && usesHandoffs(selection)) {
+    assessHandoffRelease({ ...input, selection, stage: 'lesson', head });
+    const assessedAt = JSON.parse(guardInput.baseBacklogText).pipeline.assessedAt;
+    if (Date.parse(input.pairs[0].reservedAt) < Date.parse(assessedAt)
+      || Date.parse(guarded.releaseAt) < Date.parse(input.queue.mergedAt))
+      fail('Require selection, queue handoff, queue merge and intended release in order.');
+  } else if (input.pairs !== undefined || !Array.isArray(rounds) || rounds.length < 1 || rounds.length > (rolling ? 10 : 4)
     || rounds.some((r,i) => r.round !== i+1 || !SHA.test(r.head ?? ''))
     || rounds.at(-1)?.head !== head) fail('Require the reconciled review ledger, without resets; its last head must be final.');
   for (const [record, provider, kind] of [[author,'openai','author-quality'],[reviewer,'anthropic','editorial-review']]) {

@@ -25,6 +25,13 @@ const catalogue = buildDiscoveryArtifacts(lessons).catalogue.path;
     </section>
     <details class="reader-settings lesson-section">
       <summary>Settings <span class="settings-chevron" aria-hidden="true">›</span></summary>
+    <div class="lesson-section card app-action">
+      <img src="/favicon.svg" alt="" width="44" height="44" />
+      <div>
+        <button class="button button-secondary" type="button" hidden id="install-app" data-home={Astro.site?.href}>Install Five Minutes</button>
+        <p>Reading lessons requires an internet connection.</p>
+      </div>
+    </div>
     <section class="lesson-section card preferences" aria-labelledby="appearance-heading">
       <h2 id="appearance-heading">Appearance</h2>
       <fieldset><legend>Colour theme</legend>
@@ -47,3 +54,27 @@ const catalogue = buildDiscoveryArtifacts(lessons).catalogue.path;
   </section>
   <LessonThumbnails lessons={lessons} />
 </BaseLayout>
+
+<script>
+  import { installHelper } from '../../lib/install-helper.js';
+  const button = document.querySelector<HTMLButtonElement>('#install-app');
+  if (button) {
+    // Share only the configured public homepage, never the reader's current URL.
+    const url = button.dataset.home;
+    const options = { name: 'Five Minutes', share: url ? { url } : undefined };
+    installHelper(button, options);
+  }
+</script>
+<style>
+  .app-action { display: flex; align-items: flex-start; gap: var(--space-4); }
+  .app-action:has(button[hidden]) { display: none; }
+  .app-action p { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+  :global(dialog.ih-guide) {
+    --ih-paper: var(--color-surface);
+    --ih-ink: var(--color-text);
+    --ih-muted: var(--color-muted);
+    --ih-accent: var(--color-accent);
+    --ih-on-accent: var(--color-accent-contrast);
+    --ih-soft: var(--color-accent-soft);
+  }
+</style>

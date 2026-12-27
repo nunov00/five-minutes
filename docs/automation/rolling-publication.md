@@ -1,4 +1,8 @@
-# Daily production by lesson stage
+# Rolling publication
+
+**Choose one contract.** Check [#210](https://github.com/nunov00/five-minutes/issues/210) and `HANDOFFS_FROM` in [trusted main](../../scripts/weekly-cycle.mjs). With a null marker or an earlier selection, continue the scheduled process below. From the recorded first eligible selection use [event reviews](event-reviews.md) for dispatch, roles, timing, counters and recovery. All other editorial, privacy, evidence, off-switch and release checks below still apply. If the records disagree, hold. Never change contract mid-cycle. A test draft has no publishing authority.
+
+## Scheduled process
 
 **Active for rolling selections since 5 December 2026.** Follow this file on current `main`. [#210](https://github.com/nunov00/five-minutes/issues/210) records activation, reservations, evidence and outcomes. Use the actual Europe/Zurich date. A single Codex task runs around 08:00 and a single independent Claude routine around 15:00 every day, including weekends. Resume the recorded stage. Never create extra runs to catch up.
 
@@ -53,6 +57,8 @@ Give one isolated reviewer (`fork_turns="none"`) only Five Minutes scope and the
 Follow [Operations](../OPERATIONS.md#private-feedback-runtime). Verify delivery to an Owner-only location outside the editorial thread by readback before acknowledging. If isolation or delivery fails, leave the batch pending and report privately. Give the Owner only status and, when available, the verified private document link by direct private delivery. Keep links out of summaries. Keep empty days quiet after initial verification.
 
 ## Handover
+
+**Scheduled path only.** Everything below including both saved prompts is retained for pre-cutover work and rollback. For an activated event cycle use [event reviews](event-reviews.md) instead. Do not copy the old prompts into event tasks.
 
 The 29 November selection stayed under the weekly rules. The recorded [production](https://github.com/nunov00/five-minutes/issues/210#issuecomment-7405431132) and [review](https://github.com/nunov00/five-minutes/issues/210#issuecomment-7419837190) handovers activated rolling work from 5 December. Never change an existing draft’s identity or counters, or run two contracts for one selection. Both providers use the saved prompts below. The published Codex prompt covers production only. For the approved reader handover, preserve the production prompt, holds, reservations, timing and both editorial roles. Remove only the embedded reader stage after review, checks and merge. Verify its removal from the saved task and exclude any prior or running review before enabling this app centrally. Record only the unchanged public production setup and cutover boundary on #210. Keep private settings and review evidence elsewhere. For an authorised future setup change, use the [provider verification procedure](weekly-task-setup.md) with the **rolling** prompts and timing. Do not repeat activation during normal runs.
 
