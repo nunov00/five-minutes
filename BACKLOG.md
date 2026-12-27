@@ -27,5 +27,6 @@ None.
 
 ## Done
 
+- **Check every illustration in revised archive lessons** — Verify exact counts, order, image details, explanations and separate screenshots at three widths. Both browser checks passed with the three visuals in draft 256.
 - **Simplify lesson publishing and verify handoffs** — Selection, revision and recovery exercised in draft 253. Release and duplicate prevention verified in isolation. Change 254 requires the matching activation on issue 210.
 - **Offer installation help and sharing** — Change 254 adds Saved → Settings help, with only the fixed public Home link for sharing. Browser tests cover cancellation, unsupported installation and retry.

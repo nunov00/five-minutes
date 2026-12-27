@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { loadPublishedLessons } from '../../src/lib/content/loader';
+import { lessonVisuals } from '../../src/lib/figures/collection.mjs';
 
 const ownership = JSON.parse(await readFile(resolve('src/content/route-ownership.json'), 'utf8'));
 const lessons = (await loadPublishedLessons(resolve('src/content/lessons'), ownership))
@@ -13,6 +14,11 @@ for (const lesson of lessons) for (const edition of ['adult'] as const) {
   test(`archive catalogue: ${edition}/${lesson.metadata.slug}`, async ({ page }, testInfo) => {
     const presentation = lesson[edition];
     if (!presentation) throw new Error(`Missing ${edition} presentation for ${lesson.metadata.slug}`);
+    // Figures appear in paragraph order, with source order breaking ties.
+    const visuals = lessonVisuals(presentation).sort(
+      (a, b) => (a.figure.afterParagraph ?? 1) - (b.figure.afterParagraph ?? 1),
+    );
+    expect(visuals).toHaveLength(presentation.figures?.length ?? (presentation.figure ? 1 : 0));
     for (const width of [320, 393, 1440]) {
       await page.setViewportSize({ width, height: width < 1000 ? 800 : 1000 });
       const response = await page.goto(`/${edition}/${lesson.metadata.slug}`);
@@ -22,33 +28,37 @@ for (const lesson of lessons) for (const edition of ['adult'] as const) {
       await expect(page.locator('.lesson-body').first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
-      const figure = page.locator('.lesson-figure');
-      if (presentation.figure) {
-        await expect(figure).toHaveCount(1);
-        if (presentation.figure.type === 'image') {
+      const figures = page.locator('.lesson-figure');
+      await expect(figures).toHaveCount(visuals.length);
+      for (const [index, { id, role, figure: expected }] of visuals.entries()) {
+        const figure = figures.nth(index);
+        await expect(figure).toBeVisible();
+        await expect(figure).toHaveAttribute('data-figure-type', expected.type);
+        await expect(figure).toHaveAttribute('aria-labelledby', `figure-${edition}-${lesson.metadata.id}-${id}-caption`);
+        if (expected.type === 'image') {
           const image = figure.locator('img');
           await image.scrollIntoViewIfNeeded();
           await expect(image).toBeVisible();
-          await expect(image).toHaveAttribute('alt', presentation.figure.alt);
+          await expect(image).toHaveAttribute('src', expected.src);
+          await expect(image).toHaveAttribute('alt', expected.alt);
           await expect.poll(() => image.evaluate(element => {
             const image = element as HTMLImageElement;
             return { complete: image.complete, width: image.naturalWidth, height: image.naturalHeight };
-          })).toEqual({ complete: true, width: presentation.figure.width, height: presentation.figure.height });
+          })).toEqual({ complete: true, width: expected.width, height: expected.height });
         }
         if (testInfo.project.name === 'desktop-chromium') {
           await figure.screenshot({
-            path: testInfo.outputPath(`visual-archive-${lesson.metadata.slug}-${edition}-${width}.png`),
+            path: testInfo.outputPath(`visual-archive-${lesson.metadata.slug}-${edition}-${width}${presentation.figures ? `-${id}` : ''}.png`),
             animations: 'disabled',
           });
         }
         const disclosure = figure.locator('.figure-description');
-        await expect(disclosure).toHaveCount(presentation.figure.description ? 1 : 0);
-        if (presentation.figure.description) {
+        const hasDisclosure = role !== 'lead' && !!expected.description;
+        await expect(disclosure).toHaveCount(hasDisclosure ? 1 : 0);
+        if (hasDisclosure) {
           await disclosure.locator('summary').click();
           await expect(disclosure.locator('p')).toBeVisible();
         }
-      } else {
-        await expect(figure).toHaveCount(0);
       }
 
       if (presentation.activity) {
