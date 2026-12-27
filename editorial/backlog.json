@@ -1437,15 +1437,38 @@
     }
   ],
   "pipeline": {
-    "assessedAt": "2026-12-21T07:49:46Z",
-    "summary": "21 December selection. Screened 86 pool records against 40 published lessons and open work. Of 65 queued records, ten have distinct feasible treatments. Rank those ten and add no new ideas. JPEG leads: the existing lesson names rounding but never shows which pixels it changes. Roman concrete offers a paired crack test. Simpson’s paradox gives the reader a reversal they can calculate. Dark adaptation enters with a sourced threshold graph. These are editorial predictions. The blocked mirror draft remains outside the selection.",
+    "assessedAt": "2026-12-27T07:17:39Z",
+    "summary": "27 December. Ten distinct treatments are ready to rank from 64 queued records across the 86-entry pool. No additions. The checkout example leads because it can close a documented gap for current readers. Dark adaptation offers a test anyone with a clear night sky can try. The concrete experiment needs a sharp distinction between ancient evidence and modern samples. A textbook now supports the reversal behind the shots example. These are editorial judgements. The blocked mirror draft stays out.",
     "ranking": [
+      {
+        "key": "legacy-queueing-theory",
+        "headline": "Why can a slightly busier checkout more than double your wait?",
+        "description": "Compare shoppers arriving at regular intervals with shoppers arriving in bursts. Then see why one model predicts that the average wait jumps from nine to nineteen minutes.",
+        "hook": "The cashier works just as fast. Where do ten extra minutes in the queue come from?",
+        "rankReason": "A familiar frustration gives the reader a prediction to test. Two timelines show what spare time can clear. Unlike the two imports below, this revision also fixes a known gap in a live lesson. Explain the assumptions before showing the numbers.",
+        "relevance": "The published lesson still names exponential times and steady state without explaining them. Keep the original identity. For one cashier averaging a minute per shopper, compare 90% and 95% use in the random model. Count only time before service.",
+        "evidenceUrls": [
+          "https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/16dde953a29f89a4d2018361900ce886_lec3_capacity.pdf",
+          "https://business.columbia.edu/sites/default/files-efs/pubfiles/5474/queueing%20theory%20and%20modeling.pdf"
+        ]
+      },
+      {
+        "key": "legacy-dark-adaptation",
+        "headline": "Why do more stars appear as you wait in the dark?",
+        "description": "Look at the same patch of sky twice. A graph of the faintest light you can see shows how two kinds of cells in your eyes help different stars come into view.",
+        "hook": "The sky stayed the same. How did a star appear where you saw only darkness?",
+        "rankReason": "Readers can try the observation themselves. A falling threshold makes the change visible, but the graph needs a clear explanation of why lower means more sensitive. Compare the original catalogue entry before import.",
+        "relevance": "The two parts of a measured curve distinguish cones from rods. Avoid a fixed timetable or a sudden switch. This question concerns sensitivity over time, distinct from the sky colour brief.",
+        "evidenceUrls": [
+          "https://www.webvision.pitt.edu/book/part-viii-psychophysics-of-vision/light-and-dark-adaptation/"
+        ]
+      },
       {
         "key": "legacy-roman-concrete",
         "headline": "How can water help a crack in concrete seal itself?",
         "description": "Compare water flowing through two cracked test samples. Trace the calcium from a lime-rich fragment to the carbonate that fills part of the crack.",
         "hook": "Two samples crack. Water keeps passing through one. What changed in the other?",
-        "rankReason": "A paired experiment makes a hidden repair visible. The modern test supports the mechanism in a particular mixture. The transfer still needs an original-page comparison before drafting.",
+        "rankReason": "A reader can follow the water through a cutaway of two cracked samples and predict which one will keep leaking. It ranks below the night sky because a modern test can easily be mistaken for proof about all ancient structures. Verify the original catalogue entry before import.",
         "relevance": "The 2023 experiment supports a bounded mechanism. The later Pompeii excavation provides historical evidence about mixing. It did not test cracks in every ancient structure.",
         "evidenceUrls": [
           "https://doi.org/10.1126/sciadv.add1602",
@@ -1458,21 +1481,10 @@
         "headline": "How can every group improve while the total gets worse?",
         "description": "One player practises easy and difficult shots in two sessions. Compare accuracy for each shot type, then pool the attempts and predict the overall result.",
         "hook": "Both percentages went up. How could the overall score go down?",
-        "rankReason": "A reader can verify the reversal with four counts and no special equipment. The explanation turns on which shots the player attempted most often. It asks more arithmetic of the reader than either visible comparison.",
-        "relevance": "Evergreen statistics; a future import needs the original-page comparison and suitable teaching sources before drafting.",
+        "rankReason": "The reader can check the reversal with four counts. The changing mix of shots is the payoff. It asks for more arithmetic than the leading comparisons. Use invented counts and avoid causal claims.",
+        "relevance": "The textbook shows how pooling two groups reverses a comparison. The practice sessions would be an illustration. Compare the original catalogue entry before import.",
         "evidenceUrls": [
-          "https://www.stat.berkeley.edu/~rgiordano/imgs/JSM-2013-MH.pdf"
-        ]
-      },
-      {
-        "key": "legacy-dark-adaptation",
-        "headline": "Why does a faint star appear only after you have waited in the dark?",
-        "description": "Follow the faintest light a person can detect after the room goes dark. Use a threshold plot to see where rods take over from cones under the illustrated conditions.",
-        "hook": "The lights are already off. Why can you now see something you missed a few minutes ago?",
-        "rankReason": "The two-part threshold curve gives the reader a prediction and a reason for the change of slope. The source and figure address the earlier deferral. Explain the graph direction and avoid promising a fixed time for everyone.",
-        "relevance": "Evergreen sensory biology. Distinct from daylight colour perception. The visual should show changing sensitivity, not just a dark room.",
-        "evidenceUrls": [
-          "https://www.webvision.pitt.edu/book/part-viii-psychophysics-of-vision/light-and-dark-adaptation/"
+          "https://web.viu.ca/corrin/Forest_Measures/MATH182Text.pdf#page=105"
         ]
       },
       {
@@ -1537,7 +1549,6 @@
         "relevance": "Evergreen revision on its existing identity. Preserve the historical distinction between local solar time and civil time.",
         "evidenceUrls": []
       }
-    ],
-    "shortfall": "The next selection run will reassess the remaining topics."
+    ]
   }
 }
