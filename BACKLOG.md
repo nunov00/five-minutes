@@ -6,7 +6,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## In progress
 
-None.
+- **Try three discovery-led lessons in ordinary publication** — Use three future releases in different subjects and formats, then compare the evidence with earlier lessons.
 
 ## Ready
 
