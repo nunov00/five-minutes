@@ -301,7 +301,7 @@
       "title": "Why a Nearly Full System Makes You Wait",
       "originalDate": "2026-08-23",
       "sourceUrl": "https://five-minutes.vitoria-nuno.chatgpt.site/lesson/queueing-theory",
-      "state": "queued",
+      "state": "complete",
       "priority": 0,
       "queuedAt": "2026-10-21T11:29:37Z",
       "reason": "Owner-requested review after Perplexity's retrospective on PR #179, assessed by ChatGPT on 21 October 2026. IMPORTANT: Adult names its central model assumptions without explaining them for non-specialists. MINOR: Teen title confuses processing utilisation with a physically full waiting area. Feedback migrated from issue #181; reviewed commit d6a755ad57fdd91a2980ac1b752a98736ab543de. The original transfer completed in PR #179 at 2026-10-21T02:07:49+02:00; this is a revision of that same published identity. Keep published while queued.",
@@ -311,7 +311,10 @@
         "Recheck current main and both university sources recorded in lesson.yaml (Columbia Queueing Theory and Modeling; MIT capacity lecture). Preserve waiting-before-service versus total-time distinctions and verify 1, 4, 9 and 19 average service times at 50%, 80%, 90% and 95% utilisation.",
         "Review both editions against the complete current editorial and clear-English standards; verify sources, rendered figures at phone and wide widths, and the Teen activity. Perplexity did not inspect rendered screenshots; its retrospective is not visual sign-off or publication approval. Preserve identity, routes, original dates and import provenance; complete normal daily revision checks and separate Reviewer approval.",
         "2026-10-23 reassessment record (not a new publication gate; weekly ranking not activated): Weekly pool screen: defer-correction. Existing IMPORTANT comprehension finding remains actionable now; correct model-language outside the weekly redevelopment quota. Published text screen: needs correction. Carry forward the existing IMPORTANT finding: explain inter-arrival times, exponential distributions and steady state in plain English; calculations are not identified as erroneous. See docs/editorial/weekly-pool-reassessment-2026-10-23.md."
-      ]
+      ],
+      "completedAt": "2026-12-27T10:00:00+01:00",
+      "destinationId": "1bca8c5d-3e1b-4272-b476-e091a7cb9d6a",
+      "destinationSlug": "why-near-full-systems-make-you-wait"
     },
     {
       "key": "legacy-simpsons-paradox",
@@ -1441,18 +1444,6 @@
     "summary": "27 December. Ten distinct treatments are ready to rank from 64 queued records across the 86-entry pool. No additions. The checkout example leads because it can close a documented gap for current readers. Dark adaptation offers a test anyone with a clear night sky can try. The concrete experiment needs a sharp distinction between ancient evidence and modern samples. A textbook now supports the reversal behind the shots example. These are editorial judgements. The blocked mirror draft stays out.",
     "ranking": [
       {
-        "key": "legacy-queueing-theory",
-        "headline": "Why can a slightly busier checkout more than double your wait?",
-        "description": "Compare shoppers arriving at regular intervals with shoppers arriving in bursts. Then see why one model predicts that the average wait jumps from nine to nineteen minutes.",
-        "hook": "The cashier works just as fast. Where do ten extra minutes in the queue come from?",
-        "rankReason": "A familiar frustration gives the reader a prediction to test. Two timelines show what spare time can clear. Unlike the two imports below, this revision also fixes a known gap in a live lesson. Explain the assumptions before showing the numbers.",
-        "relevance": "The published lesson still names exponential times and steady state without explaining them. Keep the original identity. For one cashier averaging a minute per shopper, compare 90% and 95% use in the random model. Count only time before service.",
-        "evidenceUrls": [
-          "https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/16dde953a29f89a4d2018361900ce886_lec3_capacity.pdf",
-          "https://business.columbia.edu/sites/default/files-efs/pubfiles/5474/queueing%20theory%20and%20modeling.pdf"
-        ]
-      },
-      {
         "key": "legacy-dark-adaptation",
         "headline": "Why do more stars appear as you wait in the dark?",
         "description": "Look at the same patch of sky twice. A graph of the faintest light you can see shows how two kinds of cells in your eyes help different stars come into view.",
@@ -1549,6 +1540,7 @@
         "relevance": "Evergreen revision on its existing identity. Preserve the historical distinction between local solar time and civil time.",
         "evidenceUrls": []
       }
-    ]
+    ],
+    "shortfall": "The next selection run will reassess the remaining topics."
   }
 }
