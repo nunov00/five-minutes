@@ -34,20 +34,6 @@ A publishable lesson must meet every criterion below. Reviewers decide readiness
 | Title, deck and discoverability | Every published lesson has a specific, accurate title and a description that adds information. Search terms cover likely language a reader would use without stuffing synonyms. | Clickbait, vague titles, duplicated title/description, promises absent from the body or irrelevant search terms. |
 | Originality and non-duplication | The lesson has a distinct central insight and treatment. Before publication, compare its identity, title, concepts, takeaway and examples with the catalogue. Overlap is acceptable only when the new lesson answers a materially different question. | A new title hides the same lesson; familiar material is paraphrased without a fresh explanatory angle; the treatment adds no fresh understanding. |
 
-## Design the discovery before writing
-
-Apply this to rolling selections **started after this change merges**. Earlier selections keep their original rules through every revision. Use the existing [top-three comparison](editorial-pipeline.md#ranking-judgement), cold read and reader-value assessment. No extra score, exchange, approval or publication step.
-
-**Choosing.** For each of the leading three topics, Codex sketches the first phone screen in the usual selection notes. What might a reader expect, what could they notice in the first thirty seconds and what would explain the surprise? Treat the time as a design prompt. Explain why the strongest treatment wins. Before comparing proposals where possible, Claude independently imagines a way into each subject. In the same queue review, challenge the premise and identify a stronger approach or explain why the proposed one works. Give design advice only. Codex resolves the choice and writes the lesson. Keep all ranking and independent review rules, including fresh review for a changed queue.
-
-**Writing.** Choose the simplest way to make the idea click. Give the quick answer by paragraph two even if the reader skips an activity.
-
-- In an experiment, change one thing. Show what to look for if the effect fails or the reader cannot try it.
-- In a visual explanation, keep a reference in view. Let the reader revisit consequential steps and connect each change to its cause.
-- In a story or mystery, use a clue that changes how the reader understands the opening. Cut controls that add work without insight.
-
-**Reviewing.** The author and Claude judge the rendered phone experience independently. Where did you want to keep going, where did you hesitate, and what discovery would you tell a friend tomorrow? After the unprompted retelling, change one detail and ask what would happen and why. Use the retrieval question if it fits. Record the reasoning and any help or replay needed in the same assessment. If a reader can operate the controls but misses the cause, revise the explanation.
-
 ## Teach quickly, then go deeper
 
 Assume the reader is curious but busy, reading on a phone, and free to leave at any line. Most will read the opening and the core; fewer will read on. Shape every new lesson so that a reader who stops after the core has still learned the idea.
@@ -256,6 +242,11 @@ The ratings are subjective diagnostics, not measured reader satisfaction, public
 The canonical review record is the GitHub pull-request review on the exact commit. Any accepted MINOR finding and its rationale must be recorded in the same PR conversation or merge record. `provenance.reviews` may preserve earlier lesson-level review or substantive-revision events already incorporated into the reviewed commit; it is not updated after the final exact-head review, because doing so would create a new unreviewed head.
 
 ## Challenge the topic before drafting
+**Design the discovery.** The following three practices apply only to rolling selections whose first daily reservation on [#210](https://github.com/nunov00/five-minutes/issues/210) follows this amendment’s merge. That boundary takes precedence over first-draft dates for these practices alone. Keep the original approach through every revision of an earlier selection.
+
+- **Choose independently.** For each of the leading three eligible topics (or all if fewer), Codex sketches what the reader expects, what they could notice on a phone in thirty seconds and why it matters. Keep the openings, comparison and reasons in one separate, unedited queue evidence comment tied to the full head before review. Keep creative detail and ratings out of the title, PR description and request. Identify only the subjects or neutral questions there alongside mandatory operational evidence. Before consulting the sketches, ranking briefs or scores, Claude records a possible treatment for each in working notes. In the same queue verdict report those ideas, any prior exposure, the strongest alternative and why the chosen treatment wins or needs revision. Advice stays at design level. Codex writes the lesson. Use the existing pair and all existing ranking and review rules.
+- **Write for the reader.** Thirty seconds is a prompt. A direct explanation can win without an activity or surprise. Try a clue that changes the meaning of a story, a comparison with a fixed reference, or a safe observation with a fallback if it fails. Static panels can let readers revisit a sequence. Use only approved figures and record missing capabilities as a `VISUAL GAP`. Cut controls that add work without insight. Give the answer by paragraph two even if the activity is skipped.
+- **Check understanding.** In the existing assessment, each assessor independently writes down a changed example, expected answer and reason before asking. The lesson alone must be enough to work it out. After the cold reader’s unaided retelling, ask what happens and why. Reuse a retrieval question only if it changes a detail and its answer is unseen. Record the first unaided answer and reasoning, any hesitation, what held attention and the discovery worth retelling. Later help or replay cannot replace that result. Discard and record an unfair question and use a fair one. A gap in the explanation that prevents applying the idea is IMPORTANT with or without controls. Keep the same cold-read disclosures and independent judgements.
 
 This section governs Owner-approved pilots and, after activation, weekly topic selection. The existing daily workflow continues to follow [the ranked pipeline](editorial-pipeline.md); it gains no pre-draft rating requirement from this section.
 
