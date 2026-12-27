@@ -1,4 +1,8 @@
-# Daily production by lesson stage
+# Rolling publication
+
+**Choose one contract.** Check [#210](https://github.com/nunov00/five-minutes/issues/210) and `HANDOFFS_FROM` in [trusted main](../../scripts/weekly-cycle.mjs). With a null marker or an earlier selection, continue the scheduled process below. From the recorded first eligible selection use [event reviews](event-reviews.md) for dispatch, roles, timing, counters and recovery. All other editorial, privacy, evidence, off-switch and release checks below still apply. If the records disagree, hold. Never change contract mid-cycle. A test draft has no publishing authority.
+
+## Scheduled process
 
 **Active for rolling selections since 5 December 2026.** Follow this file on current `main`. [#210](https://github.com/nunov00/five-minutes/issues/210) records activation, reservations, evidence and outcomes. Use the actual Europe/Zurich date. A single Codex task runs around 08:00 and a single independent Claude routine around 15:00 every day, including weekends. Resume the recorded stage. Never create extra runs to catch up.
 

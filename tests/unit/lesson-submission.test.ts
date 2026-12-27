@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, existsSync, chmodSync, readFileSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -6,6 +6,10 @@ import { join, dirname } from 'node:path';
 import { prepareLessonSubmission, assessPublicationChecks, PUBLICATION_CHECKS } from '../../scripts/lesson-submission.mjs';
 import { weeklyCandidate } from '../fixtures/weekly-candidate';
 import { lessonBranchName } from '../../scripts/lesson-guard-core.mjs';
+
+vi.mock('../../scripts/weekly-cycle.mjs', async original => ({
+  ...await original<typeof import('../../scripts/weekly-cycle.mjs')>(), HANDOFFS_FROM: '2026-12-27',
+}));
 
 const repos: string[] = [];
 afterEach(() => repos.splice(0).forEach(path => rmSync(path, { recursive: true, force: true })));
@@ -57,6 +61,13 @@ describe('initial lesson submission preflight', () => {
       .replaceAll('2026-10-05', '2026-12-11').replaceAll('2026-10-09', '2026-12-12'));
     expect(prepareLessonSubmission({ ...repo, now: '2026-12-11T08:00:00Z', weekly: 'rolling-2026-12-10' }))
       .toMatchObject({ status: 'PREPARED', branch });
+  });
+  it('prepares an activated selection on day one from the queue already committed on main', () => {
+    const branch = 'weekly-lesson/rolling-2026-12-27/' + slug;
+    const repo = candidate(branch, true, text => text.replaceAll('2026-10-04', '2026-12-27')
+      .replaceAll('2026-10-05T04:30', '2026-12-27T11:30').replaceAll('2026-10-09T05:00', '2026-12-27T12:00'));
+    const result = prepareLessonSubmission({ ...repo, now: '2026-12-27T10:00:00Z', weekly: 'rolling-2026-12-27' });
+    expect(result).toMatchObject({ status: 'PREPARED', branch, base: repo.base, head: repo.git('rev-parse', 'HEAD') });
   });
   it('derives the exact branch, validates real Git blobs and leaves all refs unchanged', () => {
     const repo = candidate('draft');

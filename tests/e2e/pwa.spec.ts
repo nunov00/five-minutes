@@ -95,3 +95,89 @@ test.describe('installable PWA shell', () => {
     await expect(page.locator('[data-today-edition="adult"]').getByRole('heading', { level: 1 })).toBeVisible();
   });
 });
+
+test.describe('Saved settings app action', () => {
+  const action = '#install-app';
+  const summary = '.reader-settings > summary';
+
+  test('guides both platforms, keeps the page inert and returns focus after rotation', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'install', { value: undefined });
+      Object.defineProperty(window, 'localStorage', { get() { throw Error('blocked'); } });
+    });
+    await page.goto('/saved');
+    await page.evaluate(() => { document.documentElement.style.fontSize = '125%'; });
+    await page.locator(summary).click();
+    const button = page.getByRole('button', { name: 'Install Five Minutes' });
+    await expect(button).toBeEnabled();
+    await button.click();
+    const guide = page.getByRole('dialog', { name: 'Install Five Minutes' });
+    await expect(guide).toBeVisible();
+    await expect(guide).not.toContainText('offline');
+    await guide.getByRole('button', { name: 'Android' }).click();
+    await expect(guide).toContainText('Open in Chrome');
+    await page.setViewportSize({ width: 740, height: 340 });
+    await guide.getByRole('button', { name: 'iPhone / iPad' }).click();
+    await expect(guide).toContainText('Open in Safari');
+    expect(await guide.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await page.locator(summary).evaluate(el => (el as HTMLElement).focus());
+    await expect(page.locator(summary)).not.toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(button).toBeFocused();
+    await button.click();
+    await expect(guide).toHaveCount(1);
+    await guide.getByRole('button', { name: 'Close' }).click();
+    await expect(guide).toHaveCount(0);
+  });
+
+  test('uses a native offer captured while Settings is closed, only once', async ({ page }) => {
+    await page.goto('/saved');
+    await expect(page.locator(action)).not.toHaveAttribute('hidden');
+    const captured = await page.evaluate(() => {
+      const offer = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+        prompt: async () => ({ outcome: 'accepted' }),
+      });
+      return !window.dispatchEvent(offer);
+    });
+    expect(captured).toBe(true);
+    await page.locator(summary).click();
+    await page.locator(action).click();
+    if (process.env.SITE_URL) await expect(page.locator(action)).toHaveText('Share Five Minutes');
+    else await expect(page.locator(action)).toBeHidden();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+  });
+
+  test('standalone shares the public home only and leaves native cancellation alone', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperties(navigator, {
+        standalone: { value: true },
+        canShare: { value: () => true },
+        share: { configurable: true, value: async (data: ShareData) => {
+          document.body.dataset.attempt = JSON.stringify(data);
+          throw new DOMException('Cancelled', 'AbortError');
+        } },
+      });
+    });
+    await page.goto('/saved?example=private#reader');
+    await page.locator(summary).click();
+    if (!process.env.SITE_URL) {
+      await expect(page.locator(action)).toBeHidden();
+      return;
+    }
+    const url = new URL('/', process.env.SITE_URL).href;
+    const button = page.getByRole('button', { name: 'Share Five Minutes' });
+    await button.click();
+    await expect(page.locator('body')).toHaveAttribute('data-attempt', JSON.stringify({ title: 'Five Minutes', url }));
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'share', { value: undefined });
+      Object.defineProperty(navigator, 'clipboard', { value: undefined });
+    });
+    await button.click();
+    const field = page.getByLabel('Link to share');
+    await expect(field).toHaveValue(url);
+    await page.getByRole('button', { name: 'Copy link' }).click();
+    await expect(field).toBeFocused();
+    await expect(page.getByRole('dialog')).toContainText('Select the link and choose Copy.');
+  });
+});

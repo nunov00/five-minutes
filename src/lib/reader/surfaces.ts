@@ -99,7 +99,7 @@ async function refresh() {
     if (status) status.textContent = 'Reader data is unavailable. It has not been changed.';
     const savedEmpty = document.querySelector<HTMLElement>('[data-saved-empty]'); if (savedEmpty) savedEmpty.textContent = 'Saved lessons cannot be shown.';
     const recentEmpty = document.querySelector<HTMLElement>('[data-recent-empty]'); if (recentEmpty) recentEmpty.textContent = 'Recent lessons cannot be shown.';
-    document.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-personal-page] input, [data-personal-page] button').forEach(control => { control.disabled = true; });
+    document.querySelectorAll<HTMLInputElement | HTMLButtonElement>('[data-personal-page] input, [data-personal-page] button:not(#install-app)').forEach(control => { control.disabled = true; });
     return;
   }
   applyAppearance(state.appearance); reflectLessonControls(state); reflectMarkers(state);

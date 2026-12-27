@@ -1,8 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { weeklyCycle, weeklyLessonBranch } from '../../scripts/weekly-cycle.mjs';
 import { evaluateLessonPullRequest } from '../../scripts/lesson-guard-core.mjs';
 import { assessWeeklyPublication, parseWeeklySnapshot } from '../../scripts/weekly-publication.mjs';
 import { weeklyCandidate } from '../fixtures/weekly-candidate';
+import { assessHandoff } from '../../scripts/rolling-handoffs.mjs';
+import { assessPublicationChecks } from '../../scripts/lesson-submission.mjs';
+
+// Only this fixture changes the trusted activation boundary. No snapshot,
+// environment option or lesson branch can select its own policy.
+vi.mock('../../scripts/weekly-cycle.mjs', async original => ({
+  ...await original<typeof import('../../scripts/weekly-cycle.mjs')>(), HANDOFFS_FROM: '2026-12-27',
+}));
 
 function publication() {
   const guardInput = weeklyCandidate(), head = guardInput.pr.headSha;
@@ -189,5 +197,132 @@ describe('rolling publication after the weekly handover', () => {
     expect(() => assessWeeklyPublication(input)).toThrow(/publication day/);
     input.guardInput.pr.headRef = weeklyLessonBranch('rolling-2026-12-11', 'why-shadows-change');
     expect(() => evaluateLessonPullRequest(input.guardInput)).toThrow(/matching trusted-main selection/);
+  });
+});
+
+describe('immediate handoffs from a trusted activation boundary', () => {
+  const selection = '2026-12-27';
+  const date = (hour: string) => selection + 'T' + hour + ':00Z';
+  const queueHead = 'a'.repeat(40), finalHead = 'c'.repeat(40);
+  function pair(round: number, head: string, reservedAt: string, stage = 'lesson') {
+    return { round, stage, head, reservedAt, updatedAt: reservedAt, id: 100 + round, prNumber: stage === 'queue' ? 209 : 211,
+      ...(round < 4 ? {} : { issue: 'Explain the shadow at noon', test: 'Check the diagram against the noon example' }) };
+  }
+  function snapshot() {
+    const input = JSON.parse(JSON.stringify(publication())
+      .replaceAll('2026-10-04T08:00:00Z', date('06:00'))
+      .replaceAll('2026-10-05T04:30:00+02:00', selection + 'T08:30:00+01:00')
+      .replaceAll('2026-10-08', selection)
+      .replaceAll('2026-10-09T05:00:00+02:00', selection + 'T09:00:00+01:00')
+      .replaceAll('2026-10-09T08:00:00Z', date('11:00')));
+    input.guardInput.pr.headRef = weeklyLessonBranch('rolling-' + selection, 'why-shadows-change');
+    delete input.rounds;
+    input.pairs = [pair(1, queueHead, date('06:10'), 'queue'), pair(2, finalHead, date('09:10'))];
+    input.queue = { prNumber: 209, head: queueHead, provider: 'anthropic', outcome: 'Ready',
+      createdAt: date('06:30'), updatedAt: date('06:30'), mergedAt: date('07:00') };
+    return input;
+  }
+
+  it('rehearses a queue, two revisions, four checks, publication and matching synthetic deployment', () => {
+    const input = snapshot();
+    const pairs = [input.pairs[0], pair(2, 'd'.repeat(40), date('09:10')),
+      pair(3, 'e'.repeat(40), date('09:30')), pair(4, finalHead, date('09:50'))];
+    for (const { round, head, prNumber, stage, reservedAt } of pairs) {
+      const current = JSON.parse(JSON.stringify(input).replaceAll(finalHead, head));
+      const request = { ...current, selection, head, prNumber, stage, now: reservedAt, pairs: pairs.slice(0, round) };
+      if (stage === 'lesson') {
+        current.guardInput.now = reservedAt;
+        current.author.createdAt = current.author.updatedAt = date(['','','09:00','09:20','09:40'][round]);
+        expect(evaluateLessonPullRequest(current.guardInput).applicable).toBe(true);
+        expect(assessPublicationChecks(head, current.checks, current.workflowRuns).readyForReview).toBe(true);
+      }
+      const proposed = structuredClone(request);
+      delete proposed.pairs.at(-1).id;
+      delete proposed.pairs.at(-1).updatedAt;
+      expect(assessHandoff(proposed)).toMatchObject({ recorded: false, round });
+      expect(assessHandoff(request)).toMatchObject({ recorded: true, round, head });
+    }
+    input.pairs = pairs;
+    input.author.createdAt = input.author.updatedAt = date('09:40');
+    const result = assessWeeklyPublication(parseWeeklySnapshot(JSON.stringify(input)));
+    const deployment = { reviewedHead: finalHead, route: '/adult/why-shadows-change' };
+    expect(result).toMatchObject({ eligible: true, cycleDay: 1, expectedHeadSha: deployment.reviewedHead });
+    expect('/adult/' + result.slug).toBe(deployment.route);
+    input.published = true;
+    expect(() => assessWeeklyPublication(input)).toThrow(/unsafe/);
+  });
+
+  it('limits each Zurich day and counts missed attempts, including queue retries', () => {
+    const input = snapshot();
+    const reserve = (rows: any[]) => assessHandoff({ ...input, ...rows.at(-1), selection, now: rows.at(-1).reservedAt, pairs: rows });
+    const first = input.pairs[0];
+    expect(() => reserve([first, pair(2, 'd'.repeat(40), date('12:00'), 'queue')])).toThrow(/daily/);
+    const rows = [first, pair(2, '1'.repeat(40), date('09:10')), pair(3, 'd'.repeat(40), date('10:00')), pair(4, 'e'.repeat(40), date('11:00'))];
+    const fifth = pair(5, finalHead, '2026-12-27T23:00:00Z');
+    expect(() => reserve([...rows, pair(5, 'f'.repeat(40), '2026-12-27T22:59:59Z')])).toThrow(/daily/);
+    expect(() => reserve([...rows, fifth])).toThrow(/author assessment/);
+    input.author.createdAt = input.author.updatedAt = date('22:50');
+    expect(reserve([...rows, fifth])).toMatchObject({ round: 5 });
+    expect(() => reserve([...rows, fifth, pair(6, '9'.repeat(40), '2026-12-28T01:00:00Z')])).toThrow(/five/);
+    for (const row of [rows[3], fifth]) {
+      for (const key of ['issue','test']) {
+        const incomplete = [...rows, fifth].map(p => p === row ? { ...p, [key]: ' ' } : p);
+        expect(() => reserve(incomplete)).toThrow(/issue and test/);
+      }
+    }
+  });
+
+  it('permits a justified unchanged-head replacement only on a later day with a fresh verdict', () => {
+    const input = snapshot();
+    const request = { ...input, selection, stage: 'lesson', head: finalHead, now: '2026-12-28T10:00:00Z' };
+    input.pairs.push({ ...pair(3, finalHead, date('10:00')), reason: 'Missing dispatch reconciled' });
+    expect(() => assessHandoff(request)).toThrow(/later day/);
+    input.pairs[2] = pair(3, finalHead, '2026-12-28T09:00:00Z');
+    expect(() => assessHandoff(request)).toThrow(/reason/);
+    input.pairs[2].reason = 'Missing dispatch reconciled';
+    expect(assessHandoff(request)).toMatchObject({ round: 3 });
+    input.now = input.guardInput.now = request.now;
+    expect(() => assessWeeklyPublication(input)).toThrow(/publication day/);
+  });
+
+  it('accepts a day-ten approval reconciled later but never an eleventh-day reservation or approval', () => {
+    const input = snapshot();
+    input.now = input.guardInput.now = '2027-01-06T09:00:00Z';
+    // The reviewed candidate already targets the release date, without changing its head.
+    for (const blob of Object.values(input.guardInput.blobs) as any[]) {
+      blob.text = blob.text.replaceAll('2026-12-27T09:00:00+01:00', '2027-01-06T09:00:00+01:00');
+    }
+    // A year change also moves a new lesson to its release-year directory.
+    const move = (path: string) => path.replace('/2026/', '/2027/');
+    for (const file of input.guardInput.files) file.filename = move(file.filename);
+    input.guardInput.blobs = Object.fromEntries(Object.entries(input.guardInput.blobs).map(([k,v]) => [move(k),v]));
+    input.pairs[1] = pair(2, finalHead, '2027-01-05T17:00:00Z');
+    input.reviewer.createdAt = input.reviewer.updatedAt = '2027-01-05T22:59:59Z';
+    expect(assessWeeklyPublication(input)).toMatchObject({ eligible: true, cycleDay: 11 });
+    input.reviewer.createdAt = input.reviewer.updatedAt = '2027-01-05T23:00:00Z';
+    expect(() => assessWeeklyPublication(input)).toThrow(/day ten/);
+    input.pairs[1] = pair(2, finalHead, '2027-01-05T23:00:00Z');
+    expect(() => assessHandoff({ ...input, selection, head: finalHead, stage: 'lesson' })).toThrow(/ten-day/);
+  });
+
+  it('rejects downgrades, ambiguous chronology, stale or edited evidence and an unmerged queue', () => {
+    for (const alter of [
+      (v:any) => { delete v.pairs; v.rounds = [{round:1,head:finalHead}]; },
+      (v:any) => v.rounds = [{round:1,head:finalHead}],
+      (v:any) => v.pairs.shift(), (v:any) => v.pairs[1].round = 1,
+      (v:any) => v.pairs[1].head = queueHead, (v:any) => v.pairs[1].prNumber = 209,
+      (v:any) => v.pairs[1].updatedAt = date('09:11'), (v:any) => v.pairs[1].id = v.pairs[0].id,
+      (v:any) => v.pairs[1] = pair(2, finalHead, date('08:59')),
+      (v:any) => v.pairs[1] = pair(2, finalHead, date('10:00')),
+      (v:any) => v.pairs[0] = pair(1, queueHead, date('05:59'), 'queue'),
+      (v:any) => v.queue.outcome = 'Revise', (v:any) => v.queue.head = finalHead,
+      (v:any) => v.queue.updatedAt = date('06:40'), (v:any) => delete v.queue.mergedAt,
+      (v:any) => v.queue.mergedAt = date('08:30'), (v:any) => v.guardInput.behindBy = 1,
+      (v:any) => v.reviewer.receipt.lessonQuality = 8, (v:any) => v.author.updatedAt = date('09:01'),
+    ]) {
+      const input = snapshot();
+      alter(input);
+      expect(() => assessWeeklyPublication(input)).toThrow();
+    }
   });
 });
