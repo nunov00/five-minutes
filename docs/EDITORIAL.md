@@ -34,6 +34,20 @@ A publishable lesson must meet every criterion below. Reviewers decide readiness
 | Title, deck and discoverability | Every published lesson has a specific, accurate title and a description that adds information. Search terms cover likely language a reader would use without stuffing synonyms. | Clickbait, vague titles, duplicated title/description, promises absent from the body or irrelevant search terms. |
 | Originality and non-duplication | The lesson has a distinct central insight and treatment. Before publication, compare its identity, title, concepts, takeaway and examples with the catalogue. Overlap is acceptable only when the new lesson answers a materially different question. | A new title hides the same lesson; familiar material is paraphrased without a fresh explanatory angle; the treatment adds no fresh understanding. |
 
+## Design the discovery before writing
+
+Apply this to rolling selections **started after this change merges**. Earlier selections keep their original rules through every revision. Use the existing [top-three comparison](editorial-pipeline.md#ranking-judgement), cold read and reader-value assessment. No extra score, exchange, approval or publication step.
+
+**Choosing.** For each of the leading three topics, Codex sketches the first phone screen in the usual selection notes. What might a reader expect, what could they notice in the first thirty seconds and what would explain the surprise? Treat the time as a design prompt. Explain why the strongest treatment wins. Before comparing proposals where possible, Claude independently imagines a way into each subject. In the same queue review, challenge the premise and identify a stronger approach or explain why the proposed one works. Give design advice only. Codex resolves the choice and writes the lesson. Keep all ranking and independent review rules, including fresh review for a changed queue.
+
+**Writing.** Choose the simplest way to make the idea click. Give the quick answer by paragraph two even if the reader skips an activity.
+
+- In an experiment, change one thing. Show what to look for if the effect fails or the reader cannot try it.
+- In a visual explanation, keep a reference in view. Let the reader revisit consequential steps and connect each change to its cause.
+- In a story or mystery, use a clue that changes how the reader understands the opening. Cut controls that add work without insight.
+
+**Reviewing.** The author and Claude judge the rendered phone experience independently. Where did you want to keep going, where did you hesitate, and what discovery would you tell a friend tomorrow? After the unprompted retelling, change one detail and ask what would happen and why. Use the retrieval question if it fits. Record the reasoning and any help or replay needed in the same assessment. If a reader can operate the controls but misses the cause, revise the explanation.
+
 ## Teach quickly, then go deeper
 
 Assume the reader is curious but busy, reading on a phone, and free to leave at any line. Most will read the opening and the core; fewer will read on. Shape every new lesson so that a reader who stops after the core has still learned the idea.
