@@ -59,6 +59,8 @@ jobs:
       - name: Unit/integration tests (npm test)
         run: npm test
       - name: Verify origin-absent build and metadata
+        # Keep both origins on main, manual runs and any uncertain or deployable change.
+        if: github.event_name != 'pull_request' || steps.impact.outputs.scope != 'docs'
         env:
           SITE_URL: ""
         run: npm run build && npm run verify:static

@@ -51,6 +51,8 @@ If measured build pressure later justifies sharding, only lesson rendering is pa
 
 A clean checkout plus pinned dependencies must be sufficient to reproduce production output. CI uses the lockfile and `npm ci`; generated lesson fixtures and deployment output are not canonical source.
 
+Every `baseline` builds and verifies the production site with a reserved HTTPS origin. It also builds and verifies the origin-absent variant first unless a pull request changes only recognised documentation. Missing or uncertain change information, lesson changes, manual runs and `main` retain both variants. The separate `e2e` job builds the pagination and figure fixtures in a clean checkout. Neither the browser build nor CI output is deployed. Workers Builds owns the [deployment triggers](../deploy/cloudflare/README.md#build-watch-paths).
+
 ## Shared build content (pre-M5, #48)
 
 Astro route consumers use `src/lib/content/build-content.ts` rather than calling the canonical loader independently. `getBuildMetadata()` provides validated lesson metadata/front matter, the shared catalogue/routes, historical redirects and sitemap paths without article HTML or source-directory fields. Today and future Library/Topics/Search/Related consumers use this metadata path. Reading route generation calls `getBuildContent()` once and uses its `getLesson(id)` lookup for each lesson body.

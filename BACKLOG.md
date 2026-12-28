@@ -33,6 +33,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Done
 
+- **Prepare Cloudflare delivery once** — Require a production origin before upload, prepare the Worker configuration once and skip the extra static build only on proven documentation-only pull requests.
 - **Focus browser checks on the work changed** — Exercise changed lessons directly, log the selected browser scope, and cover guided figures in Chromium and mobile WebKit. Keep full coverage on main and when scope is uncertain.
 - **Let readers adjust a comparison and step through a sequence** — Add bounded figure controls with a fixed reference, reader-paced motion and equivalent explanations without scripts.
 - **Simplify the editorial guide and ranking instructions** — Separated the queue and lesson decisions and checked the cold read, sources, visuals and dual rating requirements.
