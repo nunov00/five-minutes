@@ -17,7 +17,7 @@ None.
 
 ## Planned
 
-- **Focus browser checks on the work changed** — Integrate the browser selector prepared in change 263 after pilot preparation. Preserve guided figure coverage and use the full suite on uncertainty.
+- **Focus browser checks on the work changed** — Integrate the selector prepared in change 263 after the guided figure controls and before pilot preparation. Keep guided figures covered in Chromium and mobile WebKit. Use the full suite on main and whenever scope is uncertain.
 - **Shorten project instructions and remove obsolete code** — Follow test changes. Keep current operating instructions, compatibility and recovery.
 
 ## Blocked
@@ -27,9 +27,14 @@ None.
 ## Proposed
 
 - **Count distinct lessons in recent history** — Check whether the fifty most recent lessons should remain distinct across older editions without losing saved data. Issue 187.
+- **Drag objects to compare scale and position** — Let readers move a shape over a reference. Check touch and keyboard movement, reset and an equivalent comparison without dragging.
+- **Explore a model by changing one input** — Show how a calculated result changes as readers vary a quantity. Verify units, boundary cases and assumptions against worked examples.
+- **Reveal a prediction with a tailored explanation** — Extend existing choice activities to show what a plausible alternative gets wrong. Check every path and preserve a readable answer without scripts.
+- **Guide a real-world observation** — Offer a short safe activity using everyday objects or senses. Check the instructions unaided and provide the expected observation when the effect cannot be tried or seen.
 
 ## Done
 
+- **Let readers adjust a comparison and step through a sequence** — Add bounded figure controls with a fixed reference, reader-paced motion and equivalent explanations without scripts.
 - **Simplify the editorial guide and ranking instructions** — Separated the queue and lesson decisions and checked the cold read, sources, visuals and dual rating requirements.
 - **Wait for lesson checks before handing off** — Keep the authorised run open through pending checks and verify the same revision again before review.
 - **Plan the reader’s discovery before drafting** — Compare independent treatments in the existing queue review and check unaided understanding with a changed example in existing lesson assessments.
