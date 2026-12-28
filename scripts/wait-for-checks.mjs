@@ -15,8 +15,9 @@ async function read(path, signal) {
 }
 
 // Use no token, local dependencies, subprocesses, writes or candidate-supplied URLs.
-// Re-read the PR on every poll. The coordinator still verifies complete native
-// evidence, including producer identities, pause, concurrency and reservations.
+// Re-read the PR on every poll. Its recorded base may lag behind live main.
+// The coordinator independently verifies live main, the latest full CI attempt,
+// the guard transition, pause, concurrency and reservations.
 export async function waitForChecks({ prNumber, base, head, priorGuardId = 0 }, {
   get = read, delay = ms => sleep(ms), now = Date.now,
 } = {}) {
