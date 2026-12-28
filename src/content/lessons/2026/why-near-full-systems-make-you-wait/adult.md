@@ -1,47 +1,66 @@
 ---
-title: Why a Nearly Full System Makes You Wait
-description: "When arrivals and service times vary, the last bit of spare capacity does far more than its percentage suggests: it clears the small backlogs that randomness keeps creating."
-takeaway: A variable service system needs spare capacity because it uses quiet moments to clear random backlogs; as utilisation approaches 100%, those recovery moments disappear and average waiting rises non-linearly.
-question: Why can raising average utilisation from 90% to 95% more than double the expected wait in a simple one-server queue?
-answer: The remaining spare-capacity margin is halved, from 10% to 5%. In the M/M/1 model, expected waiting in the queue is proportional to utilisation divided by that margin, so it rises from 9 to 19 average service times.
-searchTerms: [waiting lines explained, capacity utilisation waiting time, why queues get long, spare capacity variability]
-figure:
-  type: comparison-bars
-  data:
-    style: proportional
-    unit: average service times spent waiting
-    items:
-      - {label: 50% utilised, value: 1, display: "1"}
-      - {label: 80% utilised, value: 4, display: "4"}
-      - {label: 90% utilised, value: 9, display: "9"}
-      - {label: 95% utilised, value: 19, display: "19"}
-  afterParagraph: 3
-  alt: In a simple random one-server queue, expected waiting rises from one average service time at 50 per cent utilisation to four at 80 per cent, nine at 90 per cent and nineteen at 95 per cent.
-  caption: "In the M/M/1 model, halving the final spare-capacity margin from 10% to 5% raises expected waiting from 9 to 19 service times."
-  description: Four proportional bars compare expected queueing delay in units of the average service time. The bars have lengths 1, 4, 9 and 19 for utilisation levels of 50, 80, 90 and 95 per cent. These values come from utilisation divided by one minus utilisation in the M/M/1 model; they are not universal forecasts for every real queue.
+title: Why can a slightly busier checkout more than double your wait?
+description: Three more shoppers an hour can turn a nine-minute wait into nineteen. What happened to the spare minutes?
+takeaway: Halve the spare time a cashier has to clear a rush and the average wait can more than double.
+question: A busy cashier can serve 60 people an hour. If arrivals rise from 40 to 50 an hour, why might the same rush take twice as long to clear?
+answer: With 40 arriving and 60 served per hour, the line shrinks by 20 an hour on average. With 50 arriving, it shrinks by only 10. The cashier clears the rush half as fast.
+searchTerms: [waiting in line, checkout queues, waiting times, spare capacity, utilisation, M/M/1]
+figures:
+- id: checkout
+  role: lead
+  figure:
+    type: image
+    src: /lesson-media/why-near-full-systems-make-you-wait-vshop.webp
+    width: 1200
+    height: 800
+    afterParagraph: 1
+    alt: A cashier scans an orange. A man holding just a carton of milk waits behind a shopper with a full basket.
+    caption: One carton of milk, two people ahead. How long will it take to reach the till? Illustration.
+- id: timing
+  role: explanation
+  figure:
+    type: image
+    src: /lesson-media/why-near-full-systems-make-you-wait-vtimes.png
+    width: 1160
+    height: 800
+    afterParagraph: 4
+    alt: With arrivals at 0, 60 and 120 seconds nobody waits. Move the second arrival to 15 seconds and that shopper waits 30 seconds. The third still starts at 120.
+    caption: Each numbered bar shows 45 seconds at the till. In the lower diagram, shopper 2 arrives at 15 seconds. The yellow strip shows their wait. The gap afterwards gives the cashier time to catch up.[^1]
+- id: waits
+  role: explanation
+  figure:
+    type: comparison-bars
+    data:
+      style: proportional
+      unit: minutes waiting before service
+      items:
+      - {label: 50% busy, value: 1, display: "1 min"}
+      - {label: 80% busy, value: 4, display: "4 min"}
+      - {label: 90% busy, value: 9, display: "9 min"}
+      - {label: 95% busy, value: 19, display: "19 min"}
+    afterParagraph: 9
+    alt: At 50, 80, 90 and 95 per cent busy, the average waits before service are 1, 4, 9 and 19 minutes.
+    caption: Long-run averages for one cashier taking a minute per shopper on average, with random arrivals and service times as described above.[^2]
+    description: The bars start at zero and show time waiting before service begins. For this model, divide the busy percentage by the spare percentage to get the average wait in minutes.
 ---
-A supermarket checkout can be busy nine minutes out of ten and still look as if it has room to cope. Then three shoppers arrive together, one needs a price check, and the line persists long after the rush. The missing piece is not average speed. It is the system's ability to recover from variation.
+You join the checkout queue with just a carton of milk. The cashier is as quick as ever. How can a few extra shoppers an hour make your wait so much longer?
 
-Suppose work arrives randomly and one server handles it. When a burst creates a backlog, only moments in which service capacity exceeds new demand can shrink it. At 50% **utilisation**—the fraction of capacity used on average—there is abundant recovery time. At 90%, there is much less. At 100%, there is no average surplus at all.
+Shoppers sometimes arrive close together. A busy cashier has few quiet moments to clear one rush before the next begins.[^2]
 
-That is why a queue can be stable only when average capacity is greater than average demand. Equality is not a comfortable balance for a variable system. A busy spell pushes work into the queue, but an equally busy average leaves no long-run spare capacity with which to bring it back down.
+Suppose each shopper takes exactly 45 seconds at the till. Three people arrive a minute apart. Each finds the cashier free. Now move just the second shopper forward. What happens if they arrive 15 seconds after the first?
 
-## A small model makes the bend visible
+The second shopper waits 30 seconds. By the time the third arrives, the cashier is free again. The same three people came through in the same time, yet one had to wait.[^1]
 
-Consider a deliberately simple queue: one server, customers arriving independently at a constant average rate, and both inter-arrival and service times following exponential distributions. This is called an **M/M/1** queue. It assumes a steady state, first-come first-served service and no limit on how many customers will wait.
+## Where the spare minutes go
 
-Let the server's average service time be one minute. Its average service rate is therefore one customer per minute. In this model, expected waiting time *before service*, measured in average service times, is:
+Now let baskets vary too. One shopper buys milk, another unloads a trolley. Our cashier takes **one minute on average** per shopper. That’s 60 shoppers an hour when busy.
 
-**utilisation ÷ (1 − utilisation)**
+If 54 shoppers arrive each hour on average, the cashier is busy 90% of the time, with 10% to spare. Raise arrivals to 57 and only 5% is left. **Half the room to catch up has gone.**[^2]
 
-At 50% utilisation, that is 0.5 ÷ 0.5 = 1 minute. At 90%, it is 0.9 ÷ 0.1 = 9 minutes. At 95%, it is 0.95 ÷ 0.05 = 19 minutes. Five extra percentage points of utilisation have not added five percentage points of delay; they have more than doubled the expected wait because the remaining recovery margin was halved.
+Say a rush leaves six people at the checkout. While the line lasts, the cashier serves 60 an hour on average. If 54 shoppers join each hour, the line shrinks by six an hour. If 57 join, it shrinks by only three. So the same rush takes two hours to clear on average instead of one. More shoppers find a queue when they arrive.[^2]
 
-The exact numbers belong to this model, not to every checkout, server or road. Real systems may have several servers, appointments, priorities, finite queues, changing demand or customers who leave. The durable insight is the shape: with unpredictable arrivals or service times, delay rises increasingly quickly as utilisation approaches the system's limit.
+What does that mean for your wait? Picture a model shop with one line, served in order. Gaps between arrivals and times at the till vary independently. Both follow an **exponential distribution**. Short times are common and long ones are rare. Let the shop run until the average line length settles down. That’s **steady state**. A shop that just opened could look quite different.[^2]
 
-## Variation spends the buffer
+Count everyone ahead of you, including the shopper at the till. At 90% busy, you find nine people ahead on average.[^1] In this model, each adds a minute to your wait on average, even the shopper already being served. So you wait **9 minutes** before your turn. At 95% busy, you find nineteen people ahead and wait **19 minutes** on average.[^2]
 
-Averages hide sequence. One customer every two minutes and two customers every four minutes have the same average arrival rate. With one-minute service, the first pattern can create no queue at all; the paired arrivals make one customer wait. More variable service times have the same kind of effect: an unusually long job allows arrivals to accumulate behind it.
-
-Spare capacity is therefore not simply waste. It is a time buffer. Quiet intervals repay the backlog created by busy ones. Pooling several servers can also help because spare capacity at one server can absorb demand that would otherwise wait at another, although the benefit depends on how the queue is organised.
-
-This does not mean every system should run half empty. Capacity has costs, and different systems tolerate delay differently. It means that “efficient” cannot be judged from utilisation alone. A nearly full system may look productive while transferring its missing buffer into somebody else's waiting time.
+Add your own minute at the till and the total doubles from ten to twenty minutes. Your wait more than doubles. The cashier works just as fast, with half as much time to catch up.
