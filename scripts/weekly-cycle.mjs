@@ -1,6 +1,9 @@
 // Trusted main only. Set once to the first Zurich selection date at verified
 // activation. Existing selections keep their original contract throughout.
 export const HANDOFFS_FROM = '2026-12-27';
+// Earliest eligible selection. Verify activation on #210 between cycles.
+// Advance and review this date before merge if a prior-contract cycle starts first.
+export const DISCUSSION_LIMITS_FROM = '2026-12-29';
 
 // Calendar arithmetic uses local dates, never a fixed UTC offset or 24-hour Swiss days.
 export function weeklyCycle(now) {
