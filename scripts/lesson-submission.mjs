@@ -1,3 +1,5 @@
+import { PUBLICATION_CHECKS } from './wait-for-checks.mjs';
+export { PUBLICATION_CHECKS };
 import { rollingCycle, weeklyCycle, weeklyLessonBranch } from './weekly-cycle.mjs';
 import { lessonVisuals } from '../src/lib/figures/collection.mjs';
 import { execFileSync } from 'node:child_process';
@@ -12,7 +14,6 @@ const REGISTRY = 'src/content/route-ownership.json';
 const BACKLOG = 'editorial/backlog.json';
 const LESSON = /^src\/content\/lessons\/\d{4}\/([a-z0-9-]+)\/(adult\.md|lesson\.yaml)$/;
 const SHA = /^[0-9a-f]{40}$/;
-export const PUBLICATION_CHECKS = Object.freeze(['baseline', 'e2e', 'lesson-guard', 'privacy']);
 const EXPECTED_WORKFLOWS = {
   baseline: ['ci.yml', 'pull_request'], e2e: ['ci.yml', 'pull_request'],
   'lesson-guard': ['lesson-guard.yml', 'pull_request_target'], privacy: ['privacy.yml', 'pull_request'],
