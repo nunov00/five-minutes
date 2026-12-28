@@ -17,6 +17,17 @@ export function usesHandoffs(selection) {
   return selection >= HANDOFFS_FROM;
 }
 
+// Only the trusted coordinator sets this for the guard process. A snapshot
+// cannot set or override discussion policy. Read afresh on every assessment.
+function discussionLimits() {
+  const raw = process.env.DISCUSSION_LIMITS ?? '';
+  if (!/^[1-9]\d* [1-9]\d* [1-9]\d*$/.test(raw)) fail('Missing or invalid discussion limits.');
+  const [normal, useful, maximum] = raw.split(' ').map(Number);
+  if (![normal, useful, maximum].every(n => positive(n) && n % 2 === 0)
+    || normal >= useful || useful >= maximum) fail('Invalid discussion limits.');
+  return { justifyAfter: useful / 2, maxPairs: maximum / 2 };
+}
+
 // The Manager supplies the complete authenticated #210 history, including
 // missed and uncertain attempts. This checks consistency, never authorship.
 function checkPairs(input, releasing) {
@@ -25,8 +36,9 @@ function checkPairs(input, releasing) {
   const today = rollingCycle(selection, now);
   if (input.paused !== false || input.enabled !== true || input.published !== false)
     fail('Pause, task or publication-slot state is unsafe or uncertain.');
-  if (!Array.isArray(pairs) || pairs.length < 1 || pairs.length > 5 || pairs[0]?.stage !== 'queue'
-    || input.rounds !== undefined) fail('Require one complete ledger of at most five pairs including the queue.');
+  const { justifyAfter, maxPairs } = discussionLimits();
+  if (!Array.isArray(pairs) || pairs.length < 1 || pairs.length > maxPairs || pairs[0]?.stage !== 'queue'
+    || input.rounds !== undefined) fail('Require one complete ledger within the discussion limit, including the queue.');
   const last = pairs.at(-1);
   if (last?.head !== head || last?.stage !== stage || last?.prNumber !== prNumber)
     fail('Final reservation must match the current stage, PR and head.');
@@ -62,7 +74,7 @@ function checkPairs(input, releasing) {
     if (heads.has(pair.head) && (heads.get(pair.head) === day || !text(pair.reason) || pair.stage !== pairs[i-1].stage
       || pair.head !== pairs[i-1].head)) fail('Replacements need the unchanged head, a later day and a reason.');
     heads.set(pair.head, day);
-    if (pair.round >= 4 && (!text(pair.issue) || !text(pair.test))) fail('Record the remaining issue and test before pairs four and five.');
+    if (pair.round > justifyAfter && (!text(pair.issue) || !text(pair.test))) fail('Record the remaining issue and test before each authorisation.');
   }
   if (!releasing && weeklyCycle(last.reservedAt).day !== today.day) fail('Do not dispatch an old reservation.');
   if (stage === 'lesson') {

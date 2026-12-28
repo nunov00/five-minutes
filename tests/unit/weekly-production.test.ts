@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { weeklyCycle, weeklyLessonBranch } from '../../scripts/weekly-cycle.mjs';
 import { evaluateLessonPullRequest } from '../../scripts/lesson-guard-core.mjs';
 import { assessWeeklyPublication, parseWeeklySnapshot } from '../../scripts/weekly-publication.mjs';
 import { weeklyCandidate } from '../fixtures/weekly-candidate';
-import { assessHandoff } from '../../scripts/rolling-handoffs.mjs';
+import { assessHandoff, assessHandoffRelease } from '../../scripts/rolling-handoffs.mjs';
 import { assessPublicationChecks } from '../../scripts/lesson-submission.mjs';
 
 function publication() {
@@ -195,6 +195,10 @@ describe('rolling publication after the weekly handover', () => {
 });
 
 describe('immediate handoffs from a trusted activation boundary', () => {
+  // Synthetic policy fixtures exercise different cutoffs without a production default.
+  beforeEach(() => { vi.stubEnv('DISCUSSION_LIMITS', '2 6 10'); });
+  afterEach(() => { vi.unstubAllEnvs(); });
+
   const selection = '2026-12-27';
   const date = (hour: string) => selection + 'T' + hour + ':00Z';
   const queueHead = 'a'.repeat(40), finalHead = 'c'.repeat(40);
@@ -269,13 +273,50 @@ describe('immediate handoffs from a trusted activation boundary', () => {
     expect(() => reserve([...rows, fifth])).toThrow(/author assessment/);
     input.author.createdAt = input.author.updatedAt = date('22:50');
     expect(reserve([...rows, fifth])).toMatchObject({ round: 5 });
-    expect(() => reserve([...rows, fifth, pair(6, '9'.repeat(40), '2026-12-28T01:00:00Z')])).toThrow(/five/);
+    expect(() => reserve([...rows, fifth, pair(6, '9'.repeat(40), '2026-12-28T01:00:00Z')])).toThrow(/discussion limit/);
     for (const row of [rows[3], fifth]) {
       for (const key of ['issue','test']) {
         const incomplete = [...rows, fifth].map(p => p === row ? { ...p, [key]: ' ' } : p);
         expect(() => reserve(incomplete)).toThrow(/issue and test/);
       }
     }
+  });
+
+  it('requires a trusted policy for dispatch and release even if a snapshot supplies values', () => {
+    const input = { ...snapshot(), selection, head: finalHead, stage: 'lesson', DISCUSSION_LIMITS: '2 4 8' };
+    for (const value of [undefined, '', '2 4', '0 4 6', '2 3 6', '4 4 8', '2 8 6', '2 4 6 ', '2 4 9007199254740992']) {
+      vi.stubEnv('DISCUSSION_LIMITS', value);
+      expect(() => assessHandoff(input)).toThrow(/discussion limits/);
+      expect(() => assessWeeklyPublication(input)).toThrow(/discussion limits/);
+    }
+  });
+
+  it('uses the supplied thresholds for double-digit rounds and rechecks every justification at release', () => {
+    vi.stubEnv('DISCUSSION_LIMITS', '4 12 20');
+    const input = snapshot();
+    const rows = [input.pairs[0]];
+    for (let round = 2; round <= 10; round++) {
+      const day = 27 + Math.floor((round - 2) / 3);
+      const at = `2026-12-${day}T${10 + (round - 2) % 3}:00:00Z`;
+      const row = pair(round, round === 10 ? finalHead : String(round).repeat(40), at);
+      if (round <= 6) { delete row.issue; delete row.test; }
+      rows.push(row);
+    }
+    input.author.createdAt = input.author.updatedAt = '2026-12-29T11:30:00Z';
+    input.reviewer.createdAt = input.reviewer.updatedAt = '2026-12-29T12:10:00Z';
+    const request = { ...input, selection, head: finalHead, stage: 'lesson', pairs: rows, now: '2026-12-29T12:15:00Z' };
+    expect(assessHandoff(request)).toMatchObject({ round: 10, recorded: true });
+    expect(assessHandoffRelease(request)).toMatchObject({ round: 10 });
+    for (const row of rows.slice(6)) {
+      for (const key of ['issue', 'test']) {
+        const pairs = rows.map(item => item === row ? { ...item, [key]: ' ' } : item);
+        expect(() => assessHandoff({ ...request, pairs })).toThrow(/issue and test/);
+        expect(() => assessHandoffRelease({ ...request, pairs })).toThrow(/issue and test/);
+      }
+    }
+    const extra = { ...request, pairs: [...rows, pair(11, finalHead, '2026-12-30T10:00:00Z')] };
+    expect(() => assessHandoff(extra)).toThrow(/discussion limit/);
+    expect(() => assessHandoffRelease(extra)).toThrow(/discussion limit/);
   });
 
   it('permits a justified unchanged-head replacement only on a later day with a fresh verdict', () => {
