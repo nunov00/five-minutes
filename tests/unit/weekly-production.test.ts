@@ -195,8 +195,7 @@ describe('rolling publication after the weekly handover', () => {
 });
 
 describe('immediate handoffs from a trusted activation boundary', () => {
-  // Synthetic policy fixtures exercise different cutoffs without a production default.
-  beforeEach(() => { vi.stubEnv('DISCUSSION_LIMITS', '2 6 10'); });
+  beforeEach(() => { vi.stubEnv('DISCUSSION_LIMITS', undefined); });
   afterEach(() => { vi.unstubAllEnvs(); });
 
   const selection = '2026-12-27';
@@ -282,8 +281,34 @@ describe('immediate handoffs from a trusted activation boundary', () => {
     }
   });
 
+  it('keeps earlier selections on their original allowance even under a more permissive policy', () => {
+    const input = snapshot();
+    const pairs = [input.pairs[0], pair(2, '1'.repeat(40), date('09:10')),
+      pair(3, '2'.repeat(40), date('10:00')), pair(4, '3'.repeat(40), date('11:00')),
+      pair(5, finalHead, '2026-12-28T09:00:00Z')];
+    input.author.createdAt = input.author.updatedAt = '2026-12-28T08:40:00Z';
+    input.reviewer.createdAt = input.reviewer.updatedAt = '2026-12-28T09:30:00Z';
+    const request = { ...input, pairs, selection, head: finalHead, stage: 'lesson', now: '2026-12-28T10:00:00Z' };
+    for (const limits of [undefined, '2 6 10', '4 12 20']) {
+      vi.stubEnv('DISCUSSION_LIMITS', limits);
+      for (const check of [assessHandoff, assessHandoffRelease]) {
+        expect(check(request)).toMatchObject({ round: 5 });
+        const missing = pairs.map(p => p.round === 4 ? { ...p, test: '' } : p);
+        expect(() => check({ ...request, pairs: missing })).toThrow(/issue and test/);
+        const sixth = [...pairs.slice(0, -1), pair(5, '4'.repeat(40), '2026-12-28T08:00:00Z'),
+          pair(6, finalHead, '2026-12-28T09:00:00Z')];
+        expect(() => check({ ...request, pairs: sixth })).toThrow(/discussion limit/);
+      }
+    }
+  });
+
+  const eligible = '2026-12-29';
+  function eligibleSnapshot() {
+    return JSON.parse(JSON.stringify(snapshot()).replaceAll(selection, eligible));
+  }
+
   it('requires a trusted policy for dispatch and release even if a snapshot supplies values', () => {
-    const input = { ...snapshot(), selection, head: finalHead, stage: 'lesson', DISCUSSION_LIMITS: '2 4 8' };
+    const input = { ...eligibleSnapshot(), selection: eligible, head: finalHead, stage: 'lesson', DISCUSSION_LIMITS: '2 4 8' };
     for (const value of [undefined, '', '2 4', '0 4 6', '2 3 6', '4 4 8', '2 8 6', '2 4 6 ', '2 4 9007199254740992']) {
       vi.stubEnv('DISCUSSION_LIMITS', value);
       expect(() => assessHandoff(input)).toThrow(/discussion limits/);
@@ -293,18 +318,18 @@ describe('immediate handoffs from a trusted activation boundary', () => {
 
   it('uses the supplied thresholds for double-digit rounds and rechecks every justification at release', () => {
     vi.stubEnv('DISCUSSION_LIMITS', '4 12 20');
-    const input = snapshot();
+    const input = eligibleSnapshot();
     const rows = [input.pairs[0]];
     for (let round = 2; round <= 10; round++) {
-      const day = 27 + Math.floor((round - 2) / 3);
+      const day = 29 + Math.floor((round - 2) / 3);
       const at = `2026-12-${day}T${10 + (round - 2) % 3}:00:00Z`;
       const row = pair(round, round === 10 ? finalHead : String(round).repeat(40), at);
       if (round <= 6) { delete row.issue; delete row.test; }
       rows.push(row);
     }
-    input.author.createdAt = input.author.updatedAt = '2026-12-29T11:30:00Z';
-    input.reviewer.createdAt = input.reviewer.updatedAt = '2026-12-29T12:10:00Z';
-    const request = { ...input, selection, head: finalHead, stage: 'lesson', pairs: rows, now: '2026-12-29T12:15:00Z' };
+    input.author.createdAt = input.author.updatedAt = '2026-12-31T11:30:00Z';
+    input.reviewer.createdAt = input.reviewer.updatedAt = '2026-12-31T12:10:00Z';
+    const request = { ...input, selection: eligible, head: finalHead, stage: 'lesson', pairs: rows, now: '2026-12-31T12:15:00Z' };
     expect(assessHandoff(request)).toMatchObject({ round: 10, recorded: true });
     expect(assessHandoffRelease(request)).toMatchObject({ round: 10 });
     for (const row of rows.slice(6)) {
@@ -314,7 +339,7 @@ describe('immediate handoffs from a trusted activation boundary', () => {
         expect(() => assessHandoffRelease({ ...request, pairs })).toThrow(/issue and test/);
       }
     }
-    const extra = { ...request, pairs: [...rows, pair(11, finalHead, '2026-12-30T10:00:00Z')] };
+    const extra = { ...request, pairs: [...rows, pair(11, finalHead, '2027-01-01T10:00:00Z')] };
     expect(() => assessHandoff(extra)).toThrow(/discussion limit/);
     expect(() => assessHandoffRelease(extra)).toThrow(/discussion limit/);
   });

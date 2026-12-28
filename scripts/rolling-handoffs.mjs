@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { isValidTimestamp } from './publication-time.mjs';
-import { HANDOFFS_FROM, rollingCycle, weeklyCycle } from './weekly-cycle.mjs';
+import { DISCUSSION_LIMITS_FROM, HANDOFFS_FROM, rollingCycle, weeklyCycle } from './weekly-cycle.mjs';
 
 const fail = message => { throw new Error(message); };
 const positive = n => Number.isSafeInteger(n) && n > 0;
@@ -19,7 +19,10 @@ export function usesHandoffs(selection) {
 
 // Only the trusted coordinator sets this for the guard process. A snapshot
 // cannot set or override discussion policy. Read afresh on every assessment.
-function discussionLimits() {
+function discussionLimits(selection) {
+  rollingCycle(DISCUSSION_LIMITS_FROM, DISCUSSION_LIMITS_FROM + 'T12:00:00Z');
+  // Frozen pre-adoption contract for historical selections, never a fallback.
+  if (selection < DISCUSSION_LIMITS_FROM) return { justifyAfter: 3, maxPairs: 5 };
   const raw = process.env.DISCUSSION_LIMITS ?? '';
   if (!/^[1-9]\d* [1-9]\d* [1-9]\d*$/.test(raw)) fail('Missing or invalid discussion limits.');
   const [normal, useful, maximum] = raw.split(' ').map(Number);
@@ -36,7 +39,7 @@ function checkPairs(input, releasing) {
   const today = rollingCycle(selection, now);
   if (input.paused !== false || input.enabled !== true || input.published !== false)
     fail('Pause, task or publication-slot state is unsafe or uncertain.');
-  const { justifyAfter, maxPairs } = discussionLimits();
+  const { justifyAfter, maxPairs } = discussionLimits(selection);
   if (!Array.isArray(pairs) || pairs.length < 1 || pairs.length > maxPairs || pairs[0]?.stage !== 'queue'
     || input.rounds !== undefined) fail('Require one complete ledger within the discussion limit, including the queue.');
   const last = pairs.at(-1);
