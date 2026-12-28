@@ -12,11 +12,15 @@ Apply this standard to new lessons and substantial revisions, including imports.
 
 ## Challenge the topic before drafting
 
+The discovery practices in this section, **Teach quickly, then go deeper** and **Cold-reader test** apply only to rolling selections whose first daily reservation on [#210](https://github.com/nunov00/five-minutes/issues/210) follows [this amendment](https://github.com/nunov00/five-minutes/pull/259). Use the amendment’s merge time. For these practices the reservation time takes precedence over the first-draft time. Earlier selections keep their original approach through every revision.
+
 Compare the three strongest eligible treatments, or explain a genuine shortfall. For each, consider the question, proposed headline, short description, expected reward and visual concept. Check scope, access to evidence, distinctiveness and feasibility before judging appeal. Compare the central idea, reasoning, takeaway and examples against the catalogue and outstanding work. A different title alone does not make a new lesson.
 
 In the existing queue assessment, explain why a curious non-expert might pick each story, what matters to them and what they would discover. Could the opening picture honestly show the subject and puzzle? What limits the angle? Suggest at most two worthwhile improvements per pitch and decide whether a competitor is stronger. Record a comparative recommendation and any unresolved limitations. Defer an unsuitable angle.
 
 Author and reviewer form their own initial topic judgements, giving brief reasons and whole-number appeal ratings from 1 to 10. Keep author scores separate from the handoff. Disclose earlier exposure. Treat appeal as a prediction, never measured demand, an eligibility threshold or a ranking formula. Do not assign lesson quality to an unwritten lesson. The reviewed, merged queue fixes the choice.
+
+**Choose independently.** For each of the leading three eligible topics, or all if fewer, the author sketches what the reader expects, what they could notice on a phone in thirty seconds and why it matters. Keep the openings, comparison and reasons together in one separate, unedited queue comment headed `Creative treatment sketches @ <full queue SHA>`. Keep sketches and ratings out of the reservation, title, PR description and request. Identify only the subjects or neutral questions there alongside required operational evidence. Before consulting the sketches, ranking briefs or scores, Claude records a possible treatment for each in working notes. In the same queue verdict, report those ideas, any prior exposure, the strongest alternative and why the selected treatment wins or needs revision. Advice stays at design level. Codex writes the lesson. Use the existing review pair and ranking rules.
 
 ## Teach quickly, then go deeper
 
@@ -28,6 +32,8 @@ Before writing, put the answer in two plain sentences. Sketch the question, hook
 4. **Core.** Use one concrete example to explain each link between cause and effect. Let each paragraph answer a question the previous one raised. Develop a worthwhile implication, limit, trade-off or step that goes beyond naming a concept. Test that the explanation still holds without its analogy. Hook, answer and core often fit in 150–350 words. Use that as a prompt to cut.
 5. **Payoff.** Resolve the opening with a memorable image, consequence or connection. Stop there if the reader has what they need. Do not recap the article.
 6. **Optional depth.** A single clearly optional section, normally under 200 words, can reward curiosity with one or two further ideas. Keep the essential explanation in the core. Put each necessary qualification beside the claim it limits. Aim for at most one caveat sentence here and end on a discovery.
+
+**Write for the reader.** For selections covered by the [discovery boundary](#challenge-the-topic-before-drafting), thirty seconds is a prompt for the author. A direct explanation can win without an activity or surprise. Try a clue that changes the meaning of a story, a comparison with a fixed reference or a safe observation with a fallback. Static panels can let readers revisit a sequence. Use approved figures and record missing capabilities as a `VISUAL GAP`. Cut controls that add effort without insight. Give the answer by paragraph two even if the activity is skipped.
 
 ### Takeaway and retrieval
 
@@ -53,6 +59,8 @@ A reader with intermediate English should be able to follow the lesson in one ca
 Before either lesson-quality rating, give a fresh helper, where available, the title and description with the cover, opening, quick answer and core. Include figures, captions and alt text in reading order. Use the rendered revision or its screenshots. If images cannot be shown, use the text with captions and alt text in place and record the limitation. This fallback does not replace visual inspection. Exclude sources, author notes, PR history, reviews and scores.
 
 Ask a curious adult with no specialist knowledge to read once, retell the idea and mechanism in three plain sentences and list every sentence read twice and every unfamiliar word. Quote the retelling and both lists, including empty results. Identify the reader. Without a fresh helper, label the author's attempt **self-edit cold read** and a returning reviewer's attempt **repeat read**. This evidence belongs inside the review and grants no approval.
+
+**Check understanding.** For selections covered by the [discovery boundary](#challenge-the-topic-before-drafting), each assessor independently writes down a changed example, its expected answer and the reason before asking. Cite the passage from the material the reader actually saw that makes the answer inferable. After the reader’s cold retelling, ask what happens and why. Reuse a retrieval question only when it changes a detail and its answer is unseen. Record the first unaided answer and reasoning, any repeat reading or hesitation, what held attention and what the reader would retell. Later help or replay cannot replace that first result. Record any unfair question, discard it and use a fair one. A gap in the explanation that prevents applying the idea is IMPORTANT with or without controls. Keep the cold-read disclosures and independent judgements.
 
 Inability to explain the idea or mechanism after one pass is IMPORTANT. Identify the passage and propose clearer wording. A failure in the hook, quick answer or core rules out a lesson-quality score of 9 or 10. Investigate individual stumbling points, including figures. Record IMPORTANT for a real comprehension gap, otherwise explain a MINOR finding or why none is needed. Difficulty confined to optional depth is usually MINOR.
 
