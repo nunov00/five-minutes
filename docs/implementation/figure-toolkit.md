@@ -51,6 +51,61 @@ Limit-chain labels (links and result together) are unique, up to 24 characters; 
 
 Proportional items retain the existing `{label, value, display}` fields, with labels up to 24, display text up to 16 and an optional unit up to 40 characters. Editorial review must verify that displayed values and units agree with the numeric values; schema checks cannot establish factual accuracy. All types retain required alt text and captions, optional descriptions and validated paragraph placement.
 
+## Let the reader try one change
+
+Use these optional schema-v2 fields only when changing one input or pausing between steps helps explain the mechanism. Keep the essential explanation in the core. Readers can skip the controls. Without JavaScript, the app shows every outcome in order as ordinary text. Keep the caption and alt text accurate in every state.
+
+**Adjustable comparison.** Add `explore` to proportional bars. Name the reference and result bars in the alt text or caption. Only the last bar changes. The scale stays fixed from zero to the largest value across all items and choices. In this example a train covers 60 km each way. Changing its return speed shows why it can never average 60 km/h once the outward trip has taken two hours.
+
+```yaml
+type: comparison-bars
+alt: Target time for a 60 km/h average is 120 minutes. Round trip time always exceeds it because the first 60 km at 30 km/h take all 120 minutes.
+caption: A train travels 60 km at 30 km/h, then returns along the same route. Can it cover all 120 km in 120 minutes to average 60 km/h?
+data:
+  style: proportional
+  unit: 60 km out at 30 km/h, then 60 km back
+  items:
+    - {label: Target time, value: 120, display: 120 min}
+    - {label: Round trip time, value: 180, display: 180 min}
+  explore:
+    label: Choose a return speed
+    choices:
+      - label: 60 km/h
+        value: 180
+        display: 180 min
+        note: At 30 km/h the first 60 km take all 120 minutes. The return trip adds another 60 minutes.
+      - label: 120 km/h
+        value: 150
+        display: 150 min
+        note: At twice the target speed, the train gets home in 30 minutes. The outward trip still takes 120 minutes.
+      - label: 240 km/h
+        value: 135
+        display: 135 min
+        note: Even at 240 km/h the train needs 15 minutes to get back. Any return trip pushes the total past 120 minutes.
+```
+
+Give the control a label of up to 40 characters. Supply 2–5 distinct choices with labels up to 24 characters, notes up to 120 characters and the usual bar value and display limits. The first choice must match the last bar's value and display exactly. At least one choice must change the value. Each radio button selects one supplied case. Button spacing carries no information about the distance between values. The app never interpolates between them.
+
+**Reader-paced sequence.** Add `stepNotes` to a `concept-flow` sequence only when pausing at each step helps the reader see why the next step can happen. Write one note per node in order, up to 120 characters each. In a canal lock the lower gate holds the water in, so the boat can rise until the pressure across the upper gate balances. All nodes stay visible as the reader moves between steps with Previous, Next and Replay.
+
+```yaml
+type: concept-flow
+alt: The lower gate closes behind the boat. Water fills the lock and lifts the boat until the levels match across the upper gate. The gate then opens.
+caption: How does a canal lock lift a boat from the lower canal to the upper canal?
+data:
+  pattern: sequence
+  nodes:
+    - {label: Close the lower gate, symbol: source}
+    - {label: Raise the boat, symbol: container}
+    - {label: Open the upper gate, symbol: output}
+  stepNotes:
+    - The boat enters from the lower canal. Closing the gate behind it keeps water from draining out as the lock fills.
+    - With both gates shut, water flows in through valves from the upper canal. The boat floats up with the water.
+    - Once the water levels match, pressure balances on both sides of the upper gate. The gate opens and the boat leaves.
+```
+
+Check every choice, number, label, note and step against the sources in the usual figure assessment. Verify touch, keyboard, replay, motion preferences and the complete no-script reading. Keep a fixed reference visible. Reject changes that hide the cause, require a second explanation to operate or imply unsupported precision. Authoring examples here are illustrative and confer no approval to publish.
+
 ## Multiple positioned visuals (ADR-0014)
 
 Keep the singular `figure` for unchanged lessons. A presentation may instead supply `figures`, one to five `{id, role, figure}` records; never both fields. IDs are unique, at most 20 characters. Roles are `lead`, `explanation` or `evidence`; a single optional lead must be a raster. Each inner figure uses the same closed representation and requires `afterParagraph`. Lead artwork displays its caption and alt text. A supplied description appears as a disclosure for explanation and evidence roles and for legacy singular figures. Placement follows actual top-level prose paragraphs; ties retain array order. Raster originals can hold purpose-drawn diagrams when app-owned types are unsuitable. Do not force the topic into generic icons.
