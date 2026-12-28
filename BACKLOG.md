@@ -13,10 +13,12 @@ None.
 ## Ready
 
 - **Keep portrait diagrams readable on wide screens** — Compare a centred height limit with current rendering at phone and desktop sizes and enlarged text. Preserve the full image and captions. Issue 193.
+- **Consolidate the current publication procedure** — Preserve activation, handoffs, recovery and release evidence. Align Copilot, governance and shared weekly references. Clarify the narrow correction and review metadata rules.
 
 ## Planned
 
-None.
+- **Focus browser checks on the work changed** — Integrate the browser selector prepared in change 263 after pilot preparation. Preserve guided figure coverage and use the full suite on uncertainty.
+- **Shorten project instructions and remove obsolete code** — Follow test changes. Keep current operating instructions, compatibility and recovery.
 
 ## Blocked
 
@@ -28,6 +30,7 @@ None.
 
 ## Done
 
+- **Simplify the editorial guide and ranking instructions** — Separated the queue and lesson decisions and checked the cold read, sources, visuals and dual rating requirements.
 - **Wait for lesson checks before handing off** — Keep the authorised run open through pending checks and verify the same revision again before review.
 - **Check every illustration in revised archive lessons** — Verify exact counts, order, image details, explanations and separate screenshots at three widths. Both browser checks passed with the three visuals in draft 256.
 - **Simplify lesson publishing and verify handoffs** — Selection, revision and recovery exercised in draft 253. Release and duplicate prevention verified in isolation. Change 254 requires the matching activation on issue 210.
