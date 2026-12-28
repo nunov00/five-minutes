@@ -275,13 +275,13 @@ Provider configuration that cannot live safely in Git must be documented and rep
 
 ## Testing
 
-Every CI run keeps the `baseline` and `e2e` jobs. The independent `lesson-guard` and `privacy` checks are unchanged. On a PR to main, baseline reads [the selector](../scripts/ci-impact.mjs) from the event's base commit before installing dependencies. It verifies both parents of the checked-out merge and compares its whole tree to that base. A missing selector, inconsistent history, unreadable diff, deletion, rename, mixed scope or unrecognised path gets the full browser suite. Main and manual runs always use the full suite.
+Every CI run keeps the `baseline` and `e2e` jobs. The independent `lesson-guard` and `privacy` checks are unchanged. On a PR to main, baseline reads [the selector](../scripts/ci-impact.mjs) from the event's base commit before installing dependencies. It verifies both parents of the checked-out merge and compares its whole tree to that base. A missing selector, inconsistent history, unreadable diff, deletion, rename, mixed scope or unrecognised path gets the full browser suite. Main and manual runs always use the full suite. The browser job logs its scope and affected lesson or media paths.
 
 | Narrow PR scope | Playwright coverage |
 | --- | --- |
 | Documentation Markdown only | Home, reading, page errors and WebKit integration |
 | A single Library pagination, lesson card or thumbnail component | The above plus discovery, reader state, visual and editorial journeys |
-| A single figure component or lesson image | All reading, archive, figure, citation and discovery journeys |
+| A single figure component or lesson image | All reading, archive, figure, citation and discovery journeys, including guided figures in Chromium and mobile WebKit |
 | One lesson directory with optional registry, editorial backlog and image changes | The reading and discovery journeys above, with per-lesson catalogue and figure checks focused on the changed lesson and any other users of changed images |
 
 Changed lessons receive catalogue checks and no-script screenshots at 320, 393 and 1440 pixels, including older revisions. Lead artwork also gets card and share checks. Broad PRs retain the full suite alongside the identified changed lessons. Use `npm run test:e2e` without CI scope variables for the full local run.

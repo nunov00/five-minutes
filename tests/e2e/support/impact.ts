@@ -3,8 +3,8 @@ import { lessonVisuals } from '../../../src/lib/figures/collection.mjs';
 
 const smoke = ['home', 'today-reading', 'support/page-error-guard', 'm6-integration-webkit'];
 const discovery = [...smoke, 'discovery', 'reader-foundation', 'reader-state-surfaces', 'weekly-visuals', 'editorial-render-evidence'];
-const reading = [...discovery, 'reading-enhancements', 'source-citations', 'archive-catalogue', 'archive-pilot', 'editorial-dates', 'figure-toolkit'];
-const webkit = ['m6-integration-webkit', 'weekly-visuals', 'source-citations'];
+const reading = [...discovery, 'reading-enhancements', 'source-citations', 'archive-catalogue', 'archive-pilot', 'editorial-dates', 'figure-toolkit', 'guided-figures'];
+const webkit = ['m6-integration-webkit', 'weekly-visuals', 'source-citations', 'guided-figures'];
 
 export function browserImpact(scope?: string, paths = '') {
   const targets = new Set(paths.split(',').filter(Boolean));

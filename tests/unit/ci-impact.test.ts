@@ -62,6 +62,7 @@ describe('browser applicability', () => {
     [modify('README.md') + add('docs/adr/0001-example.md'), 'docs'],
     [modify('src/components/LibraryPagination.astro'), 'discovery'],
     [modify('src/components/reading/LessonFigure.astro'), 'figure'],
+    [modify('src/components/reading/ToolkitFigure.astro'), 'figure'],
     [modify(image), 'figure'],
     [modify(prose), 'lesson'],
   ])('retains real desktop, mobile and WebKit journeys in case %#', (diff, scope) => {
@@ -75,8 +76,8 @@ describe('browser applicability', () => {
       expect(plan.webkit).toContain('**/weekly-visuals.spec.ts');
     }
     if (scope === 'lesson' || scope === 'figure') {
-      expect(plan.chromium).toEqual(expect.arrayContaining(['**/figure-toolkit.spec.ts', '**/archive-catalogue.spec.ts', '**/reading-enhancements.spec.ts']));
-      expect(plan.webkit).toContain('**/source-citations.spec.ts');
+      expect(plan.chromium).toEqual(expect.arrayContaining(['**/figure-toolkit.spec.ts', '**/archive-catalogue.spec.ts', '**/reading-enhancements.spec.ts', '**/guided-figures.spec.ts']));
+      expect(plan.webkit).toEqual(expect.arrayContaining(['**/source-citations.spec.ts', '**/guided-figures.spec.ts']));
     }
   });
 
@@ -95,7 +96,8 @@ describe('browser applicability', () => {
     expect(browserImpact('docs', directory).chromium).toEqual(['**/*.spec.ts']);
     for (const scope of [undefined, '', 'full', 'unknown', 'lesson']) {
       expect(browserImpact(scope).chromium).toEqual(['**/*.spec.ts']);
-      expect(browserImpact(scope).webkit).toHaveLength(3);
+      expect(browserImpact(scope).webkit).toHaveLength(4);
+      expect(browserImpact(scope).webkit).toContain('**/guided-figures.spec.ts');
     }
   });
 });

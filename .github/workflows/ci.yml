@@ -105,7 +105,10 @@ jobs:
         env:
           FIVE_MINUTES_CI_SCOPE: ${{ needs.baseline.outputs.scope }}
           FIVE_MINUTES_CI_TARGETS: ${{ needs.baseline.outputs.targets }}
-        run: npm run test:e2e
+        run: |
+          printf 'Browser scope: %s\n' "${FIVE_MINUTES_CI_SCOPE:-full}"
+          printf 'Browser targets: %s\n' "${FIVE_MINUTES_CI_TARGETS:-none}"
+          npm run test:e2e
       - name: Upload exact-head figure renders for editorial review
         if: ${{ always() && github.event_name == 'pull_request' && hashFiles('test-results/**/visual-*.png') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
