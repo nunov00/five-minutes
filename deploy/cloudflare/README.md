@@ -77,7 +77,7 @@ The 100,000-file limit requires Wrangler 4.34.0 or later, and Worker Previews re
 | `npm run dist:count` | provider-neutral report of deployable files |
 | `npm run cf:verify-capacity` | verify the assembled artifact against Cloudflare hosting limits |
 | `npm run cf:preview` | compile redirects, verify Cloudflare capacity, then `wrangler preview`: create/update a **Worker Preview** without touching production |
-| `npm run cf:deploy` | compile redirects, verify Cloudflare capacity, then `wrangler deploy`: deploy the production Worker version |
+| `npm run cf:deploy` | compile redirects and require the production origin in one `npm run cf:prepare -- --require-origin` pass, verify capacity, then deploy with `wrangler deploy` |
 
 Both `cf:*` scripts run the project's pinned Wrangler from `node_modules/.bin`, not a global or `npx`-downloaded copy. Cloudflare's Preview documentation recommends updating the project dependency because project commands do not use a newer global installation. Both commands need Cloudflare authentication and are meant to run inside Workers Builds.
 
@@ -131,6 +131,16 @@ Use this only if Workers Builds is unsuitable. It needs:
 - a workflow on `push` (never `pull_request_target`), so fork PRs never receive the token.
 
 ## Production path
+
+### Build watch paths
+
+[Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) owns deployment triggers outside this repository. GitHub Actions test selection has no effect on those triggers.
+
+To avoid deploying unchanged documentation, use [build watch paths](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/) only in the [production settings](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/). Keep `*` included. Exclude only known non-shipping paths such as `README.md`, `AGENTS.md` and `BACKLOG.md`. Never exclude `*.md` because lessons use Markdown. Keep preview triggers unchanged. A docs-only push to an existing product PR may still need a new Preview for the exact head.
+
+This is an external configuration step. Verify that a documentation-only merge leaves the last good deployment in place, a mixed change still deploys, and branch Previews still correspond to the reviewed head. If a deployment is unexpectedly missing, restore the previous filters and reconcile the production commit before retrying.
+
+### Production deployment
 
 - Merges to `main` deploy `five-minutes-v2` to its `workers.dev` URL through Workers Builds. That is a production deploy of the Worker, but not of the public domain.
 - Attaching the real Five Minutes domain (**Domains & Routes → Custom domain**) and retiring the existing site are deliberate later Owner decisions. They involve DNS and the live audience, so this adapter does not configure them.
