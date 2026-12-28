@@ -23,6 +23,9 @@ jobs:
     name: baseline
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      scope: ${{ steps.impact.outputs.scope }}
+      targets: ${{ steps.impact.outputs.targets }}
     env:
       SITE_URL: https://example.test
       CONTENT_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'push' && github.event.before || github.sha) }}
@@ -37,6 +40,18 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Determine PR impact with the trusted base selector
+        id: impact
+        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [[ "$PR_BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file blob "$PR_BASE_SHA:scripts/ci-impact.mjs" > "$RUNNER_TEMP/ci-impact.mjs"; then
+            node "$RUNNER_TEMP/ci-impact.mjs"
+          else
+            echo "No base selector available. Running full checks."
+          fi
       - name: Install dependencies (npm ci)
         run: npm ci --no-audit --no-fund
       - name: Astro/TypeScript check (npm run check)
@@ -87,7 +102,13 @@ jobs:
         # remains smaller than the production page size.
         run: FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE=5 npm run build
       - name: Playwright E2E against built site (npm run test:e2e)
-        run: npm run test:e2e
+        env:
+          FIVE_MINUTES_CI_SCOPE: ${{ needs.baseline.outputs.scope }}
+          FIVE_MINUTES_CI_TARGETS: ${{ needs.baseline.outputs.targets }}
+        run: |
+          printf 'Browser scope: %s\n' "${FIVE_MINUTES_CI_SCOPE:-full}"
+          printf 'Browser targets: %s\n' "${FIVE_MINUTES_CI_TARGETS:-none}"
+          npm run test:e2e
       - name: Upload exact-head figure renders for editorial review
         if: ${{ always() && github.event_name == 'pull_request' && hashFiles('test-results/**/visual-*.png') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -3,15 +3,18 @@ import { resolve } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { loadPublishedLessons } from '../../src/lib/content/loader';
 import { lessonVisuals } from '../../src/lib/figures/collection.mjs';
+import { impact } from './support/impact';
 
 const ownership = JSON.parse(await readFile(resolve('src/content/route-ownership.json'), 'utf8'));
-const lessons = (await loadPublishedLessons(resolve('src/content/lessons'), ownership))
-  .filter(lesson => lesson.metadata.archive);
+const catalogue = await loadPublishedLessons('src/content/lessons', ownership);
+const lessons = catalogue.filter(lesson => lesson.metadata.archive);
+const subjects = catalogue.filter(lesson => impact.affected(lesson) || (!impact.singleLesson && lesson.metadata.archive));
+if (impact.singleLesson && !subjects.length) throw new Error('The changed lesson must be in the validated catalogue.');
 
-// Discover approved archive content through the same validation boundary as the build.
+// Apply the same checks to changed lessons outside the archive.
 // Each lesson gets its own bounded test, rather than extending one hard-coded pilot list.
-for (const lesson of lessons) for (const edition of ['adult'] as const) {
-  test(`archive catalogue: ${edition}/${lesson.metadata.slug}`, async ({ page }, testInfo) => {
+for (const lesson of subjects) for (const edition of ['adult'] as const) {
+  test(`${lesson.metadata.archive ? 'archive' : 'changed'} catalogue: ${edition}/${lesson.metadata.slug}`, async ({ page }, testInfo) => {
     const presentation = lesson[edition];
     if (!presentation) throw new Error(`Missing ${edition} presentation for ${lesson.metadata.slug}`);
     // Figures appear in paragraph order, with source order breaking ties.

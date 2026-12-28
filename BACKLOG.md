@@ -17,7 +17,6 @@ None.
 
 ## Planned
 
-- **Focus browser checks on the work changed** — Integrate the selector prepared in change 263 after the guided figure controls and before pilot preparation. Keep guided figures covered in Chromium and mobile WebKit. Use the full suite on main and whenever scope is uncertain.
 - **Shorten project instructions and remove obsolete code** — Follow test changes. Keep current operating instructions, compatibility and recovery.
 
 ## Blocked
@@ -34,6 +33,7 @@ None.
 
 ## Done
 
+- **Focus browser checks on the work changed** — Exercise changed lessons directly, log the selected browser scope, and cover guided figures in Chromium and mobile WebKit. Keep full coverage on main and when scope is uncertain.
 - **Let readers adjust a comparison and step through a sequence** — Add bounded figure controls with a fixed reference, reader-paced motion and equivalent explanations without scripts.
 - **Simplify the editorial guide and ranking instructions** — Separated the queue and lesson decisions and checked the cold read, sources, visuals and dual rating requirements.
 - **Wait for lesson checks before handing off** — Keep the authorised run open through pending checks and verify the same revision again before review.

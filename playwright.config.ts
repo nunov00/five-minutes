@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { impact } from './tests/e2e/support/impact';
 
 const PORT = 4321;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
@@ -10,7 +11,7 @@ const isCI = Boolean(process.env.CI);
  */
 export default defineConfig({
   testDir: 'tests/e2e',
-  testMatch: '**/*.spec.ts',
+  testMatch: impact.chromium,
   fullyParallel: true,
   forbidOnly: isCI,
   // Failures should be investigated, not retried away.
@@ -39,7 +40,7 @@ export default defineConfig({
       // differences. A headless WebKit build is evidence, not a substitute
       // for the physical-iPhone gate recorded in the M6.4 checklist.
       name: 'mobile-webkit',
-      testMatch: ['**/m6-integration-webkit.spec.ts','**/weekly-visuals.spec.ts','**/source-citations.spec.ts','**/guided-figures.spec.ts'],
+      testMatch: impact.webkit,
       use: { ...devices['iPhone 15'], browserName: 'webkit' },
     },
   ],
