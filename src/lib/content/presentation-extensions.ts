@@ -13,14 +13,18 @@ export interface FigureText {
 }
 export interface FlowStep { label: string; detail?: string; }
 export interface ComparisonItem { label: string; value: number; display: string; }
+export interface ComparisonGuide {
+  label: string;
+  choices: (ComparisonItem & { note: string })[];
+}
 export interface ConceptNode { label: string; symbol: keyof typeof FIGURE_SYMBOLS; }
 export interface LimitLink { label: string; symbol: keyof typeof FIGURE_SYMBOLS; value: number; display: string; }
 export type LessonFigure = FigureText & (
   | { type: 'seasons-orbit'; data: { tiltDegrees: 23.4 | 23.5 } }
   | { type: 'process-flow'; data: { style: 'filter-reclaim'; steps: FlowStep[] } }
   | { type: 'cycle-flow'; data: { style: 'feedback-loop' | 'heat-transfer'; steps: FlowStep[] } }
-  | { type: 'comparison-bars'; data: { style: 'doubling-growth' | 'proportional'; items: ComparisonItem[]; unit?: string } }
-  | { type: 'concept-flow'; data: { pattern: 'sequence' | 'cycle' | 'branch'; nodes: ConceptNode[] } }
+  | { type: 'comparison-bars'; data: { style: 'doubling-growth' | 'proportional'; items: ComparisonItem[]; unit?: string; explore?: ComparisonGuide } }
+  | { type: 'concept-flow'; data: { pattern: 'sequence' | 'cycle' | 'branch'; nodes: ConceptNode[]; stepNotes?: string[] } }
   | { type: 'orbital-motion'; data: { style: 'shared-free-fall' } }
   | { type: 'limit-chain'; data: { style: 'lowest-wins'; links: LimitLink[]; result: { label: string }; unit?: string } }
   | { type: 'image'; src: string; width: number; height: number }
@@ -67,12 +71,12 @@ export function validatePresentationExtensions(value: Record<string,unknown>, pa
     if (!object(f)) fail('figure','Expected one structured figure.');
     else {
       const common = ['type','alt','caption','description','afterParagraph'];
-      const structured=['seasons-orbit','process-flow','cycle-flow','comparison-bars',...TOOLKIT_TYPES].includes(String(f.type));
+      const structured=typeof f.type==='string' && ['seasons-orbit','process-flow','cycle-flow','comparison-bars',...TOOLKIT_TYPES].includes(f.type);
       keys(f,[...common,...(structured?['data']:f.type==='image'?['src','width','height']:[])],`${path}.figure`,issues);
       for(const [key,max] of [['alt',200],['caption',240],['description',900]] as const) if((key !== 'description' || f[key] !== undefined) && !plain(f[key],max)) fail(`figure.${key}`,`Expected non-empty plain text (maximum ${max} characters).`);
       if(f.afterParagraph!==undefined && (!Number.isInteger(f.afterParagraph) || Number(f.afterParagraph)<1 || Number(f.afterParagraph)>50)) fail('figure.afterParagraph','Expected a prose paragraph position from 1 to 50.');
-      if(TOOLKIT_TYPES.includes(String(f.type)) || (f.type==='comparison-bars' && object(f.data) && f.data.style==='proportional')) {
-        for(const message of validateToolkitData(String(f.type), f.data)) fail('figure.data',message);
+      if(typeof f.type==='string' && (TOOLKIT_TYPES.includes(f.type) || (f.type==='comparison-bars' && object(f.data) && f.data.style==='proportional'))) {
+        for(const message of validateToolkitData(f.type, f.data)) fail('figure.data',message);
       } else if(f.type==='seasons-orbit') {
         if(!object(f.data)) fail('figure.data','Expected seasons diagram data.');
         else {

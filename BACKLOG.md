@@ -8,15 +8,16 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## In progress
 
-None.
+- **Try three discovery-led lessons in ordinary publication** — Observe three future new releases in different subjects and formats, then compare each with a matched earlier lesson.
 
 ## Ready
 
 - **Keep portrait diagrams readable on wide screens** — Compare a centred height limit with current rendering at phone and desktop sizes and enlarged text. Preserve the full image and captions. Issue 193.
+- **Consolidate the current publication procedure** — Preserve activation, handoffs, recovery and release evidence. Align Copilot, governance and shared weekly references. Clarify the narrow correction and review metadata rules.
 
 ## Planned
 
-None.
+- **Shorten project instructions and remove obsolete code** — Follow test changes. Keep current operating instructions, compatibility and recovery.
 
 ## Blocked
 
@@ -25,12 +26,21 @@ None.
 ## Proposed
 
 - **Count distinct lessons in recent history** — Check whether the fifty most recent lessons should remain distinct across older editions without losing saved data. Issue 187.
+- **Drag objects to compare scale and position** — Let readers move a shape over a reference. Check touch and keyboard movement, reset and an equivalent comparison without dragging.
+- **Explore a model by changing one input** — Show how a calculated result changes as readers vary a quantity. Verify units, boundary cases and assumptions against worked examples.
+- **Reveal a prediction with a tailored explanation** — Extend existing choice activities to show what a plausible alternative gets wrong. Check every path and preserve a readable answer without scripts.
+- **Guide a real-world observation** — Offer a short safe activity using everyday objects or senses. Check the instructions unaided and provide the expected observation when the effect cannot be tried or seen.
 
 ## Done
 
+- **Prepare Cloudflare delivery once** — Require a production origin before upload, prepare the Worker configuration once and skip the extra static build only on proven documentation-only pull requests.
+- **Focus browser checks on the work changed** — Exercise changed lessons directly, log the selected browser scope, and cover guided figures in Chromium and mobile WebKit. Keep full coverage on main and when scope is uncertain.
+- **Let readers adjust a comparison and step through a sequence** — Add bounded figure controls with a fixed reference, reader-paced motion and equivalent explanations without scripts.
+- **Simplify the editorial guide and ranking instructions** — Separated the queue and lesson decisions and checked the cold read, sources, visuals and dual rating requirements.
+- **Wait for lesson checks before handing off** — Keep the authorised run open through pending checks and verify the same revision again before review.
+- **Plan the reader’s discovery before drafting** — Compare independent treatments in the existing queue review and check unaided understanding with a changed example in existing lesson assessments.
 - **Check every illustration in revised archive lessons** — Verify exact counts, order, image details, explanations and separate screenshots at three widths. Both browser checks passed with the three visuals in draft 256.
 - **Simplify lesson publishing and verify handoffs** — Selection, revision and recovery exercised in draft 253. Release and duplicate prevention verified in isolation. Change 254 requires the matching activation on issue 210.
-- **Prepare Cloudflare delivery once** — Verify production origin guards before a single preparation and keep the full deployment checks.
 - **Offer installation help and sharing** — Change 254 adds Saved → Settings help, with only the fixed public Home link for sharing. Browser tests cover cancellation, unsupported installation and retry.
 
 ## Rejected

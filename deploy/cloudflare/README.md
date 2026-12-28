@@ -136,9 +136,7 @@ Use this only if Workers Builds is unsuitable. It needs:
 
 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) owns deployment triggers outside this repository. GitHub Actions test selection has no effect on those triggers.
 
-To avoid deploying unchanged documentation, use [build watch paths](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/) only in the [production settings](https://developers.cloudflare.com/workers/ci-cd/builds/api-reference/). Keep `*` included. Exclude only known non-shipping paths such as `README.md`, `AGENTS.md` and `BACKLOG.md`. Never exclude `*.md` because lessons use Markdown. Keep preview triggers unchanged. A docs-only push to an existing product PR may still need a new Preview for the exact head.
-
-This is an external configuration step. Verify that a documentation-only merge leaves the last good deployment in place, a mixed change still deploys, and branch Previews still correspond to the reviewed head. If a deployment is unexpectedly missing, restore the previous filters and reconcile the production commit before retrying.
+Keep verifying the production build against the expected main commit. A future, separately approved [watch-path change](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/) would need a reviewed definition of the expected deployed commit after an excluded change. Keep lesson Markdown and fixture assets such as `docs/visuals/references/butterfly.webp` in scope. Excluding the whole `docs/` tree would miss those assets. Continue to verify exact-head Worker Previews when required.
 
 ### Production deployment
 

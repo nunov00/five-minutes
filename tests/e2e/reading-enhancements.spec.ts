@@ -32,7 +32,17 @@ test('Prediction choices are unnumbered accessible radios, with keyboard selecti
 
 test('activities reset on reload, Back and the restoration handler without storing answers',async({page})=>{
  async function choose(){await page.getByText('What do you think?',{exact:true}).click();await page.getByRole('radio',{name:'The Northern Hemisphere',exact:true}).check();}
- async function reset(){await expect(page.locator('[data-activity]')).not.toHaveAttribute('open','');await expect(page.locator('[data-activity-reveal]')).not.toHaveAttribute('open','');for(const input of await page.getByRole('radio',{includeHidden:true}).all())await expect(input).not.toBeChecked();await expect(page.locator('[data-activity-selection]')).toHaveText('');}
+ async function reset(){
+  const activity = page.locator('[data-activity]');
+  await expect(activity).not.toHaveAttribute('open','');
+  await expect(activity.locator('[data-activity-reveal]')).not.toHaveAttribute('open','');
+  const answers = activity.getByRole('radio',{includeHidden:true});
+  await expect(answers).toHaveCount(2);
+  for(const input of await answers.all()) await expect(input).not.toBeChecked();
+  await expect(activity.locator('[data-activity-selection]')).toHaveText('');
+  // The shared fixture also has a comparison with an initial value, independent of the prediction.
+  await expect(page.getByRole('radio',{name:'60 km/h',exact:true})).toBeChecked();
+ }
  await page.goto(activityFixture);await choose();await page.reload();await reset();
  await choose();await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Home',exact:true}).click();await page.goBack();await expect(page).toHaveURL(activityFixture);await reset();
  await choose();await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));await reset();
