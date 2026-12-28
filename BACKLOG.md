@@ -12,12 +12,12 @@ None.
 
 ## Ready
 
-- **Consolidate the current publication procedure** — Preserve activation, handoffs, recovery and release evidence. Align Copilot, governance and shared weekly references. Clarify the narrow correction and review metadata rules.
 - **Keep portrait diagrams readable on wide screens** — Compare a centred height limit with current rendering at phone and desktop sizes and enlarged text. Preserve the full image and captions. Issue 193.
+- **Consolidate the current publication procedure** — Preserve activation, handoffs, recovery and release evidence. Align Copilot, governance and shared weekly references. Clarify the narrow correction and review metadata rules.
 
 ## Planned
 
-- **Focus browser checks on the work changed** — Integrate the existing browser selector after pilot preparation. Preserve guided figure coverage and use the full suite on uncertainty.
+- **Focus browser checks on the work changed** — Integrate the browser selector prepared in change 263 after pilot preparation. Preserve guided figure coverage and use the full suite on uncertainty.
 - **Shorten project instructions and remove obsolete code** — Follow test changes. Keep current operating instructions, compatibility and recovery.
 
 ## Blocked
