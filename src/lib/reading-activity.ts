@@ -4,6 +4,8 @@ function resetActivity(activity: HTMLDetailsElement) {
   const reveal=activity.querySelector<HTMLDetailsElement>('[data-activity-reveal]');
   const selection=activity.querySelector<HTMLElement>('[data-activity-selection]');
   if(reveal)reveal.open=false;
+  const reasons=activity.querySelector<HTMLElement>('[data-reasons]');
+  if(reasons)reasons.hidden=false;
   if(selection)selection.textContent='';
   activity.open=false;
 }
@@ -16,7 +18,12 @@ for(const activity of activities) {
     const input=event.target;
     if(!(input instanceof HTMLInputElement)||input.type!=='radio'||!input.checked)return;
     const label=input.closest('label')?.querySelector('span')?.textContent;
-    selection.textContent=`You chose: ${label ?? ''}`;
+    const reasons=activity.querySelector<HTMLElement>('[data-reasons]');
+    const note=reasons?.querySelectorAll('dd')[Number(input.value)]?.textContent;
+    if(reasons)reasons.hidden=true;
+    selection.textContent=note
+      ? `You chose “${label}”. ${note}`
+      : `You chose: ${label ?? ''}`;
     reveal.open=true;
   });
   resetActivity(activity);

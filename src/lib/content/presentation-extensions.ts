@@ -1,7 +1,7 @@
 import { validateVisualCollection } from '../figures/collection.mjs';
 import { validateOpening } from './opening-contract.mjs';
 import type { ValidationIssue } from './schema';
-import { FIGURE_SYMBOLS, TOOLKIT_TYPES, validateToolkitData } from '../figures/toolkit-contract.mjs';
+import { FIGURE_SYMBOLS, TOOLKIT_TYPES, validateToolkitData, validResponses } from '../figures/toolkit-contract.mjs';
 import { RASTER_LIMITS, LOCAL_RASTER_PATH } from '../figures/raster.mjs';
 
 export interface FigureText {
@@ -12,6 +12,7 @@ export interface FigureText {
   afterParagraph?: number;
 }
 export interface FlowStep { label: string; detail?: string; }
+interface Measure { label: string; value: number }
 export interface ComparisonItem { label: string; value: number; display: string; }
 export interface ComparisonGuide {
   label: string;
@@ -27,10 +28,13 @@ export type LessonFigure = FigureText & (
   | { type: 'concept-flow'; data: { pattern: 'sequence' | 'cycle' | 'branch'; nodes: ConceptNode[]; stepNotes?: string[] } }
   | { type: 'orbital-motion'; data: { style: 'shared-free-fall' } }
   | { type: 'limit-chain'; data: { style: 'lowest-wins'; links: LimitLink[]; result: { label: string }; unit?: string } }
+  | { type: 'scale-compare'; data: { shape: 'disc' | 'square'; unit: string; fixed: Measure; moving: Measure } }
+  | { type: 'number-model'; data: { rule: 'doubling' | 'square'; input: string; output: string; stops: { value: number; note: string }[] } }
+  | { type: 'observation'; data: { prompt: string; steps: string[]; result: string; why: string } }
   | { type: 'image'; src: string; width: number; height: number }
 );
 export interface LessonVisual {id:string;role:'lead'|'explanation'|'evidence';figure:LessonFigure;}
-export interface TeenActivity { prompt: string; options: string[]; answer: number; explanation: string; }
+export interface TeenActivity { prompt: string; options: string[]; responses?: string[]; answer: number; explanation: string; }
 export const FIGURE_LIMITS = RASTER_LIMITS;
 export const LOCAL_FIGURE_PATH = LOCAL_RASTER_PATH;
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -116,7 +120,8 @@ export function validatePresentationExtensions(value: Record<string,unknown>, pa
     const a = value.activity;
     if(!object(a)) fail('activity','Expected a structured activity.');
     else {
-      keys(a,['prompt','options','answer','explanation'],`${path}.activity`,issues);
+      keys(a,['prompt','options','answer','explanation','responses'],`${path}.activity`,issues);
+      if(!validResponses(a)) fail('activity.responses','Supply one distinct plain-text response per choice, at most 180 characters each.');
       if(!plain(a.prompt,140)) fail('activity.prompt','Expected a plain-text prompt of at most 140 characters.');
       if(!Array.isArray(a.options)||a.options.length<2||a.options.length>4||!a.options.every(o=>plain(o,80))) fail('activity.options','Expected 2–4 plain-text choices of at most 80 characters each.');
       else if(new Set(a.options.map(normalise)).size!==a.options.length) fail('activity.options','Choices must be unique.');

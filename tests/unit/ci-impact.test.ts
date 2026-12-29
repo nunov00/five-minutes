@@ -96,7 +96,8 @@ describe('browser applicability', () => {
     expect(browserImpact('docs', directory).chromium).toEqual(['**/*.spec.ts']);
     for (const scope of [undefined, '', 'full', 'unknown', 'lesson']) {
       expect(browserImpact(scope).chromium).toEqual(['**/*.spec.ts']);
-      expect(browserImpact(scope).webkit).toHaveLength(5);
+      expect(browserImpact(scope).webkit).toHaveLength(6);
+      expect(browserImpact(scope).webkit).toContain('**/phone-discovery.spec.ts');
       expect(browserImpact(scope).webkit).toContain('**/field-demo.spec.ts');
       expect(browserImpact(scope).webkit).toContain('**/guided-figures.spec.ts');
     }
