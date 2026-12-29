@@ -47,7 +47,7 @@ test('toolkit figures remain available without scripts and with enlarged text',a
 });
 
 // New toolkit figures also get evidence inside their actual Adult/Teen reading pages.
-const usesToolkit=(figure:LessonFigure|undefined)=>figure&&(figure.type==='image'||figure.type==='concept-flow'||figure.type==='orbital-motion'||figure.type==='limit-chain'||(figure.type==='comparison-bars'&&figure.data.style==='proportional'));
+const usesToolkit=(figure:LessonFigure|undefined)=>figure&&(figure.type==='image'||figure.type==='number-model'||figure.type==='scale-compare'||figure.type==='observation'||figure.type==='concept-flow'||figure.type==='orbital-motion'||figure.type==='limit-chain'||(figure.type==='comparison-bars'&&figure.data.style==='proportional'));
 const toolkitLessons=(await loadPublishedLessons('src/content/lessons',routeOwnership)).filter(l=>!impact.singleLesson||impact.affected(l));
 for(const lesson of toolkitLessons)for(const edition of ['adult'] as const)for(const visual of lessonVisuals(lesson[edition])){
  const figure=visual.figure;if(!usesToolkit(figure)||!figure)continue;
@@ -55,7 +55,7 @@ for(const lesson of toolkitLessons)for(const edition of ['adult'] as const)for(c
   for(const width of [320,393,1440]){
    await page.setViewportSize({width,height:900});await page.goto(`/${edition}/${lesson.metadata.slug}`);
    const rendered=page.locator(`[aria-labelledby="figure-${edition}-${lesson.metadata.id}-${visual.id}-caption"]`);await rendered.scrollIntoViewIfNeeded();
-   await expect(rendered.getByRole('img')).toHaveAccessibleName(figure.alt);
+   await expect(rendered.getByRole(figure.type==='observation' ? 'region' : 'img')).toHaveAccessibleName(figure.alt);
    await expect(rendered.locator('.figure-description')).toHaveCount(figure.description && visual.role !== 'lead' ? 1 : 0);
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    if(figure.type==='image'){

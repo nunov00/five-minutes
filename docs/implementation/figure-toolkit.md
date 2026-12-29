@@ -106,6 +106,77 @@ data:
 
 Check every choice, number, label, note and step against the sources in the usual figure assessment. Verify touch, keyboard, replay, motion preferences and the complete no-script reading. Keep a fixed reference visible. Reject changes that hide the cause, require a second explanation to operate or imply unsupported precision. Authoring examples here are illustrative and confer no approval to publish.
 
+## Four ways to test an idea
+
+The three figures below fit the existing explanation or evidence positions. Give them the usual caption, alt text and paragraph position. Use the regular activity slot for a prediction. These examples are alternatives. Keep every claim and the reason for it understandable if the reader skips the interaction.
+
+**Slide two shapes together.** Measure diameters of discs or sides of squares in one unit. The striped shape moves horizontally without changing size. Try the arrow keys, Home and End or the Overlap and Reset buttons. With scripts off the labelled comparison stays side by side. Check lengths against the source. Comparing areas requires a separate calculation.
+
+```yaml
+type: scale-compare
+alt: Two round pizzas with diameters of 30 and 20 centimetres at the same scale.
+caption: How many small pizzas would give you as much pizza as one large one?
+afterParagraph: 1
+data:
+  shape: disc
+  unit: cm
+  fixed: {label: Large pizza, value: 30}
+  moving: {label: Small pizza, value: 20}
+```
+
+Use `disc` or `square`, distinct labels up to 26 characters, a unit up to 12 and lengths from 0.001 to 1,000,000 with a ratio no greater than four.
+
+**Change one number.** The app calculates each count and draws one cell per unit at a fixed scale. State assumptions, verify the endpoints by hand and try reversing the change. Without scripts the first grid and all results remain available.
+
+```yaml
+type: number-model
+alt: Each square represents one layer of folded paper.
+caption: Imagine the paper can keep folding whatever its thickness.
+afterParagraph: 1
+data:
+  rule: doubling
+  input: Folds
+  output: Layers
+  stops:
+    - {value: 3, note: Eight layers. How many after three more folds?}
+    - {value: 6, note: Three more folds multiplied the stack by eight.}
+```
+
+Use `doubling` for two raised to a power from 0 to 10 or `square` for a side length from 1 to 32 multiplied by itself. Supply two distinct labels up to 30 characters each and 2–6 increasing integer inputs with notes up to 160. There is no formula field.
+
+**Reply to a guess.** Add one distinct plain-text response per option in the same order, up to 180 characters each. Address the intuition behind each guess. Keep the shared explanation complete. The answer index starts at zero. Opening the explanation before choosing or without scripts shows every reply. Choices are temporary.
+
+```yaml
+activity:
+  prompt: A fair coin landed heads five times. What is most likely on the next independent toss?
+  options: [Tails, Heads, Both are equally likely]
+  answer: 2
+  responses:
+    - A streak can be unusual without making tails due.
+    - The coin has no memory to help the streak continue.
+    - You treated this toss as a fresh start. That is what independence means.
+  explanation: Each side still has a one in two chance. The earlier tosses cannot change the sixth.
+```
+
+**Try an observation.** Choose a safe, optional action with everyday objects. Avoid hazards, personal information, sensors and device permissions. State what someone might notice and why, even if the effect is hard to see. The result opens with or without scripts.
+
+```yaml
+type: observation
+alt: Look at the same object from two viewpoints.
+caption: Two views give a clue to distance.
+afterParagraph: 1
+data:
+  prompt: Can your thumb jump without moving?
+  steps:
+    - While seated, hold your thumb out in front of a distant object.
+    - Keep it still. Close one eye, then switch eyes. Watch the thumb against the background.
+    - Try again with your thumb a little nearer.
+  result: Your thumb may seem to shift against the background. The nearer it is, the bigger the jump.
+  why: Your eyes see the thumb from different places. The closer the thumb is, the more the viewing angle changes.
+```
+
+Use a prompt up to 120 characters, 1–4 distinct steps of up to 140 each, a result up to 180 and a reason up to 240. The browser examples at `/figure-fixtures/discover/phone` exist only in the test build.
+
 ## Multiple positioned visuals (ADR-0014)
 
 Keep the singular `figure` for unchanged lessons. A presentation may instead supply `figures`, one to five `{id, role, figure}` records; never both fields. IDs are unique, at most 20 characters. Roles are `lead`, `explanation` or `evidence`; a single optional lead must be a raster. Each inner figure uses the same closed representation and requires `afterParagraph`. Lead artwork displays its caption and alt text. A supplied description appears as a disclosure for explanation and evidence roles and for legacy singular figures. Placement follows actual top-level prose paragraphs; ties retain array order. Raster originals can hold purpose-drawn diagrams when app-owned types are unsuitable. Do not force the topic into generic icons.
@@ -149,7 +220,7 @@ Canonical validation and the trusted guard share toolkit-data and raster-contain
 
 ## First-screen experiments
 
-The [activity component](../../src/components/field/FieldDemo.astro) accompanies two published explanations. The towel accepts a tap or a prediction, shows a drawn patch and compares two possible light paths. The map accepts a drag, a prediction or a named move button. Count the outlines on equal-area projections with a common scale. The fourteen islands illustrate a rounded ratio, not a packing claim. The drawings are illustrative, not measurements of brightness or area.
+The [activity component](../../src/components/field/FieldDemo.astro) accompanies two published explanations. A tap on the towel brings the question into view. Only a prediction or an explicit skip releases the drop. Readers can then draw wet patches and compare two possible light paths. The map accepts a drag, a prediction or a named move button. Count the outlines on equal-area projections with a common scale. The fourteen islands illustrate a rounded ratio, not a packing claim. The drawings are illustrative, not measurements of brightness or area.
 
 The shared controls bind predictions to responses and switch between the question, observation and explanation. Use buttons for every essential operation. Provide reset, reduced motion, visible focus and complete reading without JavaScript. Read the published lesson and its sources for the physical and geographical claims. The artwork and model are local. No interaction is recorded.
 

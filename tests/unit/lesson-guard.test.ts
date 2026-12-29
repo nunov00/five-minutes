@@ -358,3 +358,35 @@ describe('single-source activity validation parity',()=>{
   else expect(()=>evaluateLessonPullRequest(value)).toThrow(/activity/);
  });
 });
+
+const scale = {shape:'disc',unit:'m',fixed:{label:'Large',value:4},moving:{label:'Small',value:1}};
+const model = {rule:'doubling',input:'Folds',output:'Layers',stops:[{value:0,note:'Start'},{value:10,note:'End'}]};
+const observation = {prompt:'Try a comparison',steps:['Look','Compare'],result:'They differ.',why:'The distance changed.'};
+describe('interactive figures use the same closed format on both sides of submission',()=>{
+  const invalid:[string,unknown][]=[
+    ...[{shape:'ellipse'},{fixed:null},{moving:{label:' large ',value:2}},{unit:'<em>'},
+      ...[0,-1,'1',.0001,17,Infinity].map(value=>({moving:{label:'Other',value}})),
+      {moving:{label:'Other',value:2,style:'transform'}}].map((x):[string,unknown]=>['scale-compare',{...scale,...x}]),
+    ...[{rule:'exp()'},{output:' folds '},{stops:[]},{stops:[null,null]},
+      ...[[-1,0],[1,2.1],[4,3],[0,0],[0,11],[1,2,3,4,5,6,7]].map(list=>({stops:list.map(value=>({value,note:'Check'}))})),
+      {rule:'square'}, {stops:[model.stops[0],{value:1,note:'<svg>'}]}].map((x):[string,unknown]=>['number-model',{...model,...x}]),
+    ...[{steps:[]},{steps:['A','a ']},{steps:['1','2','3','4','5']},{steps:['[link](x)']},
+      {result:''},{why:'a'.repeat(241)},{sensor:true}].map((x):[string,unknown]=>['observation',{...observation,...x}])
+  ];
+  const accepted:[string,unknown][]=[
+    ['observation',observation],['scale-compare',scale],['scale-compare',{...scale,shape:'square'}],
+    ['number-model',model],['number-model',{...model,rule:'square',stops:[{value:1,note:'A'},{value:32,note:'B'}]}]
+  ];
+  for(const [expected,examples] of [[true,accepted],[false,invalid]] as const){
+    it.each(examples)(String(expected)+' %s case %#',(type,data)=>{
+      const figure={type,data,alt:'What changes.',caption:'An example.',afterParagraph:1};
+      const value=fixture(),blob=value.blobs[`${root}/adult.md`];
+      const fields={figures:[{id:'experiment',role:'explanation',figure}]};
+      blob.text=blob.text.replace('searchTerms:',stringify(fields)+'searchTerms:');
+      blob.size=Buffer.byteLength(blob.text);
+      expect(validatePresentationExtensions(fields,'adult','adult').length===0).toBe(expected);
+      if(expected) expect(evaluateLessonPullRequest(value)).toMatchObject({applicable:true});
+      else expect(()=>evaluateLessonPullRequest(value)).toThrow();
+    });
+  }
+});

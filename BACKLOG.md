@@ -28,13 +28,14 @@ Product changes only. Keep the lesson pool, publication record and reader report
 ## Proposed
 
 - **Count distinct lessons in recent history** — Check whether the fifty most recent lessons should remain distinct across older editions without losing saved data. Issue 187.
-- **Drag objects to compare scale and position** — Let readers move a shape over a reference. Check touch and keyboard movement, reset and an equivalent comparison without dragging.
-- **Explore a model by changing one input** — Show how a calculated result changes as readers vary a quantity. Verify units, boundary cases and assumptions against worked examples.
-- **Reveal a prediction with a tailored explanation** — Extend existing choice activities to show what a plausible alternative gets wrong. Check every path and preserve a readable answer without scripts.
-- **Guide a real-world observation** — Offer a short safe activity using everyday objects or senses. Check the instructions unaided and provide the expected observation when the effect cannot be tried or seen.
 
 ## Done
 
+- **Drag objects to compare scale and position** — Slide a disc or square over a reference. Check touch, keyboard, buttons, reset and static scale in the phone discovery tests.
+- **Explore a model by changing one input** — Count cells as a number doubles repeatedly or a square grows. Verify worked cases, boundaries, stable scale and reversal.
+- **Reveal a prediction with a tailored explanation** — Give each option a distinct reply. Check every choice, a fresh visit and the complete answer without scripts.
+- **Guide a real-world observation** — Offer short steps and a result anyone can open. Exercise the observation and its explanation without scripts.
+- **Keep the towel dry until the reader chooses** — Tapping the artwork brings the question into view. Check prediction, intentional skip and reset on home and article pages.
 - **Test each opening like an impatient reader** — Challenge the first idea, try the phone experience and revisit weak openings within existing reviews. Check both direct answers and activities.
 - **Design the discovery before drafting** — Compare first-screen choices before drafting and check the explanation with the activity skipped. Verify in the existing queue and lesson reviews.
 - **Make the towel and map lessons interactive** — Optional predictions, water drawing and light paths, movable land and a common area scale. Exercise both activities, reset and static fallback in field-demo and home browser tests.
