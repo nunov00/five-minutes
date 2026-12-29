@@ -10,8 +10,16 @@ test.describe('home / app shell', () => {
     await expect(page.getByRole('banner').getByRole('link', { name: 'Five Minutes' })).toHaveAttribute('href', '/');
     await expect(page.getByRole('main')).toBeVisible();
     const card = page.locator('[data-today-edition="adult"] .featured-card');
+    const frame = card.locator(".print-frame");
+    await expect(frame).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const bounds = (await frame.boundingBox())!;
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    expect(bounds.y).toBeGreaterThanOrEqual((await page.getByRole("banner").boundingBox())!.height);
     await expect(card.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(card).toHaveAccessibleName(await card.locator('h1').innerText());
+    await expect(card).toHaveAccessibleDescription(await card.locator('#cover-dates').innerText());
     await expect(card.locator('.featured-card-cue')).toHaveText('Read →');
     await expect(page.getByRole('heading', { level: 2, name: 'Earlier' })).toBeVisible();
     const path = await card.getAttribute('href');

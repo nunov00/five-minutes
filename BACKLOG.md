@@ -17,6 +17,9 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Planned
 
+- **Make the towel and map lessons interactive** — After the design refresh, adapt the two experiments with static explanations and test both controls and touch.
+- **Design the discovery before drafting** — Once the interaction tools are available, use the existing selection and reviews to assess the surprise and the explanation.
+
 - **Shorten project instructions and remove obsolete code** — Follow test changes. Keep current operating instructions, compatibility and recovery.
 
 ## Blocked
@@ -33,6 +36,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Done
 
+- **Bring the field notebook to reading and discovery** — Compact masthead, local type and framed cover across the existing shell. Check home artwork, keyboard navigation and mobile layout in the browser suite.
 - **Start the public library with two lessons** — Retain the wet towel and Greenland lessons and preserve the other sources in Git. Check current discovery, withdrawn addresses and local reading history on desktop and mobile.
 - **Compare fresh ideas at every selection** — Challenge the full pool with three proposals from each provider in the existing review. Verify the winner, evidence, additions and preserved history before queue merge.
 
