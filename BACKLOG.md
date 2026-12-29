@@ -4,7 +4,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 > Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Reason and check or evidence.` Use plain text after the dash, without links or other markup. For an empty section, write `None.` on its own line.
 
-<!-- decisions-through: 2 -->
+<!-- decisions-through: 8 -->
 
 ## In progress
 
