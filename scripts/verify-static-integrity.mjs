@@ -6,7 +6,7 @@ import {verifyReadingOrder} from './reading-integrity.mjs';
 import {verifySourceLinks} from '../src/lib/content/citations.mjs';
 
 const origin=configuredOrigin(process.env.SITE_URL);
-const dist = join(process.cwd(), 'dist');
+const dist = join(process.cwd(), process.env.FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE ? 'dist-fixtures' : 'dist');
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const files = [];
@@ -63,6 +63,7 @@ const canonicalPagePaths = new Set([...htmlTargets].map((path) => {
 }));
 const noindexPages = new Set();
 const referencedVisuals=new Set();
+const referencedMedia = new Set();
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
   verifySourceLinks(html);
@@ -106,6 +107,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   for(const match of html.matchAll(/<img\b[^>]*src=["']([^"']+)["']/g)) {
     const src=match[1];
     if(src.startsWith('/visuals/'))referencedVisuals.add(src);
+    if (src.startsWith('/lesson-media/')) referencedMedia.add(src);
     if((src.startsWith('/lesson-media/')||src.startsWith('/visuals/'))&&!targets.has(src))throw Error(`Figure image missing in ${webPath(file)}: ${src}`);
   }
   for (const match of html.matchAll(/\bdata-(?:catalogue|adult-index|teen-index)=["']([^"']+)["']/g)) {
@@ -113,6 +115,11 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
     if (!path.startsWith('/') || path.startsWith('//') || !targets.has(path)) {
       throw new Error(`Discovery data path does not resolve in ${webPath(file)}: ${path}`);
     }
+  }
+}
+if (!process.env.FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE) {
+  for (const path of targets) {
+    if (path.startsWith('/lesson-media/') && !referencedMedia.has(path)) throw Error(`Unused lesson media in release: ${path}`);
   }
 }
 // Leads emit thumbnail/share pairs; the font-free publication fallback emits only its share image.

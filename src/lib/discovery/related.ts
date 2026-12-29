@@ -53,8 +53,17 @@ export function relatedLessons(
 ): RelatedLesson[] {
   if (limit < 2 || limit > 4) throw new Error('Related lesson limit must be between 2 and 4.');
   const results = rankedCandidates(lessonId, lessons).slice(0, limit);
-  if (results.length < 2 && lessons.length >= 3) {
-    throw new Error(`Lesson ${lessonId} has fewer than two related discovery results.`);
+  // A curated release may have fewer than two related titles. Offer another
+  // live lesson with its own description, without implying a shared concept.
+  if (results.length < 2) {
+    const excluded = new Set(lessons.find(l => l.metadata.id === lessonId)!.metadata.related.exclude);
+    excluded.add(lessonId);
+    for (const result of results) excluded.add(result.lesson.metadata.id);
+    for (const lesson of lessons) {
+      if (excluded.has(lesson.metadata.id)) continue;
+      results.push({ lesson, score: 0, reason: lesson.adult!.description });
+      if (results.length === 2) break;
+    }
   }
   return results.map(({ lesson, reason }) => {
     const presentation = lesson.adult;

@@ -31,7 +31,7 @@ describe('Astro build content mode', () => {
     let revisedLessonId: string | undefined;
     const load = vi.spyOn(source, 'loadPublishedLessons').mockImplementation(async (...args) => {
       const lessons = await realLoad(...args);
-      const lesson = lessons[0];
+      const lesson = lessons.find(item => item.metadata.slug === 'why-a-wet-towel-looks-darker');
       if (!lesson?.adult) throw new Error('Test requires a canonical Adult presentation');
       revisedLessonId = lesson.metadata.id;
       lesson.adult.title = `Development revision ${++revision}`;

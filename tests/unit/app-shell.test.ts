@@ -2,6 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
 import BaseLayout from '../../src/layouts/BaseLayout.astro';
 import HomePage from '../../src/pages/index.astro';
+import { getBuildMetadata } from '../../src/lib/content/build-content';
 
 describe('app shell', () => {
   it('renders the home page inside the base layout', async () => {
@@ -34,7 +35,8 @@ describe('app shell', () => {
     expect(html).not.toContain('Read the Teen edition');
     expect(html).not.toContain('One idea in two editions');
     expect(html).not.toContain('Your chosen edition for today');
-    expect(html.match(/data-earlier-id=/g)).toHaveLength(3);
+    const { lessons } = await getBuildMetadata();
+    expect(html.match(/data-earlier-id=/g)).toHaveLength(Math.min(3, lessons.length - 1));
     expect(html).toMatch(/data-catalogue="\/discovery\/catalogue\.[a-f0-9]{12}\.json"/);
     expect(html).not.toContain('search-adult');
     expect(html).not.toContain('search-teen');

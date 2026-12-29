@@ -7,6 +7,12 @@ Status: Owner-approved direction; implementation awaits mandatory different-prov
 Date: 2026-10-18
 Tracking: #161; original catalogue inventory #138.
 
+## Fresh start · 29 December 2026
+
+The wet towel and Greenland lessons retain their dates, identity and addresses. Withdraw the other 39 from the public site, including their former routes. Keep sources, artwork, history, editorial records and route ownership in Git. No public archive. Queue status alone never changes visibility.
+
+The next eligible selection is 30 December in Zurich. A new release or substantial reviewed rewrite from that date joins the public collection through the normal guarded merge using its actual release timestamp. Keep the original ID, dates, slug and aliases on a rewrite. A maintenance edit must not advance the release timestamp. Only recommend public lessons. Unavailable saved items stay on the device. This supersedes the earlier blanket visibility rule below.
+
 ## Decision
 
 Use the two existing daily publication tasks to publish the strongest ranked eligible candidate, mixing new ideas, revisions and transfers. The later Owner-approved ranked pipeline in `docs/editorial-pipeline.md` supersedes backlog-first selection and permits its bounded data-only refresh in the daily PR. The temporary three-per-day transfer automation 6ad163172a608191ab32cbe5e8865c80 was disabled successfully on 18 October at the Owner's request. Do not reactivate it. Retain #138 as the historical inventory, not an active batch plan.
