@@ -49,7 +49,7 @@ test('a horizontal drag preserves scale, keyboard and buttons give the same comp
   await expect(page.getByRole('slider').last()).toHaveAttribute('aria-valuenow', '100');
 });
 
-test('calculated models are independent, reversible and keep a fixed scale', async ({ page }) => {
+test('calculated models are independent, reversible and keep a fixed scale', { tag: '@desktop-webkit' }, async ({ page }) => {
   await page.goto(route);
   const folds = page.locator('[data-model]').first();
   const tiles = page.locator('[data-model]').last();
@@ -69,7 +69,7 @@ test('calculated models are independent, reversible and keep a fixed scale', asy
   await expect(folds.locator('[data-visible]')).toContainText('Layers 8');
 });
 
-test('the answer follows the chosen misconception, with no previous answer on return', async ({
+test('the answer follows the chosen misconception, with no previous answer on return', { tag: '@desktop-webkit' }, async ({
   page,
 }) => {
   await page.goto(route);
@@ -87,7 +87,7 @@ test('the answer follows the chosen misconception, with no previous answer on re
   await expect(activity.locator('input:checked')).toHaveCount(0);
 });
 
-test('a reader can skip the experiment and get every explanation without scripts', async ({
+test('a reader can skip the experiment and get every explanation without scripts', { tag: '@desktop-webkit' }, async ({
   browser,
 }) => {
   const context = await browser.newContext({
@@ -114,7 +114,7 @@ test('a reader can skip the experiment and get every explanation without scripts
   }
 });
 
-test('the examples fit a narrow phone, enlarged type and wide reading', async ({ page }) => {
+test('the examples fit a narrow phone, enlarged type and wide reading', { tag: '@desktop-webkit' }, async ({ page }) => {
   await page.goto(route);
   await page.locator('[data-activity] > summary').click();
   await page.locator('[data-activity-reveal] > summary').click();

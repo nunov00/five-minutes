@@ -1,7 +1,7 @@
 name: CI
 
 # Production quality gates for every pull request and for main:
-# `baseline` (install, check, unit tests, build) then `e2e` (Playwright).
+# `baseline` (install, check, unit tests, build) and `e2e` (browser applicability and Playwright) in parallel.
 # Architecture-scale benchmark workflows remain manual and separate from this gate.
 
 on:
@@ -23,34 +23,34 @@ jobs:
     name: baseline
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    outputs:
-      scope: ${{ steps.impact.outputs.scope }}
-      targets: ${{ steps.impact.outputs.targets }}
     env:
       SITE_URL: https://example.test
       CONTENT_BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event_name == 'push' && github.event.before || github.sha) }}
     steps:
-      - name: Checkout
+      - &checkout
+        name: Checkout
         uses: actions/checkout@v4
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Set up Node.js (from .nvmrc)
+      - &node
+        name: Set up Node.js (from .nvmrc)
         uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Determine PR impact with the trusted base selector
+      - &impact
+        name: Verify change scope against trusted main
         id: impact
-        if: github.event_name == 'pull_request' && github.base_ref == 'main'
+        if: (github.event_name == 'pull_request' && github.base_ref == 'main') || (github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.forced)
         env:
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if [[ "$PR_BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file blob "$PR_BASE_SHA:scripts/ci-impact.mjs" > "$RUNNER_TEMP/ci-impact.mjs"; then
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file blob "$BASE_SHA:scripts/ci-impact.mjs" > "$RUNNER_TEMP/ci-impact.mjs"; then
             node "$RUNNER_TEMP/ci-impact.mjs"
           else
-            echo "No base selector available. Running full checks."
+            echo "No trusted selector available. Running full checks."
           fi
       - name: Install dependencies (npm ci)
         run: npm ci --no-audit --no-fund
@@ -59,8 +59,7 @@ jobs:
       - name: Unit/integration tests (npm test)
         run: npm test
       - name: Verify origin-absent build and metadata
-        # Keep both origins on main, manual runs and any uncertain or deployable change.
-        if: github.event_name != 'pull_request' || steps.impact.outputs.scope != 'docs'
+        if: steps.impact.outputs.scope != 'docs'
         env:
           SITE_URL: ""
         run: npm run build && npm run verify:static
@@ -80,37 +79,31 @@ jobs:
   e2e:
     # Stable check name used by branch protection/publication automation.
     name: e2e
-    needs: baseline
-    env:
-      SITE_URL: https://example.test
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      SITE_URL: https://example.test
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Set up Node.js (from .nvmrc)
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-      - name: Install dependencies (npm ci)
-        run: npm ci --no-audit --no-fund
-      - name: Install Playwright Chromium, WebKit and system dependencies
-        run: npx playwright install --with-deps chromium webkit
-      - name: Production static build (npm run build)
-        # Exercise real multi-page Library rendering while the seed catalogue
-        # remains smaller than the production page size.
-        run: FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE=5 npm run build
-      - name: Playwright E2E against built site (npm run test:e2e)
+      - *checkout
+      - *node
+      - *impact
+      - name: Run applicable browser and release checks
         env:
-          FIVE_MINUTES_CI_SCOPE: ${{ needs.baseline.outputs.scope }}
-          FIVE_MINUTES_CI_TARGETS: ${{ needs.baseline.outputs.targets }}
+          FIVE_MINUTES_CI_SCOPE: ${{ steps.impact.outputs.scope }}
+          FIVE_MINUTES_CI_TARGETS: ${{ steps.impact.outputs.targets }}
         run: |
           printf 'Browser scope: %s\n' "${FIVE_MINUTES_CI_SCOPE:-full}"
           printf 'Browser targets: %s\n' "${FIVE_MINUTES_CI_TARGETS:-none}"
-          npm run test:e2e
+          case "$FIVE_MINUTES_CI_SCOPE" in
+            docs|queue)
+              test -z "$FIVE_MINUTES_CI_TARGETS"
+              echo 'Verified non-rendering change. No browser installation required.'
+              exit 0 ;;
+          esac
+          npm ci --no-audit --no-fund
+          time npx playwright install --with-deps --only-shell chromium webkit
+          FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE=5 npm run build
+          time npm run test:e2e
       - name: Upload exact-head figure renders for editorial review
         if: ${{ always() && github.event_name == 'pull_request' && hashFiles('test-results/**/visual-*.png') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -136,6 +136,8 @@ Use this only if Workers Builds is unsuitable. It needs:
 
 [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) owns deployment triggers outside this repository. GitHub Actions test selection has no effect on those triggers.
 
+Keep the current triggers for documentation and backlog changes. These builds run alongside CI and provide a production result for the exact merged commit. A browser applicability result cannot establish which build is live.
+
 Keep verifying the production build against the expected main commit. A future, separately approved [watch-path change](https://developers.cloudflare.com/workers/ci-cd/builds/build-watch-paths/) would need a reviewed definition of the expected deployed commit after an excluded change. Keep lesson Markdown and fixture assets such as `docs/visuals/references/butterfly.webp` in scope. Excluding the whole `docs/` tree would miss those assets. Continue to verify exact-head Worker Previews when required.
 
 ### Production deployment

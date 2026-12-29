@@ -18,45 +18,25 @@ npm run dev
 
 ## Quality checks and production build
 
-CI runs these commands, in this order, as the `baseline` check on every pull request and on `main`:
+Start with the [focused checks](CONTRIBUTING.md#commands) for your change. `npm test` runs the Vitest suite. For a production build and local preview, run `npm run build` then `npm run preview`.
 
-```sh
-npm ci
-npm run check                                      # Astro/TypeScript diagnostics
-npm test                                           # unit/integration tests (Vitest)
-npm run build                                      # production static build into dist/
-npm run verify:static                              # route completeness, links, standalone navigation, manifest
-npm run cf:prepare                                 # compile Cloudflare _redirects from dist/redirects.json
-node deploy/cloudflare/verify-redirects.mjs        # verify the compiled redirects
-npm run cf:verify-capacity                         # Cloudflare file/size/redirect limits
-node scripts/count-dist-files.mjs --warn-at 16000  # deployable file count with early warning
-```
-
-The `e2e` check then builds again and runs `npm run test:e2e` (see below).
-
-Preview the built site locally with `npm run preview`.
-
-Unit/integration tests live in `tests/` as `*.test.ts` and run with Vitest.
+On PRs and `main`, `baseline` validates the code, content, static site and delivery files. In parallel, `e2e` [selects browser checks](docs/OPERATIONS.md#testing) from the actual changes. Both jobs always run.
 
 ## Browser (E2E) tests
 
-Playwright journeys live in `tests/e2e/` as `*.spec.ts`. They run against the **built** site served by `astro preview`, never `astro dev`, so always build first. CI runs them as the `e2e` check after `baseline` passes:
+Install the headless Chromium shell and WebKit once per Playwright version with `npx playwright install --only-shell chromium webkit`. Add `--with-deps` on Linux if needed. Keep ports 4321 and 4322 free.
+
+Use `npm run test:changed` for Vitest and the applicable browser checks. To run all browser tests locally, use a fixture build for the full collection and let the test command rebuild the public collection separately.
 
 ```sh
-npx playwright install chromium   # once per machine / Playwright upgrade (add --with-deps on Linux)
-FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE=5 npm run build  # exercise multi-page Library navigation as CI does
+export SITE_URL=https://example.test
+FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE=5 npm run build
 npm run test:e2e
 ```
 
-Projects: `desktop-chromium` (Desktop Chrome) and `mobile-iphone` (iPhone 15 viewport, touch and user agent, emulated in Chromium). Run one with `npm run test:e2e -- --project=mobile-iphone`.
+Run `npm run test:release` with the same `SITE_URL` to check just the public collection. Playwright starts its own preview servers. Never deploy `dist-fixtures/`.
 
-`npm run test:e2e` starts `astro preview` on `http://127.0.0.1:4321` itself, or reuses a server already running there outside CI. When Astro detects an AI agent it starts `astro preview` in the background, so in that case start it first with `npm run preview`, run the tests, then stop it with `npx astro preview stop`.
-
-Write journeys with `test`/`expect` imported from `tests/e2e/support/fixtures.ts`: every page is guarded so an uncaught browser exception fails the test. Add one spec per product journey (for example `today-reading.spec.ts`, `library.spec.ts`), shared helpers under `tests/e2e/support/`, and prefer user-visible assertions (roles, text) over HTML structure.
-
-The application produces standard static output in `dist/`. Hosting-provider configuration belongs at the deployment boundary and must not leak into application/domain logic.
-
-`npm run dist:count` reports how many deployable files `dist/` contains (CI prints this after every build), because hosting providers limit files per deployment.
+To diagnose a mobile Home failure after the fixture build, run `PW_TRACE=1 npx playwright test tests/e2e/home.spec.ts --project=mobile-iphone`. This keeps traces on failure.
 
 ## Reading experience and visual foundation
 

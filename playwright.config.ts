@@ -13,13 +13,14 @@ export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: impact.chromium,
   fullyParallel: true,
+  workers: isCI ? 2 : undefined,
   forbidOnly: isCI,
   // Failures should be investigated, not retried away.
   retries: 0,
   reporter: isCI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: BASE_URL,
-    trace: 'retain-on-failure',
+    trace: process.env.PW_TRACE === '1' ? 'retain-on-failure' : 'off',
     screenshot: 'only-on-failure',
   },
   projects: [
@@ -33,6 +34,9 @@ export default defineConfig({
       // Chromium. This does not exercise the WebKit engine.
       name: 'mobile-iphone',
       testIgnore: '**/m6-integration-webkit.spec.ts',
+      // Tagged scenarios already cover desktop Chromium and mobile WebKit.
+      // Untagged journeys (including Chromium touch gestures) still run here.
+      grepInvert: /@desktop-webkit\b/,
       use: { ...devices['iPhone 15'], browserName: 'chromium' },
     },
     {

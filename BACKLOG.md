@@ -32,6 +32,8 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Done
 
+- **Match testing to the change** — Check every revision and apply the same narrow browser selection to pull requests and main. Verify non-rendering changes without installing browsers. Exercise changed lessons and image users directly. Keep full checks for uncertain changes and verify the deployment separately.
+
 - **Drag objects to compare scale and position** — Slide a disc or square over a reference. Check touch, keyboard, buttons, reset and static scale in the phone discovery tests.
 - **Explore a model by changing one input** — Count cells as a number doubles repeatedly or a square grows. Verify worked cases, boundaries, stable scale and reversal.
 - **Reveal a prediction with a tailored explanation** — Give each option a distinct reply. Check every choice, a fresh visit and the complete answer without scripts.

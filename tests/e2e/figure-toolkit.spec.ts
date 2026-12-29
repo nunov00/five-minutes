@@ -46,23 +46,43 @@ test('toolkit figures remain available without scripts and with enlarged text',a
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await context.close();
 });
 
-// New toolkit figures also get evidence inside their actual Adult/Teen reading pages.
-const usesToolkit=(figure:LessonFigure|undefined)=>figure&&(figure.type==='image'||figure.type==='number-model'||figure.type==='scale-compare'||figure.type==='observation'||figure.type==='concept-flow'||figure.type==='orbital-motion'||figure.type==='limit-chain'||(figure.type==='comparison-bars'&&figure.data.style==='proportional'));
-const toolkitLessons=(await loadPublishedLessons('src/content/lessons',routeOwnership)).filter(l=>!impact.singleLesson||impact.affected(l));
-for(const lesson of toolkitLessons)for(const edition of ['adult'] as const)for(const visual of lessonVisuals(lesson[edition])){
- const figure=visual.figure;if(!usesToolkit(figure)||!figure)continue;
- test(`daily figure ${edition}/${lesson.metadata.slug}/${visual.id} remains readable`,async({page},testInfo)=>{
-  for(const width of [320,393,1440]){
-   await page.setViewportSize({width,height:900});await page.goto(`/${edition}/${lesson.metadata.slug}`);
-   const rendered=page.locator(`[aria-labelledby="figure-${edition}-${lesson.metadata.id}-${visual.id}-caption"]`);await rendered.scrollIntoViewIfNeeded();
-   await expect(rendered.getByRole(figure.type==='observation' ? 'region' : 'img')).toHaveAccessibleName(figure.alt);
-   await expect(rendered.locator('.figure-description')).toHaveCount(figure.description && visual.role !== 'lead' ? 1 : 0);
-   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-   if(figure.type==='image'){
-    const image=rendered.locator('img');
-    await expect.poll(()=>image.evaluate(el=>({loaded:(el as HTMLImageElement).complete,width:(el as HTMLImageElement).naturalWidth,height:(el as HTMLImageElement).naturalHeight}))).toEqual({loaded:true,width:figure.width,height:figure.height});
-   }
-   if(testInfo.project.name==='desktop-chromium')await rendered.screenshot({path:testInfo.outputPath(`visual-daily-${edition}-${lesson.metadata.slug}-${visual.id}-${width}.png`)});
-  }
- });
+// Check every eligible figure on the actual reading page, loading it once per width.
+const usesToolkit = (figure: LessonFigure) =>
+  figure.type === 'image' || figure.type === 'number-model' || figure.type === 'scale-compare' ||
+  figure.type === 'observation' || figure.type === 'concept-flow' || figure.type === 'orbital-motion' ||
+  figure.type === 'limit-chain' || (figure.type === 'comparison-bars' && figure.data.style === 'proportional');
+
+const toolkitLessons = (await loadPublishedLessons('src/content/lessons', routeOwnership))
+  .filter(lesson => !impact.focused || impact.affected(lesson));
+
+for (const lesson of toolkitLessons) {
+  const visuals = lessonVisuals(lesson.adult).filter(({ figure }) => usesToolkit(figure));
+  if (!visuals.length) continue;
+
+  const { id, slug } = lesson.metadata;
+  test(`daily figures adult/${slug} remain readable`, async ({ page }, testInfo) => {
+    for (const width of [320, 393, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/adult/${slug}`);
+      for (const visual of visuals) {
+        await test.step(`${visual.id} at ${width}px`, async () => {
+          const { figure, role } = visual;
+          const rendered = page.locator(`[aria-labelledby="figure-adult-${id}-${visual.id}-caption"]`);
+          await rendered.scrollIntoViewIfNeeded();
+          await expect(rendered.getByRole(figure.type === 'observation' ? 'region' : 'img')).toHaveAccessibleName(figure.alt);
+          await expect(rendered.locator('.figure-description')).toHaveCount(figure.description && role !== 'lead' ? 1 : 0);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+          if (figure.type === 'image') {
+            const image = rendered.locator('img');
+            await expect.poll(() => image.evaluate((el: HTMLImageElement) => ({
+              loaded: el.complete, width: el.naturalWidth, height: el.naturalHeight,
+            }))).toEqual({ loaded: true, width: figure.width, height: figure.height });
+          }
+          if (testInfo.project.name === 'desktop-chromium') {
+            await rendered.screenshot({ path: testInfo.outputPath(`visual-daily-adult-${slug}-${visual.id}-${width}.png`) });
+          }
+        });
+      }
+    }
+  });
 }

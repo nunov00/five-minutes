@@ -32,7 +32,9 @@ Keep the lesson pool separate. For publication follow the [rolling contract on c
 
 ### Commands
 
-Run [all applicable checks](CONTRIBUTING.md#commands). Before requesting review of each handed-off lesson, post the complete author assessment and receipt together in one separate, unedited PR comment for that exact commit. Keep numerical ratings out of the brief. Claude judges before viewing author scores, records prior exposure and compares afterwards.
+Run [focused checks locally](CONTRIBUTING.md#commands) and verify the [applicable CI results](docs/OPERATIONS.md#testing) on the current revision. Keep every publication preflight and review.
+
+Before requesting review of each handed-off lesson, post the complete author assessment and receipt together in one separate, unedited PR comment for that exact commit. Keep numerical ratings out of the brief. Claude judges before viewing author scores, records prior exposure and compares afterwards.
 
 ## Release
 
