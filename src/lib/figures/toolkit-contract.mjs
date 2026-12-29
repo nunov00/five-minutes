@@ -15,7 +15,7 @@ export const FIGURE_SYMBOLS = Object.freeze({
   cable: 'M24 8h16v14H24ZM28 8V3M36 8V3M32 22v10c0 12-20 8-20 18 0 8 10 10 20 10h18',
   device: 'M14 14h36v26H14ZM6 46h52l-4 6H10Z',
 });
-export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain']);
+export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain', 'scale-compare']);
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
   && [Object.prototype, null].includes(Object.getPrototypeOf(v));
 const only = (v, names) => Object.keys(v).every(key => names.includes(key));
@@ -32,6 +32,15 @@ const unique = labels => new Set(labels.map(s => s.trim().toLowerCase().replace(
  */
 export function validateToolkitData(type, data) {
   if (!object(data)) return ['Expected a structured toolkit data mapping.'];
+  if (type === 'scale-compare') {
+    const {fixed, moving} = data;
+    const measure = v => object(v) && only(v, ['label', 'value']) && plain(v.label, 26)
+      && Number.isFinite(v.value) && v.value >= 0.001 && v.value <= 1_000_000;
+    return only(data, ['shape','fixed','moving','unit']) && ['disc','square'].includes(data.shape)
+      && plain(data.unit, 12) && measure(fixed) && measure(moving) && unique([fixed.label,moving.label])
+      && Math.max(fixed.value,moving.value) <= 4 * Math.min(fixed.value,moving.value)
+      ? [] : ['Use two distinct labelled lengths within a factor of four and the same unit.'];
+  }
   if (type === 'orbital-motion') {
     return only(data, ['style']) && data.style === 'shared-free-fall' ? [] : ['Unknown orbital-motion style or fields.'];
   }

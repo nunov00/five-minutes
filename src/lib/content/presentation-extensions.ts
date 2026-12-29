@@ -12,6 +12,7 @@ export interface FigureText {
   afterParagraph?: number;
 }
 export interface FlowStep { label: string; detail?: string; }
+interface Measure { label: string; value: number }
 export interface ComparisonItem { label: string; value: number; display: string; }
 export interface ComparisonGuide {
   label: string;
@@ -27,6 +28,7 @@ export type LessonFigure = FigureText & (
   | { type: 'concept-flow'; data: { pattern: 'sequence' | 'cycle' | 'branch'; nodes: ConceptNode[]; stepNotes?: string[] } }
   | { type: 'orbital-motion'; data: { style: 'shared-free-fall' } }
   | { type: 'limit-chain'; data: { style: 'lowest-wins'; links: LimitLink[]; result: { label: string }; unit?: string } }
+  | { type: 'scale-compare'; data: { shape: 'disc' | 'square'; unit: string; fixed: Measure; moving: Measure } }
   | { type: 'image'; src: string; width: number; height: number }
 );
 export interface LessonVisual {id:string;role:'lead'|'explanation'|'evidence';figure:LessonFigure;}
