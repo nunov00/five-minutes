@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LessonFigure from '../../../components/reading/LessonFigure.astro';
-import TeenActivity from '../../../components/reading/TeenActivity.astro';
+import Activity from '../../../components/reading/Activity.astro';
 import {validatePresentationExtensions, type LessonFigure as Figure} from '../../../lib/content/presentation-extensions';
 
 export function getStaticPaths() {
@@ -54,7 +54,7 @@ for (const figure of figures) {
 <BaseLayout title="Try a discovery" noindex>
   <div class="examples">
     <h1>Try a discovery</h1>
-    <TeenActivity activity={activity} id="coin"/>
+    <Activity activity={activity} id="coin"/>
     {figures.map((figure,i)=><LessonFigure figure={figure} id={`trial-${i}`}/>)}
   </div>
 </BaseLayout>

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { modelGrid } from '../../src/lib/figures/model';
+import { modelGrid } from '../../src/lib/activities/render.mjs';
 
 it('each new fold doubles the number of painted cells', () => {
   let expected = 1;

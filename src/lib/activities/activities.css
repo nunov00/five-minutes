@@ -1,0 +1,57 @@
+[data-scale-study="length"] .scale-alt { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+[data-scale-study="length"] { font:var(--text-sm, .875rem)/1.4 var(--font-sans, system-ui, sans-serif); overflow-wrap:anywhere }
+[data-scale-study="length"] .dimension, [data-scale-study="length"] .hint { text-align:center; margin:.5rem 0; color:var(--color-muted, #515151) }
+[data-scale-study="length"] .keys, [data-scale-study="length"] .actions:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; text-align:center }
+[data-scale-study="length"] .keys strong { display:block; font-size:1.08rem }
+[data-scale-study="length"] .board { position:relative; aspect-ratio:2/1; margin:.8rem auto; max-width:31rem; background:radial-gradient(var(--color-border, #c0c7d0) 1px,transparent 1px) center/13px 13px; border-radius:.6rem }
+[data-scale-study="length"] .fixed, [data-scale-study="length"] .moving { position:absolute; top:50%; left:25%; transform:translate(-50%,-50%); aspect-ratio:1; background:var(--color-accent, #174a89); box-sizing:border-box }
+[data-scale-study="length"] .disc>div { border-radius:50% }
+[data-scale-study="length"] .keys i { display:inline-block; width:1em; height:1em; margin-right:.35em; vertical-align:-.12em; background:var(--color-accent, #174a89) }
+[data-scale-study="length"] .moving { left:75%; display:grid; place-items:center }
+[data-scale-study="length"] .moving, [data-scale-study="length"] .keys div:last-child i { border:2px dashed #9b3a00; background:repeating-linear-gradient(45deg,#ffc43dc9 0 5px,#ffcd361c 5px 10px) }
+[data-scale-study="length"] .moving span { display:none }
+[data-scale-study="length"] .moving[role] { cursor:grab; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none }
+[data-scale-study="length"] .moving[role] span { display:grid; place-items:center; position:absolute; width:44px; height:44px; font:700 20px/1 var(--font-sans, system-ui, sans-serif); color:#182139; background:radial-gradient(circle,#ffe38e 0 33%,transparent 35%) }
+[data-scale-study="length"] .moving:focus-visible { outline:3px solid var(--color-focus, #105aba); outline-offset:4px }
+[data-scale-study="length"] .actions button { min-width:0; padding-inline:.3rem; white-space:normal; min-height:44px }
+@media (forced-colors:active) { [data-scale-study="length"] .fixed,[data-scale-study="length"] .keys div:first-child i {border:3px solid CanvasText} [data-scale-study="length"] .moving,[data-scale-study="length"] .keys div:last-child i {background:transparent} }
+
+[data-model="grid"] { overflow-wrap:anywhere; font:var(--text-sm, .875rem)/1.45 var(--font-sans, system-ui, sans-serif) }
+[data-model="grid"] .paper { background:var(--color-bg, white); border-radius:12px; padding:12px; color:var(--color-accent, #174a89) }
+[data-model="grid"] svg { display:block; width:100%; max-height:12rem }
+[data-model="grid"]:has(fieldset:not([hidden])) small, [data-model="grid"] [data-off], [data-model="grid"] [hidden] {display:none}
+[data-model="grid"] fieldset { min-width:0; margin:.75rem 0; border:0; padding:0 }
+[data-model="grid"] legend { font-weight:650; padding:0 0 .3rem }
+[data-model="grid"] label { display:inline-grid; position:relative; margin:.15rem; cursor:pointer }
+[data-model="grid"] input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0 }
+[data-model="grid"] span { min-width:44px; min-height:44px; padding:.25rem .65rem; display:grid; place-items:center; border:1px solid currentColor; border-radius:99px; font-weight:bold }
+[data-model="grid"] input:checked+span { background:var(--color-accent, #174a89); color:var(--color-accent-contrast, white); border:3px double currentColor }
+[data-model="grid"] input:focus-visible+span { outline:3px solid var(--color-focus, #105aba); outline-offset:2px }
+[data-model="grid"] .outcomes { display:grid; gap:.6rem; margin:.75rem 0 }
+[data-model="grid"] strong { color:var(--color-accent, #174a89) }
+[data-model="grid"] .outcomes p { margin:.25rem 0; font:inherit }
+[data-model="grid"] fieldset:not([hidden])+.outcomes>div { grid-area:1/1 }
+[data-model="grid"] fieldset:not([hidden])+.outcomes>div:not([data-visible]) { visibility:hidden }
+
+[data-observation="steps"] { font:1rem/1.52 var(--font-sans, system-ui, sans-serif); overflow-wrap:anywhere }
+[data-observation="steps"] p { font:inherit; margin:.6rem 0 }
+[data-observation="steps"] .cue { color:var(--color-accent, #174a89); font-weight:700; font-size:.85rem; margin:0 0 .4rem; letter-spacing:.05em; text-transform:uppercase }
+[data-observation="steps"] ol { list-style:decimal; padding-inline-start:1.4rem; margin:.75rem 0 }
+[data-observation="steps"] li { padding-inline-start:.25rem; margin-bottom:.55rem }
+[data-observation="steps"] li::marker { color:var(--color-accent, #174a89); font-weight:700 }
+[data-observation="steps"] details { background:var(--color-accent-soft, #e6eef6); border-radius:12px; padding:0 .8rem; margin-bottom:.5rem }
+[data-observation="steps"] details[open] { padding-bottom:.4rem }
+[data-observation="steps"] summary { padding:.75rem 0; min-height:44px; cursor:pointer; font-weight:650 }
+[data-observation="steps"] details[open]+small { display:none }
+[data-observation="steps"] small { color:var(--color-muted, #515151) }
+
+[data-activity="prediction"] { overflow-wrap: anywhere }
+[data-activity="prediction"] fieldset { min-width: 0 }
+[data-activity="prediction"] [data-reasons] { margin: 1rem 0 }
+[data-activity="prediction"] [data-reasons] div { border-inline-start: 3px solid var(--color-accent, #174a89); padding-inline-start: .8rem; margin-block: 1rem }
+[data-activity="prediction"] [data-reasons] dt { font-weight: 700 }
+[data-activity="prediction"] [data-reasons] dd { margin: .25rem 0 }
+[data-activity="prediction"] [data-activity-selection]:not(:empty) { font-weight: 600 }
+
+:where([data-activity="prediction"]) .activity-choice {display:flex; align-items:center; min-height:44px; gap:12px; cursor:pointer}
+[data-activity="prediction"] summary {cursor:pointer; min-height:var(--tap-target, 44px)}

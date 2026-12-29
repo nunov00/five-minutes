@@ -1,0 +1,20 @@
+---
+import type { LessonFigure, TeenActivity } from '../../lib/content/presentation-extensions';
+import { renderFigure, renderPrediction } from '../../lib/activities/render.mjs';
+import '../../lib/activities/activities.css';
+
+type Props = { id: string } & (
+  | { activity: TeenActivity }
+  | { figure: Extract<LessonFigure, { type: 'scale-compare' | 'number-model' | 'observation' }> }
+);
+const props = Astro.props;
+// Only these renderers produce markup. The loader and guard still check the full lesson.
+const html = 'activity' in props
+  ? renderPrediction(props.activity, props.id)
+  : renderFigure(props.figure.type, props.figure.data, props.figure.alt, props.id);
+---
+<Fragment set:html={html} />
+<script>
+  import { enhance } from '../../lib/activities/controls.mjs';
+  enhance();
+</script>
