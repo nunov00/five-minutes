@@ -8,8 +8,8 @@ import { impact } from './support/impact';
 const ownership = JSON.parse(await readFile(resolve('src/content/route-ownership.json'), 'utf8'));
 const catalogue = await loadPublishedLessons('src/content/lessons', ownership);
 const lessons = catalogue.filter(lesson => lesson.metadata.archive);
-const subjects = catalogue.filter(lesson => impact.affected(lesson) || (!impact.singleLesson && lesson.metadata.archive));
-if (impact.singleLesson && !subjects.length) throw new Error('The changed lesson must be in the validated catalogue.');
+const subjects = catalogue.filter(lesson => impact.affected(lesson) || (!impact.focused && lesson.metadata.archive));
+if (impact.requireMatch && !subjects.length) throw new Error('No validated lesson matches the changed lesson or image.');
 
 // Apply the same checks to changed lessons outside the archive.
 // Each lesson gets its own bounded test, rather than extending one hard-coded pilot list.

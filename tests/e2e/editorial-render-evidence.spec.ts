@@ -13,7 +13,7 @@ const latest=lessons.filter(l=>lessonVisuals(l.adult).some(v=>v.role==='lead'))
   ||a.metadata.id.localeCompare(b.metadata.id))[0];
 
 if(!latest)throw new Error('An illustrated release must be available for evidence.');
-const subjects=lessons.filter(l=>impact.affected(l)||(!impact.singleLesson&&l===latest));
+const subjects=lessons.filter(l=>impact.affected(l)||(!impact.focused&&l===latest));
 
 for(const lesson of subjects)test(`no-script editorial renders and artwork derivatives: ${lesson.metadata.slug}`,async({browser},info)=>{
  const presentation=lesson.adult;

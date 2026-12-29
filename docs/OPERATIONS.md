@@ -51,7 +51,7 @@ If measured build pressure later justifies sharding, only lesson rendering is pa
 
 A clean checkout plus pinned dependencies must be sufficient to reproduce production output. CI uses the lockfile and `npm ci`; generated lesson fixtures and deployment output are not canonical source.
 
-Every `baseline` builds and verifies the production site with a reserved HTTPS origin. It also builds and verifies the origin-absent variant first unless a pull request changes only recognised documentation. Missing or uncertain change information, lesson changes, manual runs and `main` retain both variants. The separate `e2e` job builds the pagination and figure fixtures in a clean checkout. Neither the browser build nor CI output is deployed. Workers Builds owns the [deployment triggers](../deploy/cloudflare/README.md#build-watch-paths).
+Every `baseline` verifies the production site with a reserved HTTPS origin, including static links, redirects, hosting capacity and the deployable file count. It also builds and verifies the site without an origin unless the [selector](#testing) confirms documentation alone. Browser tests use a separate pagination and figure build followed by a clean release build. Neither the browser build nor CI output is deployed. Workers Builds owns the [deployment triggers](../deploy/cloudflare/README.md#build-watch-paths).
 
 ## Shared build content (pre-M5, #48)
 
@@ -277,16 +277,25 @@ Provider configuration that cannot live safely in Git must be documented and rep
 
 ## Testing
 
-Every CI run keeps the `baseline` and `e2e` jobs. The independent `lesson-guard` and `privacy` checks are unchanged. On a PR to main, baseline reads [the selector](../scripts/ci-impact.mjs) from the event's base commit before installing dependencies. It verifies both parents of the checked-out merge and compares its whole tree to that base. A missing selector, inconsistent history, unreadable diff, deletion, rename, mixed scope or unrecognised path gets the full browser suite. Main and manual runs always use the full suite. The browser job logs its scope and affected lesson or media paths.
+Run [focused checks locally](../CONTRIBUTING.md#commands). The [CI workflow](../.github/workflows/ci.yml) runs `baseline` and `e2e` in parallel. On PRs and pushes to `main`, each job reads [the selector](../scripts/ci-impact.mjs) from the trusted base before installing dependencies. It verifies both parents of a PR merge into `main`, or a single new commit directly atop the previous `main`, then compares the complete trees.
 
-| Narrow PR scope | Playwright coverage |
+`baseline` always runs Astro diagnostics, the full Vitest suite, production build and delivery checks. `e2e` always checks applicability and logs its scope and targets. Manual runs, uncertain history, deletions, renames, mode changes and anything outside the table use the full suite. This includes shared styles, security, editorial tooling and CI changes.
+
+| Verified change | Browser checks |
 | --- | --- |
-| Documentation Markdown only | Home, reading, page errors and WebKit integration |
-| A single Library pagination, lesson card or thumbnail component | The above plus discovery, reader state, visual and editorial journeys |
-| A single figure component or lesson image | All reading, archive, figure, citation and discovery journeys, including guided figures in Chromium and mobile WebKit |
-| One lesson directory with optional registry, editorial backlog and image changes | The reading and discovery journeys above, with per-lesson catalogue and figure checks focused on the changed lesson and any other users of changed images |
+| Only recognised Markdown under `docs/` or root `README.md`, `AGENTS.md`, `CONTRIBUTING.md` or `BACKLOG.md` | No browser installation or tests |
+| Only `editorial/backlog.json` | No browser installation or tests. Vitest validates queue data. Independent queue review still applies. |
+| One Library pagination, lesson card or thumbnail component | Core journeys plus discovery, reader state, weekly visuals and editorial renders |
+| One recognised field demo file, including its CSS | Core journeys and the towel and map interactions |
+| Only `reading/Activity.astro` | Core journeys, phone examples, reading enhancements, toolkit and affected lessons |
+| One lesson with permitted supporting data and images, or one lesson image alone | Discovery, reading, citations, guided figures and affected lessons. Towel or map lesson edits also exercise their demos. |
+| Only `LessonFigure.astro` or `ToolkitFigure.astro` | Reading and discovery across the collection, archive, figures and interactive examples |
 
-Changed lessons receive catalogue checks and no-script screenshots at 320, 393 and 1440 pixels, including older revisions. Lead artwork also gets card and share checks. Broad PRs retain the full suite alongside the identified changed lessons. Use `npm run test:e2e` without CI scope variables for the full local run.
+Core journeys cover Home, reading, page errors and mobile WebKit integration. Every CI browser run includes six checks against a clean release. CI uses two workers. Scenarios tagged `@desktop-webkit` run in desktop Chromium and mobile WebKit. Keep mobile Chromium for device-specific behaviour such as touch gestures. Use [the local browser commands](../README.md#browser-e2e-tests) for a full run or failure traces.
+
+Affected lessons include other users of a changed image. Check catalogue entries and capture no-script renders at 320, 393 and 1440 pixels, plus card and share images for lead artwork. Load each lesson once per width in the toolkit test and keep each figure's assertions and screenshot. Broad changes retain the full suite and identified lesson evidence.
+
+Before merge, recheck current results for the same head and base. Reuse successful CI evidence only while it remains current. Keep independent `privacy` and `lesson-guard` checks, including a fresh guard after an applicable transition. A changed head requires fresh checks. Verify the merged revision, its own CI and deployment separately. The [rolling contract](automation/rolling-publication.md) governs all publication decisions.
 
 Required gates evolve with implementation but include schema/security validation, unit/integration tests, a clean production build, URL-manifest/completeness/internal-link checks and Playwright critical journeys. Run `npm run test:lesson-guard` for the focused M7 scope, identity, registry, date, blob-safety and API-failure cases. The M2 canonical loader fails closed on an empty lesson set, parses YAML/Markdown only through the safe-content pipeline, requires the single lesson source for production, validates references/routes, and requires every active slug/alias to be present in the durable route-ownership registry. Pull-request CI checks that registry against the PR base commit. If build sharding is activated later, deterministic partition and assembly validation become additional gates. Critical E2E coverage should include Today, canonical reading URLs and legacy redirects, Library/search discovery, Saved/Read local state, related navigation, mobile viewport behaviour, manifest/installability metadata and standalone-safe navigation.
 

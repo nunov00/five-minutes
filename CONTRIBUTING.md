@@ -19,25 +19,20 @@ Apply under [project instructions](AGENTS.md) on the same revision.
 
 ## Commands
 
-Use Node.js 22 (see `.nvmrc`) and the committed lockfile:
+Run focused local checks and record what you verified. For a prose-only edit, inspect the diff for links and correctness. For code, exercise the changed behaviour and a likely failure. Preview visual or deployment changes. CI runs the [applicable checks](docs/OPERATIONS.md#testing) on each revision. Keep all separate editorial preflight, rendered review and publication requirements.
 
-- `npm ci` — reproducible install;
-- `npm run check` — Astro/TypeScript diagnostics;
-- `npm test` — unit/integration tests (Vitest, `tests/**/*.test.ts`);
-- `npm run test:lesson-guard` — focused hostile-input tests for the M7 automated lesson boundary;
-- `npm run lesson:submission -- prepare <main-SHA> --repo <candidate-checkout>` — run from trusted current-main tooling before initial remote submission; derives the branch and reuses the guard. See the task contract for live-state checks and `checks` mode.
-- `npm run build` — production static build into `dist/`;
-- `npm run test:e2e` runs the full-corpus journeys and then builds and tests a clean release. First install Chromium and WebKit with `npx playwright install chromium webkit` and build the separate fixture with `FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE=5 npm run build`. Keep ports 4321 and 4322 free. With `SITE_URL=https://example.test`, `npm run test:release` checks the public collection alone. Never deploy `dist-fixtures/`.
-- `npm run dist:count` — number of deployable files in `dist/` (run after `npm run build`);
-- `npm run dev` / `npm run preview` — local development server / preview of the built site;
-- `npm run cf:preview` / `npm run cf:deploy` — Cloudflare commands for Workers Builds, which holds the credentials: `cf:preview` creates a Worker Preview (`wrangler preview`) for branch/PR testing, and `cf:deploy` deploys production (`wrangler deploy`). Both use the pinned project Wrangler. See `deploy/cloudflare/README.md`. Do not run them from CI or with committed credentials, and do not use `wrangler versions upload` (Version URLs) for branch/PR testing.
+For local tests, use Node.js 22 (`.nvmrc`) and install dependencies with `npm ci`.
 
-CI (`.github/workflows/ci.yml`) runs on every pull request and on `main`. Use `export SITE_URL=https://example.test` locally. The `baseline` check runs `npm ci`, `npm run check` and `npm test`. It also runs `SITE_URL="" npm run build && SITE_URL="" npm run verify:static` unless a PR is confirmed to change only documentation. It always runs `npm run build`, `npm run verify:static`, `npm run cf:prepare`, `node deploy/cloudflare/verify-redirects.mjs`, `npm run cf:verify-capacity` and `node scripts/count-dist-files.mjs --warn-at 16000` in that order. The `e2e` check then runs `FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE=5 npm run build` and `npm run test:e2e` (desktop Chromium, iPhone-class Chromium and focused mobile WebKit projects). Run the same sequence locally before opening a PR. The `benchmark-*.yml` workflows are manual-only architecture evidence and are not part of CI.
+- `npm test -- tests/unit/ci-impact.test.ts` runs one test file. `npm test` runs all unit and integration tests. Use `npm run check` for Astro and TypeScript diagnostics.
+- `npm run test:changed` optionally runs Vitest and the selected [browser tests](README.md#browser-e2e-tests). Refresh `origin/main` first and stage new files. The comparison includes tracked edits, even unstaged ones. Untracked files, a missing or diverged base, an empty diff or uncertain scope select the full suite.
+- `npm run test:lesson-guard` exercises hostile inputs. Before initial remote lesson submission run `npm run lesson:submission -- prepare <main-SHA> --repo <candidate-checkout>` from trusted current-main tooling. Follow the publication contract for branch naming, live checks and evidence.
+- `npm run dev` starts the development server. Use `export SITE_URL=https://example.test`, `npm run build` and `npm run verify:static` for production output. `npm run dist:count` counts deployable files and `npm run preview` serves the build.
+- Workers Builds uses `npm run cf:preview` for Worker Previews and `npm run cf:deploy` for production with pinned Wrangler. Keep credentials there. Never commit them, deploy from CI or substitute Version URLs for Worker Previews. See [deployment](deploy/cloudflare/README.md).
 
-The [browser test selection](docs/OPERATIONS.md#testing) uses the trusted PR base. Only a narrow, recognised diff can reduce Playwright coverage. Main, manual runs, broad or uncertain changes and local runs without CI inputs use the full suite. Every PR still runs browser tests.
+Prefer Vitest for validation, transformations and failure handling. Use Playwright for browser behaviour such as layout, focus, gestures and script-free reading. Import `test` and `expect` from `tests/e2e/support/fixtures.ts` to fail on uncaught page errors. Prefer accessible names and visible results.
 
 `.github/workflows/lesson-guard.yml` is a separate read-only `pull_request_target` check named `lesson-guard`. It checks out and executes only the current trusted default branch, never the PR head, and fetches candidate lesson blobs only as untrusted data through read-only GitHub APIs. It receives no repository secrets. Verify applicability for every rolling lesson.
 
 `.github/workflows/branch-cleanup.yml` automatically deletes `lesson/` and `capability/` branches when their PR closes (merged or not), using the same trusted-base `pull_request_target` pattern; do not leave disposable-branch deletion as a manual step. See OPERATIONS.md.
 
-Canonical content validation is part of `npm test` and `npm run build`. Pull-request CI additionally supplies the base commit to the tests so `src/content/route-ownership.json` is proven append-only. Do not bypass `src/lib/content/loader.ts` when consuming canonical lessons.
+Canonical content validation is part of `npm test` and `npm run build`. On PRs and pushes to `main`, CI supplies the base commit to the tests so `src/content/route-ownership.json` is proven append-only. Do not bypass `src/lib/content/loader.ts` when consuming canonical lessons.

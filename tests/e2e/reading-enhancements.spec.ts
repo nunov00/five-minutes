@@ -56,7 +56,7 @@ test('native figures, plain activity choices and answer/takeaway reveals work wi
  await prediction.getByText('What do you think?',{exact:true}).click();
  await expect(prediction.locator('ul')).toBeVisible();await expect(prediction.locator('fieldset')).toBeHidden();
  await prediction.getByText('Reveal the explanation',{exact:true}).click();await expect(prediction.locator('[data-activity-reveal]')).toHaveAttribute('open','');
- for(const path of ['/adult/why-earth-has-seasons',seasons,'/adult/goodharts-law','/adult/how-heat-pumps-move-heat','/adult/how-kidneys-filter-blood','/adult/why-exponential-growth-feels-sudden']){
+ for(const path of [seasons,'/adult/goodharts-law','/adult/how-heat-pumps-move-heat','/adult/how-kidneys-filter-blood','/adult/why-exponential-growth-feels-sudden']){
   await page.goto('http://127.0.0.1:4321'+path);
   const activity=page.locator('[data-activity]');
   if(await activity.count()){

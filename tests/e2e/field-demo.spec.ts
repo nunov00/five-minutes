@@ -3,7 +3,7 @@ import { expect, test } from './support/fixtures';
 const towel = '/adult/why-a-wet-towel-looks-darker';
 const map = '/adult/why-every-flat-map-lies';
 
-test('Today keeps a keyboard path to the article alongside any experiment', async ({ page }) => {
+test('Today keeps a keyboard path to the article alongside any experiment', { tag: '@desktop-webkit' }, async ({ page }) => {
   await page.goto('/');
   const demo = page.locator('.field-demo');
   const link = page.locator('[data-today-edition] .featured-card');
@@ -22,7 +22,7 @@ test('Today keeps a keyboard path to the article alongside any experiment', asyn
   await expect(page).toHaveURL(url!);
 });
 
-test('cotton responds to the prediction and lets the reader switch the light path', async ({ page }) => {
+test('cotton responds to the prediction and lets the reader switch the light path', { tag: '@desktop-webkit' }, async ({ page }) => {
   await page.goto(towel);
   await page.locator('.field-demo:not([inert])').waitFor();
   await expect(page.getByRole('button', { name: /Tap me!/ })).toBeVisible();
@@ -48,7 +48,7 @@ test('cotton responds to the prediction and lets the reader switch the light pat
   await expect(page.locator('.lesson-sources')).toBeVisible();
 });
 
-test('move either outline, count at one scale, return and reset', async ({ page }) => {
+test('move either outline, count at one scale, return and reset', { tag: '@desktop-webkit' }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(map);
   const africa = page.locator('#africa');
@@ -79,7 +79,7 @@ test('move either outline, count at one scale, return and reset', async ({ page 
 });
 
 for (const path of ['/', towel, map]) {
-  test('bundle failure leaves a full reading path on ' + path, async ({ page }) => {
+  test('bundle failure leaves a full reading path on ' + path, { tag: '@desktop-webkit' }, async ({ page }) => {
     // A fresh page per case prevents WebKit reusing a prior failed module.
     const blocked: string[] = [];
     await page.route(/\/(cotton|atlas)\.[^/]*\.js$/, async (route) => {
@@ -101,7 +101,7 @@ for (const path of ['/', towel, map]) {
 }
 
 for (const path of ['/', towel, map]) {
-  test('late activity assets leave reading position unchanged on ' + path, async ({ page }) => {
+  test('late activity assets leave reading position unchanged on ' + path, { tag: '@desktop-webkit' }, async ({ page }) => {
     let resume!: () => void;
     const hold = new Promise<void>((resolve) => {
       resume = resolve;
@@ -193,7 +193,7 @@ test('ocean leaves the answer hidden and mobile Chromium swipes scroll or move l
   }
 });
 
-test('Greenland stays easy to grab on top of Africa at phone width', async ({ page }) => {
+test('Greenland stays easy to grab on top of Africa at phone width', { tag: '@desktop-webkit' }, async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(map);
@@ -246,7 +246,7 @@ for (const path of ['/', towel]) {
 }
 
 for (const path of ['/', towel]) {
-  test('visible feedback on every dry tap with the question already in view on ' + path, async ({page}) => {
+  test('visible feedback on every dry tap with the question already in view on ' + path, { tag: '@desktop-webkit' }, async ({page}) => {
     await page.setViewportSize({width:1280,height:720});
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto(path);
@@ -276,7 +276,7 @@ for (const path of ['/', towel]) {
   });
 }
 
-test('short landscape keeps the wet patch visible even when the answer must follow',async({page})=>{
+test('short landscape keeps the wet patch visible even when the answer must follow', { tag: '@desktop-webkit' }, async ({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   for (const [width,height] of [[667,331],[844,390],[320,480]]) {
     await page.setViewportSize({width,height});

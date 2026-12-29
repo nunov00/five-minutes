@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
+    "test:changed": "node scripts/ci-impact.mjs --local",
     "test:e2e": "playwright test && npm run test:release",
     "test:release": "npm run build && playwright test -c playwright.release.config.ts",
     "dist:count": "node scripts/count-dist-files.mjs",
