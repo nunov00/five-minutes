@@ -35,6 +35,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Done
 
+- **Test each opening like an impatient reader** — Challenge the first idea, try the phone experience and revisit weak openings within existing reviews. Check both direct answers and activities.
 - **Design the discovery before drafting** — Compare first-screen choices before drafting and check the explanation with the activity skipped. Verify in the existing queue and lesson reviews.
 - **Make the towel and map lessons interactive** — Optional predictions, water drawing and light paths, movable land and a common area scale. Exercise both activities, reset and static fallback in field-demo and home browser tests.
 - **Bring the field notebook to reading and discovery** — Compact masthead, local type and framed cover across the existing shell. Check home artwork, keyboard navigation and mobile layout in the browser suite.
