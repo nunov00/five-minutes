@@ -24,15 +24,18 @@ Author and reviewer form their own initial topic judgements, giving brief reason
 
 ### Design the discovery
 
-For selections first reserved after this guidance merges, use the existing independent sketches to try the opening **before writing the article**. Each person imagines one phone screen for each leading idea. What will the reader expect? What can they do or notice within thirty seconds? What changes, what stays fixed and what explains the difference? Give a reason someone might want to show a friend. A simpler treatment can win. Use a drag when moving the object reveals the relationship. Use one switch to compare two views with the same reference, or reader-paced steps when order matters. If a single picture already explains it, keep the picture.
+Apply this exercise to selections first reserved after this guidance merges and only to articles that have not already been started. A parked or previously drafted article retains its existing obligations. In the independent sketches, imagine one phone screen for each leading idea **before writing the article**. What will the reader expect? What can they do or notice within thirty seconds? What explains the difference, or changes how they understand a clue? What might they show a friend? A proposer can reuse a complete pitch as their own sketch. The other person still sketches independently. Compare all leading candidates as usual.
+
+Use supported tools. Readers can change one bar against a reference or step through a sequence at their own pace. Dragging an object or switching between two pictures requires a separate product proposal. The [map and towel](implementation/figure-toolkit.md#first-screen-experiments) are custom examples.
 
 After both sets of ideas are on record and the merged queue fixes the choice, Codex picks the strongest approach, combines useful insights or explains why a direct opening works better. Write the copy independently. Try the crucial moment first. If the reader could tap through without understanding what changed, simplify it before drafting.
 
-- **Predict.** Put the choice beside the thing the reader is judging. If the headline says a wet patch is darker, asking which patch looks darker gives the reader nothing to work out. Ask which sends back more light. Let the reader make the patch and see where the light goes.
+- **Predict.** A prose question can accompany a still. The optional text prediction panel comes before the article. If the headline says a wet patch is darker, asking which patch looks darker gives the reader nothing to work out. Ask which sends back more light. Let the reader make the patch and see where the light goes.
 - **Change one thing.** Keep the reference still. Moving Greenland south makes the change in apparent size visible. Show what moving it back does. Explain why the map changes while the land stays the same.
+- **Reinterpret a clue.** In a story, a detail that seems wrong can become the key to the explanation. Keep the facts in view and let the reader see what they missed.
 - **Look closer.** Connect the visible effect to one hidden step. Follow one light path across the dry and wet views. Tell readers what to look for before explaining it. An example like wet jeans tests whether the explanation travels.
 
-Use the least complicated supported treatment. A pair of labelled stills, a clue that changes a story, a prediction with an answer in the text or an [existing guided figure](implementation/figure-toolkit.md) can do the job. The [two custom activities](implementation/figure-toolkit.md#first-screen-experiments) demonstrate possibilities. They do not authorise new executable lesson content. When a missing control would materially improve another lesson, describe the reader action, result and limitation of current tools in a separate product proposal. Continue with a complete supported treatment. Only product review can add a capability.
+A direct answer, two labelled stills or an [existing guided figure](implementation/figure-toolkit.md) may be enough. For a missing capability, record a `VISUAL GAP` on the lesson PR with the action, result and limitation. The lead decides whether to raise a separate product proposal. Continue with a complete supported explanation. Never add executable content or product backlog edits to a lesson PR.
 
 ## Teach quickly, then go deeper
 
