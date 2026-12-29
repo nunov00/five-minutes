@@ -74,18 +74,27 @@ test('move either outline, count at one scale, return and reset', async ({ page 
   );
 });
 
-test('a failed activity bundle keeps the linked cover and complete reading paths', async ({ page }) => {
-  const bundle = /\/(cotton|atlas)\.[^/]*\.js$/;
-  await page.route(bundle, (route) => route.abort());
-  for (const path of ['/', towel, map]) {
-    const failed =
-      path === '/' ? null : page.waitForEvent('requestfailed', (req) => bundle.test(req.url()));
+for (const path of ['/', towel, map]) {
+  test('bundle failure leaves a full reading path on ' + path, async ({ page }) => {
+    // A fresh page per case prevents WebKit reusing a prior failed module.
+    const blocked: string[] = [];
+    await page.route(/\/(cotton|atlas)\.[^/]*\.js$/, async (route) => {
+      blocked.push(route.request().url());
+      await route.abort();
+    });
     await page.goto(path);
-    if (failed) await failed;
-    await expect(page.locator('.field-demo')).toBeHidden();
-    await expect(page.locator(path === '/' ? '.featured-card' : '.lesson-sources')).toBeVisible();
-  }
-});
+    if (
+      path !== '/' ||
+      [towel, map].includes((await page.locator('.featured-card').getAttribute('href'))!)
+    ) {
+      await expect.poll(() => blocked.length).toBeGreaterThan(0);
+      await expect(page.locator('.field-demo')).toBeHidden();
+    }
+    await expect(
+      page.locator(path === '/' ? '.featured-card .print-frame' : '.lesson-sources'),
+    ).toBeVisible();
+  });
+}
 
 for (const path of ['/', towel, map]) {
   test('late activity assets leave reading position unchanged on ' + path, async ({ page }) => {
@@ -113,7 +122,15 @@ for (const path of ['/', towel, map]) {
       await expect(demo).toHaveAttribute('inert', '');
       await expect.poll(() => blocked.some((x) => x.endsWith('.js'))).toBe(true);
       if (await demo.locator('#cloth').count()) expect(blocked.some((x) => x.endsWith('.webp'))).toBe(true);
-      await page.evaluate(() => document.fonts.ready);
+      // WebKit defers fonts.ready until the deliberately stalled image completes.
+      await page.evaluate(async () => {
+        await Promise.all(
+          ['400 16px "DM Sans"', '700 16px "DM Sans"', '700 28px Fraunces', '700 20px Caveat'].map((face) =>
+            document.fonts.load(face),
+          ),
+        );
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
       const target = page.locator(path === '/' ? '.featured-card-cue' : '.lesson-body').first();
       const before = (await target.boundingBox())!;
       resume();
