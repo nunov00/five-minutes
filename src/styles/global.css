@@ -743,6 +743,10 @@ body {
 .site-header .container { min-height:4.5rem; max-width:70rem; gap:1rem }
 .brand { gap:.38rem; font:700 1.65rem/1.1 Fraunces,var(--font-serif);color:var(--color-accent);letter-spacing:-.05em }
 .brand img { transform:rotate(-8deg) }
+html[data-appearance=dark] .brand img { filter:brightness(1.55) }
+@media(prefers-color-scheme:dark){
+  html:not([data-appearance=light]) .brand img { filter:brightness(1.55) }
+}
 .site-nav a { font-weight:700 }
 .site-nav a[aria-current=page] { color:var(--color-accent) }
 .site-main { padding-top:1rem }
@@ -754,7 +758,7 @@ body {
 }
 .earlier-meta, .today-eyebrow { font-size:.9rem; color:var(--color-muted) }
 .earlier-section, .lesson-card, .personal-list li { border-block-start-style:dashed }
-.section-label, .featured-topic {
+.featured-topic {
   font:700 1.6rem/1.15 Caveat,var(--font-sans);
   letter-spacing:normal;
   color:var(--color-accent);
@@ -779,9 +783,11 @@ html[data-today] .site-main > section > section { max-width:var(--measure); marg
 .print-frame {
   min-width:0;
   position:relative;
-  margin:0 1.5%;
+  margin:0 auto;
+  width:fit-content;
+  max-width:97%;
   padding:clamp(.52rem,1vw,.8rem);
-  background:var(--color-surface);
+  background:#fff;
   box-shadow:0 2px 3px #1923311c,1px 12px 23px -6px #30241844;
   transform:rotate(-2.5deg);
 }
@@ -791,7 +797,7 @@ html[data-today] .site-main > section > section { max-width:var(--measure); marg
   background:repeating-linear-gradient(90deg,#fff1c645 0 2px,#ffefa31a 2px 4px),#fbd450db;
   clip-path:polygon(1% 0,100% 1%,98% 22%,100% 42%,98% 66%,100% 91%,98% 100%,1% 98%,2% 71%,0 55%,2% 32%,0 25%);
 }
-.print-frame .featured-art { max-height:min(62vh,32rem);margin:0;border-radius:0 }
+.print-frame .featured-art { width:auto;max-width:100%;max-height:min(62vh,32rem);margin:0;border-radius:0 }
 .cover-copy { min-width:0 }
 .featured-card h1 { font-size:clamp(2rem,8.7vw,3rem);margin-bottom:1rem }
 .featured-hook { line-height:1.42;max-width:32rem;margin:0 0 1.25rem }

@@ -19,6 +19,7 @@ test.describe('home / app shell', () => {
     expect(bounds.y).toBeGreaterThanOrEqual((await page.getByRole("banner").boundingBox())!.height);
     await expect(card.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(card).toHaveAccessibleName(await card.locator('h1').innerText());
+    await expect(card).toHaveAccessibleDescription(await card.locator('#cover-dates').innerText());
     await expect(card.locator('.featured-card-cue')).toHaveText('Read →');
     await expect(page.getByRole('heading', { level: 2, name: 'Earlier' })).toBeVisible();
     const path = await card.getAttribute('href');
