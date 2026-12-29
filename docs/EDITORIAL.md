@@ -56,7 +56,7 @@ A reader with intermediate English should be able to follow the lesson in one ca
 
 ### Cold-reader test
 
-Before either lesson-quality rating, give a fresh helper, where available, the title and description with the cover, opening, quick answer and core. Include figures, captions and alt text in reading order. Use the rendered revision or its screenshots. If images cannot be shown, use the text with captions and alt text in place and record the limitation. This fallback does not replace visual inspection. Exclude sources, author notes, PR history, reviews and scores.
+Before either lesson-quality rating, give a fresh helper, where available, the title and description with the cover, opening, quick answer and core. Before the read, both assessors must check that the reader receives every figure, caption and alt text in reading order. Supply alt text separately alongside screenshots and check that controls obscure no text. If anything was omitted, repeat with a fresh reader and the complete material before rating. Use the rendered revision or its screenshots. If images cannot be shown, use the text with captions and alt text in place and record the limitation. This fallback does not replace visual inspection. Exclude sources, author notes, PR history, reviews and scores.
 
 Ask a curious adult with no specialist knowledge to read once, retell the idea and mechanism in three plain sentences and list every sentence read twice and every unfamiliar word. Quote the retelling and both lists, including empty results. Identify the reader. Without a fresh helper, label the author's attempt **self-edit cold read** and a returning reviewer's attempt **repeat read**. This evidence belongs inside the review and grants no approval.
 

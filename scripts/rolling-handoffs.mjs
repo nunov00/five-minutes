@@ -46,6 +46,8 @@ function checkPairs(input, releasing) {
   if (last?.head !== head || last?.stage !== stage || last?.prNumber !== prNumber)
     fail('Final reservation must match the current stage, PR and head.');
 
+  // Preserve daily limits only for selections predating the shared policy.
+  const legacy = selection < DISCUSSION_LIMITS_FROM;
   const days = new Map(), heads = new Map(), ids = new Set();
   let prior = 0, lastQueue, previousHeadAt = 0;
   for (const [i, pair] of pairs.entries()) {
@@ -67,15 +69,18 @@ function checkPairs(input, releasing) {
     } else if (pair.stage !== 'lesson' || pair.prNumber !== prNumber || pair.prNumber === pairs[0].prNumber) {
       fail('Require one lesson PR distinct from the queue.');
     }
-    if (i && pair.head !== pairs[i-1].head) previousHeadAt = prior;
+    if (i && (!legacy || pair.head !== pairs[i-1].head)) previousHeadAt = prior;
     prior = at;
     const day = weeklyCycle(pair.reservedAt).day;
-    const key = pair.stage + day;
-    const count = (days.get(key) ?? 0) + 1;
-    if (count > (pair.stage === 'queue' ? 1 : 3)) fail('Zurich daily review allowance exceeded.');
-    days.set(key, count);
-    if (heads.has(pair.head) && (heads.get(pair.head) === day || !text(pair.reason) || pair.stage !== pairs[i-1].stage
-      || pair.head !== pairs[i-1].head)) fail('Replacements need the unchanged head, a later day and a reason.');
+    if (legacy) {
+      const key = pair.stage + day;
+      const count = (days.get(key) ?? 0) + 1;
+      if (count > (pair.stage === 'queue' ? 1 : 3)) fail('Zurich daily review allowance exceeded.');
+      days.set(key, count);
+      if (heads.get(pair.head) === day) fail('Legacy replacements require a later day.');
+    }
+    if (heads.has(pair.head) && (!text(pair.reason) || pair.stage !== pairs[i-1].stage
+      || pair.head !== pairs[i-1].head)) fail('Replacements need the immediately preceding head, stage and a reason.');
     heads.set(pair.head, day);
     if (pair.round > justifyAfter && (!text(pair.issue) || !text(pair.test))) fail('Record the remaining issue and test before each authorisation.');
   }
