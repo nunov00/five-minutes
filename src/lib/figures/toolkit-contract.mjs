@@ -15,7 +15,7 @@ export const FIGURE_SYMBOLS = Object.freeze({
   cable: 'M24 8h16v14H24ZM28 8V3M36 8V3M32 22v10c0 12-20 8-20 18 0 8 10 10 20 10h18',
   device: 'M14 14h36v26H14ZM6 46h52l-4 6H10Z',
 });
-export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain']);
+export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain', 'scale-compare', 'number-model', 'observation']);
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
   && [Object.prototype, null].includes(Object.getPrototypeOf(v));
 const only = (v, names) => Object.keys(v).every(key => names.includes(key));
@@ -32,6 +32,31 @@ const unique = labels => new Set(labels.map(s => s.trim().toLowerCase().replace(
  */
 export function validateToolkitData(type, data) {
   if (!object(data)) return ['Expected a structured toolkit data mapping.'];
+  if (type === 'observation') {
+    const {prompt,steps,result,why} = data;
+    return only(data,['prompt','steps','result','why']) && plain(prompt,120)
+      && Array.isArray(steps) && steps.length >= 1 && steps.length <= 4
+      && steps.every(step=>plain(step,140)) && unique(steps) && plain(result,180) && plain(why,240)
+      ? [] : ['Supply a prompt, 1–4 short steps, an expected observation and an explanation.'];
+  }
+  if (type === 'number-model') {
+    const {rule,input,output,stops} = data;
+    return only(data,['rule','input','output','stops']) && ['doubling','square'].includes(rule)
+      && plain(input,30) && plain(output,30) && unique([input,output])
+      && Array.isArray(stops) && stops.length >= 2 && stops.length <= 6
+      && stops.every((s,i) => object(s) && only(s,['value','note']) && plain(s.note,160)
+        && Number.isInteger(s.value) && (rule==='square' ? s.value>=1 && s.value<=32 : s.value>=0 && s.value<=10)
+        && (!i || s.value>stops[i-1].value)) ? [] : ['Use a known rule, distinct labels and 2–6 increasing, annotated integer inputs.'];
+  }
+  if (type === 'scale-compare') {
+    const {fixed, moving} = data;
+    const measure = v => object(v) && only(v, ['label', 'value']) && plain(v.label, 26)
+      && Number.isFinite(v.value) && v.value >= 0.001 && v.value <= 1_000_000;
+    return only(data, ['shape','fixed','moving','unit']) && ['disc','square'].includes(data.shape)
+      && plain(data.unit, 12) && measure(fixed) && measure(moving) && unique([fixed.label,moving.label])
+      && Math.max(fixed.value,moving.value) <= 4 * Math.min(fixed.value,moving.value)
+      ? [] : ['Use two distinct labelled lengths within a factor of four and the same unit.'];
+  }
   if (type === 'orbital-motion') {
     return only(data, ['style']) && data.style === 'shared-free-fall' ? [] : ['Unknown orbital-motion style or fields.'];
   }
@@ -84,4 +109,12 @@ export function validateToolkitData(type, data) {
     return [];
   }
   return ['Unknown toolkit type.'];
+}
+
+// Optional, one plain-language response per prediction in the same order.
+export function validResponses(activity) {
+  if (!Object.hasOwn(activity, 'responses')) return true;
+  const {options, responses} = activity;
+  return Array.isArray(options) && Array.isArray(responses) && responses.length === options.length
+    && responses.every(note => plain(note, 180)) && unique(responses);
 }

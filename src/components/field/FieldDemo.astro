@@ -29,11 +29,11 @@ const map = slug === 'why-every-flat-map-lies';
 <div class="art">
 <figure>
 <div class="scene">
-<button class="cloth" id="cloth" aria-label="Tap me! Let a drop of clear water fall onto the blue towel">
+<button class="cloth" id="cloth" aria-label="Tap me! Make a prediction before the drop lands">
 <img class="cotton" src="/field-cotton.webp" width="1250" height="1250" alt="A dry blue cotton towel on a yellow table.">
 <canvas id="stain" width="950" height="760" aria-hidden="true"></canvas>
 <canvas id="trail" width="950" height="760" aria-hidden="true"></canvas>
-<span class="point">Tap me!<svg viewBox="0 0 88 60"><path d="M5 5c5 38 50 38 43 16-4-14-28-1-16 16 9 13 31 14 49 4m-15-6 15 6-9 13" stroke-width="3"/></svg></span>
+<span class="point"><span>Tap me!</span><svg viewBox="0 0 88 60"><path d="M5 5c5 38 50 38 43 16-4-14-28-1-16 16 9 13 31 14 49 4m-15-6 15 6-9 13" stroke-width="3"/></svg></span>
 <span class="float">
 <svg class="drop" viewBox="0 0 116 139" aria-hidden="true">
 <defs>
@@ -67,13 +67,14 @@ const map = slug === 'why-every-flat-map-lies';
 <div class="subject"><svg><use href="#atom"/></svg>Physics</div>
 <div class="storyBody" aria-live="polite" aria-atomic="true">
 <div data-mode="ask">
-<h2>When the drop lands, how much light <em>comes back?<svg viewBox="0 0 104 11"><use href="#up"/></svg></em></h2>
+<h2 tabindex="-1" id="waterQuestion">When the drop lands, how much light <em>comes back?<svg viewBox="0 0 104 11"><use href="#up"/></svg></em></h2>
 <div class="guess">Make a guess</div>
 <div class="answers">
 <button data-water="light"><span class="sample"></span>More</button>
 <button data-water="same"><span class="sample"></span>The same</button>
 <button data-water="dark"><span class="sample"></span>Less</button>
 </div>
+<button class="skip-guess" data-water="see">Skip the guess and drop the water</button>
 </div>
 <div data-mode="react" hidden>
 <h2>Less comes <em>back.<svg viewBox="0 0 104 11"><use href="#up"/></svg></em></h2>

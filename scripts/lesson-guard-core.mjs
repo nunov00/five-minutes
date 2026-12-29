@@ -6,7 +6,7 @@ import { BACKLOG_PATH, parseBacklog, verifyBacklogCompletion } from './editorial
 import { parseDocument } from 'yaml';
 import { rollingCycle, weeklyCycle, weeklyLessonBranch, weeklyRemainingPipeline } from './weekly-cycle.mjs';
 import { usesHandoffs } from './rolling-handoffs.mjs';
-import { TOOLKIT_TYPES, validateToolkitData } from '../src/lib/figures/toolkit-contract.mjs';
+import { TOOLKIT_TYPES, validateToolkitData, validResponses } from '../src/lib/figures/toolkit-contract.mjs';
 import { LOCAL_RASTER_PATH, RASTER_LIMITS, validateRasterBytes } from '../src/lib/figures/raster.mjs';
 import { validateImageRights } from '../src/lib/figures/image-rights.mjs';
 
@@ -165,8 +165,8 @@ function parseFrontmatter(source, label, allowedKeys) {
   for(const {figure} of lessonVisuals(value))validateAutomatedFigure(figure,label);
   if (Object.hasOwn(value, 'activity')) {
     const a=value.activity;
-    if(!isPlainObject(a)||!hasOnlyKeys(a,['prompt','options','answer','explanation'])
-      ||!isPlainText(a.prompt,140)||!isPlainText(a.explanation,400)
+    if(!isPlainObject(a)||!hasOnlyKeys(a,['prompt','options','answer','explanation','responses'])
+      ||!validResponses(a)||!isPlainText(a.prompt,140)||!isPlainText(a.explanation,400)
       ||!Array.isArray(a.options)||a.options.length<2||a.options.length>4||!a.options.every(o=>isPlainText(o,80))
       ||new Set(a.options.map(normalise)).size!==a.options.length
       ||!Number.isInteger(a.answer)||a.answer<0||a.answer>=a.options.length
