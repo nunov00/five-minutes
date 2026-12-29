@@ -60,22 +60,14 @@ export function mount(root) {
     }
     frame = animate ? requestAnimationFrame(drawStains) : 0;
   }
-  function wet(guess = false, x = width * 0.5, y = height * 0.69) {
-    if (phase === 'falling') return;
-    if (phase === 'react') {
-      spot(x, y);
-      return;
-    }
+  function wet(guess) {
+    if (phase !== 'ask') return;
     phase = 'falling';
     cloth.classList.add('falling');
-    if (!guess) {
-      cloth.querySelector('.float').style.left = (x / width) * 100 + '%';
-      cloth.querySelector('.bull').style.left = (x / width) * 100 + '%';
-    }
     dropTimer = setTimeout(
       () => {
         phase = 'react';
-        spot(x, y);
+        spot(width * 0.5, height * 0.69);
         firstSpot = blots[0];
         cloth.className = 'cloth splash';
         cloth.setAttribute('aria-label', 'Draw on the cotton with water. Tap the sparkle to look inside.');
@@ -87,8 +79,9 @@ export function mount(root) {
             'That tiny glint does look brighter. But away from the glint, the wet cotton is darker. What happened to the light?',
           same: 'The dye stays the same. But less light comes back to your eyes. That’s why the patch looks darker.',
           see: 'Same blue dye. Same light falling on it. Less comes back to your eyes. Where did the rest go?',
-        }[guess || 'see'];
+        }[guess];
         mode('towel', 'react');
+        $('#towel [data-mode=react]').scrollIntoView({ block: 'nearest', behavior: 'instant' });
         moveGlint(0);
       },
       reduce() ? 0 : 428,
@@ -167,23 +160,19 @@ export function mount(root) {
       suppress = false;
       return;
     }
-    if (phase === 'react' && (!e.detail || e.target.closest('.glint'))) {
+    if (phase === 'ask') {
+      $('#waterQuestion').focus({ preventScroll: true });
+      $('#towel [data-mode=ask]').scrollIntoView({ block: 'center', behavior: 'instant' });
+      return;
+    }
+    if (phase !== 'react') return;
+    if (!e.detail || e.target.closest('.glint')) {
       inside();
       return;
     }
-    if (!e.detail || e.target.closest('.float')) {
-      wet('see');
-      return;
-    }
-    const [px, py] = onCloth(e),
-      x = clamp(px / width, 0.075, 0.925),
-      y = clamp(py / height, 0, 0.96);
-    if (phase === 'react' && py < 321 - 0.174 * px) return;
-    if (phase === 'ask' && y < 0.54) {
-      wet('see');
-      return;
-    }
-    wet(false, x * width, y * height);
+    const [px, py] = onCloth(e);
+    if (py >= 321 - 0.174 * px)
+      spot(clamp(px / width, 0.075, 0.925) * width, clamp(py / height, 0, 0.96) * height);
   });
   predict('water', wet);
   function showRays(dry) {
@@ -281,10 +270,8 @@ export function mount(root) {
     cloth.hidden = false;
     $('#cottonDetail').hidden = true;
     $('#towel .tiny').hidden = true;
-    $('.float').style.left = '';
-    $('.bull').style.left = '';
     $('#clothCaption').textContent = 'Clear water + blue cotton';
-    cloth.setAttribute('aria-label', 'Tap me! Let a drop of clear water fall onto the blue towel');
+    cloth.setAttribute('aria-label', 'Tap me! Make a prediction before the drop lands');
     mode('towel', 'ask');
     moveToTop();
   });

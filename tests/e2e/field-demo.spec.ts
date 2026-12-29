@@ -40,6 +40,10 @@ test('cotton responds to the prediction and lets the reader switch the light pat
   await page.locator('[data-restart]').click();
   await expect(page.locator('[data-water=dark]')).toBeVisible();
   await page.locator('#cloth').click();
+  await expect(page.locator('#waterQuestion')).toBeFocused();
+  await expect(page.locator('#cloth')).not.toHaveClass(/falling|splash/);
+  await expect(page.locator('[data-water=dark]')).toBeInViewport();
+  await page.locator('[data-water=see]').click();
   await expect(page.locator('#prediction')).toContainText('Same blue');
   await expect(page.locator('.lesson-sources')).toBeVisible();
 });
@@ -209,3 +213,27 @@ test('Greenland stays easy to grab on top of Africa at phone width', async ({ pa
   await expect(page.locator('.mapInfo')).toHaveText(/^Greenland · [4-7][0-9]°N$/);
   await expect(africa).toHaveAttribute('d', outline!);
 });
+
+for (const path of ['/', towel]) {
+  test('the first towel tap offers the prediction before any reveal on ' + path, async ({page}) => {
+    await page.setViewportSize({width:390,height:664});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(path);
+    if (path === '/' && !(await page.locator('#cloth').count())) {
+      expect(await page.locator('.featured-card').getAttribute('href')).not.toBe(towel);
+      return;
+    }
+    await page.locator('.field-demo:not([inert])').waitFor();
+    const drop=page.locator('#cloth');
+    if (await page.evaluate(()=>navigator.maxTouchPoints>0)) await drop.tap();
+    else await drop.press('Enter');
+    await expect(page.locator('#waterQuestion')).toBeFocused();
+    await expect(page.locator('#prediction')).toBeHidden();
+    await expect(drop).not.toHaveClass(/falling|splash/);
+    for(const choice of ['light','same','dark','see'])
+      await expect(page.locator('[data-water='+choice+']')).toBeInViewport({ratio:0.98});
+    await page.locator('[data-water=dark]').click();
+    await expect(page.locator('#prediction')).toContainText('You called it');
+    await expect(drop).toHaveClass(/splash/);
+  });
+}
