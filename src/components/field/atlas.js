@@ -183,8 +183,14 @@ export function mount(root) {
   }
   chart.addEventListener('pointerdown', (e) => {
     if (drag || e.button !== 0) return;
-    const key = e.target.id;
+    let key = e.target.id;
     if (!pieces.includes(key)) return;
+    // A shrunken outline may sit over the other one. Give the last move
+    // a 44 CSS pixel target on land without ever intercepting open water.
+    if (settled && key !== selected) {
+      const centre = new DOMPoint(...merc(coord)).matrixTransform(chart.getScreenCTM());
+      if (Math.hypot(e.clientX - centre.x, e.clientY - centre.y) <= 22) key = selected;
+    }
     e.preventDefault();
     chart.setPointerCapture(e.pointerId);
     const p = pointer(e);

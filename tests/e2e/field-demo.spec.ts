@@ -188,3 +188,24 @@ test('ocean leaves the answer hidden and mobile Chromium swipes scroll or move l
     }
   }
 });
+
+test('Greenland stays easy to grab on top of Africa at phone width', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(map);
+  await page.locator('[data-land="14"]').click();
+  await expect(page.locator('.mapInfo')).toHaveText('Greenland · 3°N');
+  const africa = page.locator('#africa');
+  const outline = await africa.getAttribute('d');
+  const chart = page.locator('#chart');
+  await chart.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const spot = await page.locator('#greenland').boundingBox();
+  const x = spot!.x + spot!.width / 2 + 12,
+    y = spot!.y + spot!.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y - 85, { steps: 6 });
+  await page.mouse.up();
+  await expect(page.locator('.mapInfo')).toHaveText(/^Greenland · [4-7][0-9]°N$/);
+  await expect(africa).toHaveAttribute('d', outline!);
+});

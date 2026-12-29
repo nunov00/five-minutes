@@ -188,4 +188,12 @@ h2:focus{outline:none}
 }
 
 .field-demo[inert] button{cursor:progress}
+.field-demo[inert] .answers {opacity:.62}
 .field-demo[inert] .point{visibility:hidden}
+
+@container (max-width: 21rem) {
+  .field-demo .primary {padding-inline:.45rem;max-width:100%;font-size:min(1.07rem,7.4cqw)}
+  .field-demo .primary svg {display:none}
+  .field-demo .subject {font-size:min(.8rem,6.2cqw)}
+  .field-demo .story [data-mode] h2, .field-demo #map .story [data-mode] h2 {font-size:min(2.15rem,12cqw)}
+}
