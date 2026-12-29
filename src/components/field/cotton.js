@@ -61,10 +61,15 @@ export function mount(root) {
     frame = animate ? requestAnimationFrame(drawStains) : 0;
   }
   // Keep as much cotton as possible above the controls, clear of the phone navigation.
-  const frameTowel = () => $('#towel').scrollIntoView({ block: 'end', behavior: 'instant' });
+  function frameTowel(landing) {
+    $('#towel').scrollIntoView({ block: 'end', behavior: 'instant' });
+    // On short landscape screens let the explanation follow the patch.
+    if (landing && landing.getBoundingClientRect().top < 24)
+      landing.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
   function wet(guess) {
     if (phase !== 'ask') return;
-    frameTowel();
+    frameTowel($('.bull'));
     phase = 'falling';
     cloth.classList.add('falling');
     dropTimer = setTimeout(
@@ -84,8 +89,8 @@ export function mount(root) {
           see: 'Same blue dye. Same light falling on it. Less comes back to your eyes. Where did the rest go?',
         }[guess];
         mode('towel', 'react');
-        frameTowel();
         moveGlint(0);
+        frameTowel($('.glint'));
       },
       reduce() ? 0 : 428,
     );
@@ -164,6 +169,10 @@ export function mount(root) {
       return;
     }
     if (phase === 'ask') {
+      const cue = $('#towel .guess');
+      cue.textContent = cue.textContent === 'Pick one or skip below' ? 'More, the same or less?' : 'Pick one or skip below';
+      $('#towel .point span').textContent = 'Guess!';
+      cloth.setAttribute('aria-label', 'Show the question and choices');
       $('#waterQuestion').focus({ preventScroll: true });
       frameTowel();
       return;
@@ -270,6 +279,8 @@ export function mount(root) {
     finger = null;
     suppress = false;
     cloth.className = 'cloth';
+    $('#towel .point span').textContent = 'Tap me!';
+    $('#towel .guess').textContent = 'Make a guess';
     cloth.hidden = false;
     $('#cottonDetail').hidden = true;
     $('#towel .tiny').hidden = true;

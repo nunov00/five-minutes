@@ -8,12 +8,12 @@ const size = (value: number) => 42 * value / Math.max(fixed.value, moving.value)
 <div class="scale-study" data-scale-study>
   <p class="dimension">{shape === 'disc' ? 'Diameter' : 'Side length'} · {unit}</p>
   <div class="keys">
-    <div>{fixed.label} <strong>{fixed.value} {unit}</strong></div>
-    <div>{moving.label} <strong>{moving.value} {unit}</strong></div>
+    <div><i aria-hidden="true"></i>{fixed.label} <strong>{fixed.value} {unit}</strong></div>
+    <div><i aria-hidden="true"></i>{moving.label} <strong>{moving.value} {unit}</strong></div>
   </div>
   <div class:list={['board',shape]}>
     <div class="fixed" style={{width:size(fixed.value)}}></div>
-    <div class="moving" style={{width:size(moving.value)}} data-piece>
+    <div class="moving" style={{width:size(moving.value)}} data-piece data-name={moving.label}>
       <span aria-hidden="true">↔</span>
     </div>
   </div>
@@ -37,7 +37,7 @@ const size = (value: number) => 42 * value / Math.max(fixed.value, moving.value)
         position === 100 ? 'Side by side' : position + '% of the way to the right');
     }
     piece.setAttribute('role','slider');
-    piece.setAttribute('aria-label','Position of the striped shape');
+    piece.setAttribute('aria-label',`Position of ${piece.dataset.name} (striped)`);
     piece.tabIndex = 0;
     place(100);
     let drag: {id:number; x:number; start:number} | undefined;
@@ -70,11 +70,13 @@ const size = (value: number) => 42 * value / Math.max(fixed.value, moving.value)
   .board { position:relative; aspect-ratio:2/1; margin:.8rem auto; max-width:31rem; background:radial-gradient(var(--color-border) 1px,transparent 1px) center/13px 13px; border-radius:.6rem }
   .fixed,.moving { position:absolute; top:50%; left:25%; transform:translate(-50%,-50%); aspect-ratio:1; background:var(--color-accent); box-sizing:border-box }
   .disc>div { border-radius:50% }
-  .moving { left:75%; border:2px dashed #9b3a00; background:repeating-linear-gradient(45deg,#ffc43dc9 0 5px,#ffcd361c 5px 10px); display:grid; place-items:center }
+  .keys i { display:inline-block; width:1em; height:1em; margin-right:.35em; vertical-align:-.12em; background:var(--color-accent) }
+  .moving { left:75%; display:grid; place-items:center }
+  .moving,.keys div:last-child i { border:2px dashed #9b3a00; background:repeating-linear-gradient(45deg,#ffc43dc9 0 5px,#ffcd361c 5px 10px) }
   .moving span { display:none }
   .moving[role] { cursor:grab; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none }
   .moving[role] span { display:grid; place-items:center; position:absolute; width:44px; height:44px; font:700 20px/1 var(--font-sans); color:#182139; background:radial-gradient(circle,#ffe38e 0 33%,transparent 35%) }
   .moving:focus-visible { outline:3px solid var(--color-focus); outline-offset:4px }
   .actions button { min-width:0; padding-inline:.3rem; white-space:normal; min-height:44px }
-  @media (forced-colors:active) { .fixed {border:3px solid CanvasText} .moving {background:transparent} }
+  @media (forced-colors:active) { .fixed,.keys div:first-child i {border:3px solid CanvasText} .moving,.keys div:last-child i {background:transparent} }
 </style>

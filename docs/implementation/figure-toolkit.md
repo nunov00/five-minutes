@@ -115,7 +115,7 @@ The three figures below fit the existing explanation or evidence positions. Give
 ```yaml
 type: scale-compare
 alt: Two round pizzas with diameters of 30 and 20 centimetres at the same scale.
-caption: How many small pizzas would give you as much pizza as one large one?
+caption: The diameter grows by a factor of 1.5. The area grows by 1.5 × 1.5, or 2.25.
 afterParagraph: 1
 data:
   shape: disc
@@ -144,7 +144,7 @@ data:
 
 Use `doubling` for two raised to a power from 0 to 10 or `square` for a side length from 1 to 32 multiplied by itself. Supply two distinct labels up to 30 characters each and 2–6 increasing integer inputs with notes up to 160. There is no formula field.
 
-**Reply to a guess.** Add one distinct plain-text response per option in the same order, up to 180 characters each. Address the intuition behind each guess. Keep the shared explanation complete. The answer index starts at zero. Opening the explanation before choosing or without scripts shows every reply. Choices are temporary.
+**Reply to a guess.** Add one distinct plain-text response per option in the same order, up to 180 characters each. Address the intuition behind each guess. Describe the idea without assuming the reader chose it. Keep the shared explanation complete. The answer index starts at zero. Opening the explanation before choosing or without scripts shows every reply. Choices are temporary.
 
 ```yaml
 activity:
@@ -154,7 +154,7 @@ activity:
   responses:
     - A streak can be unusual without making tails due.
     - The coin has no memory to help the streak continue.
-    - You treated this toss as a fresh start. That is what independence means.
+    - Treating this toss as a fresh start is what independence means.
   explanation: Each side still has a one in two chance. The earlier tosses cannot change the sixth.
 ```
 

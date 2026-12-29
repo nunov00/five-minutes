@@ -221,13 +221,14 @@ for (const path of ['/', towel]) {
     await page.goto(path);
     if (path === '/' && !(await page.locator('#cloth').count())) {
       expect(await page.locator('.featured-card').getAttribute('href')).not.toBe(towel);
-      return;
+      test.skip(true, 'Home features a different lesson today.');
     }
     await page.locator('.field-demo:not([inert])').waitFor();
     const drop=page.locator('#cloth');
     if (await page.evaluate(()=>navigator.maxTouchPoints>0)) await drop.tap();
     else await drop.press('Enter');
     await expect(page.locator('#waterQuestion')).toBeFocused();
+    await expect(page.locator('#towel .guess')).toHaveText('Pick one or skip below');
     await expect(page.locator('#prediction')).toBeHidden();
     await expect(drop).not.toHaveClass(/falling|splash/);
     await expect(drop).toBeInViewport({ratio:0.5});
@@ -243,3 +244,47 @@ for (const path of ['/', towel]) {
     expect(inside!.y + inside!.height).toBeLessThanOrEqual(navigation!.y);
   });
 }
+
+for (const path of ['/', towel]) {
+  test('visible feedback on every dry tap with the question already in view on ' + path, async ({page}) => {
+    await page.setViewportSize({width:1280,height:720});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(path);
+    test.skip(path==='/' && !(await page.locator('#cloth').count()), 'Home features a different lesson today.');
+    await page.locator('.field-demo:not([inert])').waitFor();
+    const drop=page.locator('#cloth');
+    const cue=page.locator('#towel .guess');
+    await page.locator('#towel').scrollIntoViewIfNeeded();
+    await expect(page.locator('#waterQuestion')).toBeInViewport();
+    for (const text of ['Pick one or skip below','More, the same or less?']) {
+      await drop.click();
+      await expect(drop.locator('.point')).toHaveText('Guess!');
+      await expect(cue).toHaveText(text);
+      await expect(cue).toBeInViewport();
+      await expect(page.locator('[data-water=light]')).toHaveCSS('background-color','rgb(255, 242, 178)');
+      await expect(drop).not.toHaveClass(/splash|falling/);
+    }
+    await drop.press('Enter');
+    await expect(cue).toHaveText('Pick one or skip below');
+    await page.locator('[data-water=see]').click();
+    await expect(page.locator('#prediction')).toContainText('Same blue');
+    await page.locator('#towel [data-restart]').click();
+    await expect(drop.locator('.point')).toHaveText('Tap me!');
+    await expect(cue).toHaveText('Make a guess');
+    await page.locator('[data-water=light]').click();
+    await expect(page.locator('#prediction')).toContainText('glint');
+  });
+}
+
+test('short landscape keeps the wet patch visible even when the answer must follow',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  for (const [width,height] of [[667,331],[844,390],[320,480]]) {
+    await page.setViewportSize({width,height});
+    await page.goto(towel);
+    await page.locator('.field-demo:not([inert])').waitFor();
+    await page.locator('#cloth').click();
+    await page.locator('[data-water=same]').click();
+    await expect(page.locator('#cloth .glint')).toBeInViewport({ratio:0.95});
+    await expect(page.locator('#prediction')).toContainText('dye stays');
+  }
+});

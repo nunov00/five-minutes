@@ -9,6 +9,7 @@ test('a horizontal drag preserves scale, keyboard and buttons give the same comp
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const board = page.locator('[data-scale-study]').first();
   const piece = board.getByRole('slider');
+  await expect(piece).toHaveAccessibleName('Position of Small pizza (striped)');
   await piece.scrollIntoViewIfNeeded();
   const fixed = (await board.locator('.fixed').boundingBox())!;
   const start = (await piece.boundingBox())!;
@@ -35,6 +36,8 @@ test('a horizontal drag preserves scale, keyboard and buttons give the same comp
   await expect(piece).toHaveAttribute('aria-valuenow', '0');
   expect((await piece.boundingBox())!.width).toBeCloseTo(start.width, 1);
   expect(await board.locator('.fixed').boundingBox()).toEqual(fixed);
+  await expect(board.locator('.keys i').first()).toBeVisible();
+  await expect(board.locator('.keys i').last()).toHaveCSS('background-image', /repeating-linear-gradient/);
   await piece.press('ArrowRight');
   await expect(piece).toHaveAttribute('aria-valuenow', '5');
   await piece.press('End');
