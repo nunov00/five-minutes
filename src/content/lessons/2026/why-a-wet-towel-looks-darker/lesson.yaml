@@ -1,0 +1,57 @@
+schemaVersion: 2
+id: e7dfde01-7c94-4197-9466-6e28a0bf851f
+slug: why-a-wet-towel-looks-darker
+aliases: []
+publishedAt: '2026-12-29T09:15:00+01:00'
+topic: science
+subtopic: physics
+concepts: [light-scattering, absorption, reflection, refractive-index]
+related:
+  manual:
+    - id: a303d4bc-85eb-4bd8-b9af-03037b3f27ea
+      reason: A butterfly wing also gets its appearance from the way light meets tiny structures and the air between them.
+    - id: 6a9cfeae-3772-4dbe-bee9-d0d9bf35d10b
+      reason: Water on a cold window forms tiny drops that scatter light, making the glass harder to see through.
+  exclude: []
+sources:
+  - title: 'Warren J. Jasper and Samuel M. Jasper (2025). A Controlled Study on Machine Learning Applications to Predict Dry Fabric Color from Wet Samples: Influences of Dye Concentration and Squeeze Pressure'
+    publisher: Fibers
+    url: https://www.mdpi.com/2079-6439/13/4/47
+    accessedAt: 2026-12-29
+    note: Figure 1 compares wet and dry patches on three pieces of dyed cotton. The towel is an everyday example.
+  - title: M. Senthilkumar and N. Selvakumar (2007). Parameters involved in assessment of dry state colour of fabrics from their wet state colour
+    publisher: Indian Journal of Fibre & Textile Research
+    url: https://nopr.niscpr.res.in/bitstream/123456789/305/1/FTR%2032%281%29%20%282007%29%20126-134.pdf
+    accessedAt: 2026-12-29
+    note: Sections 4 and 5 explain how replacing air with water changes scattering and the chance that light is absorbed.
+  - title: Samuel J. Ling, Jeff Sanny and William Moebs (2016). University Physics Volume 3, section 1.1, The Propagation of Light
+    publisher: OpenStax
+    url: https://openstax.org/books/university-physics-volume-3/pages/1-1-the-propagation-of-light
+    accessedAt: 2026-12-29
+    note: Table 1.1 and the equation just above it connect the speed of light in each material with its refractive index.
+  - title: Mike W. (2012). Why is it that when things get wet they get darker, even though water is clear?
+    publisher: University of Illinois Urbana-Champaign, Physics Van
+    url: https://van.physics.illinois.edu/ask/listing/21080
+    accessedAt: 2026-12-29
+    note: The answer compares air, water and cloth and describes reflection at the fibre surface.
+  - title: Samuel J. Ling, Jeff Sanny and William Moebs (2016). University Physics Volume 3, section 1.2, The Law of Reflection
+    publisher: OpenStax
+    url: https://openstax.org/books/university-physics-volume-3/pages/1-2-the-law-of-reflection
+    accessedAt: 2026-12-29
+    note: Figures 1.6 and 1.7 distinguish light scattered in many directions from reflection off smooth water.
+imageRights:
+  - src: /lesson-media/why-a-wet-towel-looks-darker-vtowel.webp
+    origin: generated
+    creator: OpenAI image generation for Five Minutes
+    licence: Generated output under applicable OpenAI Europe terms.
+    sourceUrl: https://openai.com/policies/eu-terms-of-use/
+    evidence: Original conceptual illustration, text-only normal request 1. Prompt and reservation on issue 210, comment 8178538289. No reference images. Original PNG SHA-256 7489c79ea44fd607188a707d437299ac799cbc6ee1d69bbb4f9e489a5067165f.
+  - src: /lesson-media/why-a-wet-towel-looks-darker-vpaths.webp
+    origin: original-code
+    creator: Five Minutes
+    licence: Original explanatory graphic created for Five Minutes.
+    evidence: Two original schematic sections drawn from the scattering and absorption account in Senthilkumar and Selvakumar, sections 4 and 5. The paths illustrate possibilities, without measured proportions or copied source images.
+provenance:
+  createdAt: '2026-12-29T07:46:20.873Z'
+  createdBy: { type: ai, provider: openai, model: gpt-6, promptVersion: rolling-2026-12-29 }
+  reviews: []
