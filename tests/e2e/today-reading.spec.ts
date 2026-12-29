@@ -14,7 +14,7 @@ test.describe('Home and the single lesson',()=>{
   await expect(page.getByRole('navigation',{name:'Edition'})).toHaveCount(0);
   await expect(page.locator('[data-earlier-id]')).toHaveCount(3);
   await expect(page.locator('[data-earlier-id] .earlier-links a')).toHaveCount(3);
-  const times=today.locator(':scope > .eyebrow time');expect(await times.count()).toBeGreaterThanOrEqual(1);
+  const times=today.locator('.cover-meta .today-eyebrow time');expect(await times.count()).toBeGreaterThanOrEqual(1);
   for(const time of await times.all())await expect(time).toHaveText(/^\d{1,2} [A-Z][a-z]+ \d{4}$/);
   await expect(page.getByRole('link',{name:'Surprise me'})).toHaveCount(1);await expectNoHorizontalOverflow(page);
  });
