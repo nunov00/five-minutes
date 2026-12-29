@@ -1395,14 +1395,17 @@
       "kind": "new",
       "slug": "why-a-wet-towel-looks-darker",
       "title": "Why does a wet towel look darker?",
-      "state": "queued",
+      "state": "complete",
       "priority": 200,
       "queuedAt": "2026-11-08T07:13:17.116Z",
       "reason": "Owner topic intake on #210, 1 November 2026. Explain a familiar change in how light returns from a wet material.",
       "criteria": [
         "Verify the mechanism for fabrics specifically, distinguishing absorption, scattering, surface films and refractive-index changes.",
         "Keep any extension to other surfaces conditional and distinguish changes in colour appearance from changes to pigment."
-      ]
+      ],
+      "completedAt": "2026-12-29T09:15:00+01:00",
+      "destinationId": "e7dfde01-7c94-4197-9466-6e28a0bf851f",
+      "destinationSlug": "why-a-wet-towel-looks-darker"
     },
     {
       "key": "idea-why-the-sky-is-not-violet",
@@ -1440,20 +1443,6 @@
     "assessedAt": "2026-12-29T08:15:30+01:00",
     "summary": "On 29 December, 14 of the 64 queued records had a distinct, feasible treatment for comparison. They include two new ideas already in the pool, eight revisions and four possible transfers. Ten ranked, no additions. Textile research moves the wet towel from eighth to first. A scale gives the orbit revision a new test. Colour matching strengthens the sky question. Both retained drafts stay out. Dark adaptation, aircraft windows and information theory also leave the shortlist. I could not open the original catalogue pages for the leading transfers. Compare them before any transfer. This order is an editorial judgement.",
     "ranking": [
-      {
-        "key": "idea-why-a-wet-towel-looks-darker",
-        "headline": "Why does clear water leave a dark patch on a towel?",
-        "description": "Compare two patches of the same dyed cotton towel. Follow the light that finds its way back out between the fibres.",
-        "hook": "One drop of water makes a dark spot. Where does the missing light go?",
-        "rankReason": "The puzzle takes one glance and a reader can try it with a drop of water. Textile evidence now supports the explanation. Show the same weave under the same light, with an enlarged view of the gaps.",
-        "relevance": "Water in the gaps reduces the optical contrast at fibre boundaries. Less light scatters back out and the existing dye can absorb more of the light that travels through the cloth. Keep surface glints separate from the diffuse colour. The size of the effect varies with the fabric.",
-        "evidenceUrls": [
-          "https://nopr.niscpr.res.in/bitstream/123456789/305/1/FTR%2032%281%29%20%282007%29%20126-134.pdf",
-          "https://www.mdpi.com/2079-6439/13/4/47",
-          "https://van.physics.illinois.edu/ask/listing/21080",
-          "https://www.wgtn.ac.nz/scps/about/staff/pdf/darkerwhenwet.pdf"
-        ]
-      },
       {
         "key": "lesson-3d9b52ca-9082-4d28-9679-837e595df094",
         "headline": "Why would a scale read zero in orbit if gravity is still strong?",
@@ -1559,6 +1548,7 @@
           "https://spaceplace.nasa.gov/seasons/en/"
         ]
       }
-    ]
+    ],
+    "shortfall": "The next selection run will reassess the remaining topics."
   }
 }
