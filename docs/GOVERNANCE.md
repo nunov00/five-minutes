@@ -11,13 +11,13 @@ Codex is the Manager and accountable lead. Claude is the independent editorial r
 The Owner authorises the Manager to merge qualifying Pull Requests without a separate final approval request and to inform the Owner afterwards. This delegation also covers bounded technical clarifications to an existing ADR, such as PR #52's canonical URL amendment, when they remain within the agreed project direction.
 
 Before merging, the Manager must verify that:
-- all required automated checks have passed on the exact current PR head; required tests must actually run, not be skipped;
+- every required job ran and passed on the exact current PR head, including all applicable tests. The `e2e` job must run even when no browser applies. Only the [trusted selector](OPERATIONS.md#testing) can establish that result, for verified documentation alone or queue data alone with no browser targets. Reject missing or skipped jobs. Uncertain changes require the full suite.
 - any preview/deployment verification required by the change's scope and risk has succeeded for that head;
 - the review required by section 9 for the PR's recorded classification is complete, with no unresolved BLOCKER or IMPORTANT findings; in particular, a `review:integration` activating PR cannot merge before its cumulative qualifying independent review under section 9;
 - remaining MINOR findings are explicitly non-blocking and are resolved or recorded as follow-up work;
 - the change stays within the Owner-authorised scope and does not introduce an unapproved product, major architecture, cost, privacy, security or destructive decision.
 
-Record the readiness evidence and use an expected-head SHA guard when merging. A changed head always requires fresh checks; section 9 determines whether independent re-review is also required. After merging, inform the Owner concisely of what merged, the validation result and any remaining follow-ups; verify the resulting production checks/deployment where applicable and report failures.
+Record the readiness evidence and use an expected-head SHA guard when merging. A changed head always requires fresh checks. Section 9 determines whether independent re-review is also required. Verify each merged commit’s own main checks and any applicable production deployment. A later successful run cannot resolve a missing, failed or cancelled result on an earlier commit. Report the outcome, failures and remaining follow-ups to the Owner.
 
 This is standing authorisation for the final merge gate, not permission to bypass quality checks or expand project scope. Decisions reserved to the Owner still require approval before implementation unless already explicitly delegated. Once that decision or scope is authorised and the gates above pass, do not ask for the same approval again.
 
