@@ -261,7 +261,7 @@ describe('immediate handoffs from a trusted activation boundary', () => {
     }
   });
 
-  it('limits each Zurich day and counts missed attempts, including queue retries', () => {
+  it('limits each legacy Zurich day and counts missed attempts, including queue retries', () => {
     const input = snapshot();
     const reserve = (rows: any[]) => assessHandoff({ ...input, ...rows.at(-1), selection, now: rows.at(-1).reservedAt, pairs: rows });
     const first = input.pairs[0];
@@ -342,6 +342,32 @@ describe('immediate handoffs from a trusted activation boundary', () => {
     const extra = { ...request, pairs: [...rows, pair(11, finalHead, '2027-01-01T10:00:00Z')] };
     expect(() => assessHandoff(extra)).toThrow(/discussion limit/);
     expect(() => assessHandoffRelease(extra)).toThrow(/discussion limit/);
+  });
+
+  it('rehearses two queue and four lesson pairs in one day through guarded release', () => {
+    vi.stubEnv('DISCUSSION_LIMITS', '2 8 12');
+    const input = eligibleSnapshot();
+    const at = (hour: string) => eligible + 'T' + hour + ':00Z';
+    const pairs = [pair(1, 'b'.repeat(40), at('06:05'), 'queue'), pair(2, queueHead, at('06:15'), 'queue'),
+      pair(3, 'd'.repeat(40), at('08:10')), pair(4, 'e'.repeat(40), at('08:20')),
+      pair(5, finalHead, at('08:40')), { ...pair(6, finalHead, at('09:10')), reason: 'Incomplete reader evidence reconciled' }];
+    const request = { ...input, pairs, selection: eligible, stage: 'lesson', head: finalHead };
+    expect(assessHandoff({ ...request, ...pairs[1], pairs: pairs.slice(0, 2) })).toMatchObject({ round: 2 });
+    expect(assessHandoff(request)).toMatchObject({ recorded: true, round: 6 });
+    expect(assessWeeklyPublication(request)).toMatchObject({ eligible: true, cycleDay: 1 });
+    for (const check of [assessHandoff, assessWeeklyPublication]) {
+      const replace = (patch: object) => [...pairs.slice(0, -1), { ...pairs[5], ...patch }];
+      expect(() => check({ ...request, pairs: replace({ reason: ' ' }) })).toThrow(/reason/);
+      expect(() => check({ ...request, pairs: replace({ id: pairs[4].id }) })).toThrow(/distinct/);
+      expect(() => check({ ...request, pairs: [...pairs, pair(7, finalHead, at('09:30'))] })).toThrow(/discussion limit/);
+      const stale = { ...input.author, createdAt: at('08:35'), updatedAt: at('08:35') };
+      expect(() => check({ ...request, author: stale })).toThrow(/author assessment/);
+      const reverted = pairs.map(p => p.round === 4 ? { ...p, head: finalHead } :
+        p.round === 5 ? { ...p, head: 'e'.repeat(40) } : p);
+      expect(() => check({ ...request, pairs: reverted })).toThrow(/preceding/);
+    }
+    input.reviewer.createdAt = input.reviewer.updatedAt = at('09:05');
+    expect(() => assessWeeklyPublication(request)).toThrow(/latest reservation/);
   });
 
   it('permits a justified unchanged-head replacement only on a later day with a fresh verdict', () => {
