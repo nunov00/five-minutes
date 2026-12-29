@@ -1,4 +1,5 @@
 ---
+import FieldDemo from '../components/field/FieldDemo.astro';
 import { lessonArtwork } from '../lib/figures/artwork.mjs';
 import { lessonVisuals } from '../lib/figures/collection.mjs';
 import LessonDates from '../components/LessonDates.astro';
@@ -19,6 +20,7 @@ const editions = [
   { edition: 'adult' as const, path: today.adult.path, presentation: lesson.adult },
 ];
 const art=await lessonArtwork(lesson);
+const hasExperiment = ['why-a-wet-towel-looks-darker', 'why-every-flat-map-lies'].includes(lesson.metadata.slug);
 const todayTopic=taxonomyTopic(lesson.metadata.topic);
 const todaySubtopic=taxonomySubtopic(lesson.metadata.topic,lesson.metadata.subtopic);
 const todayTopicLine=[todayTopic?.label,todaySubtopic?.label].filter(Boolean).join(' · ');
@@ -37,8 +39,9 @@ const earlier = selectEarlierLessons(manifest.catalogue, today.id).map((entry) =
   <section aria-labelledby="today-heading" data-lesson-id={today.id}>
     {editions.map(({ edition, path, presentation }) => (
       <article data-today-edition={edition}>
+        <FieldDemo slug={lesson.metadata.slug} />
         <a class="card featured-card" href={path} aria-labelledby="today-heading" aria-describedby="cover-dates">
-          {!art.isFallback && lead?.type==='image' && <div class="print-frame"><img class="featured-art" src={lead.src} width={lead.width} height={lead.height} alt={lead.alt} decoding="async"/></div>}
+          {!art.isFallback && lead?.type==='image' && <div class="print-frame"><img class="featured-art" loading={hasExperiment ? 'lazy' : 'eager'} src={lead.src} width={lead.width} height={lead.height} alt={lead.alt} decoding="async"/></div>}
           <div class="cover-copy">
           {todayTopicLine && <p class="featured-topic">{todayTopicLine}</p>}
           <h1 id="today-heading">{presentation.title}</h1>

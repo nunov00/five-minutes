@@ -1,6 +1,8 @@
 import { expect, test } from './support/fixtures';
 
 test.describe('home / app shell', () => {
+  // Keep the unenhanced linked artwork and skip navigation covered.
+  test.use({ javaScriptEnabled: false });
   test('loads the home page inside the Five Minutes shell', async ({ page }) => {
     const response = await page.goto('/');
     expect(response?.ok(), 'home page HTTP status').toBe(true);

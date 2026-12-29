@@ -1,0 +1,154 @@
+---
+import './field.css';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const towel = slug === 'why-a-wet-towel-looks-darker';
+const map = slug === 'why-every-flat-map-lies';
+---
+{(towel || map) && <div class="field-demo" hidden inert>
+<script is:inline>
+  // Reserve the finished layout during parsing, before an external module can arrive.
+  // Keep the static link and body usable even if the entry module itself never loads.
+  {
+    const activity = document.currentScript.parentElement;
+    activity.hidden = false;
+    setTimeout(() => { if (activity.inert) activity.hidden = true; }, 30000);
+  }
+</script>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M3 4v7l7-1"/></symbol>
+<symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6.5 6.5M10 6.6v6.8M6.6 10h6.8"/></symbol>
+<symbol id="spark" viewBox="0 0 32 32"><path d="M15 2q1.4 11 13.5 13.2Q17 17 15 30 13.5 17 2 15.2 13.5 13 15 2Z" fill="currentColor" stroke="none"/><path d="M25 0q.5 5 6 6-5 1-6 6-.6-5-6-6 5-1 6-6Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="up" viewBox="0 0 104 11"><path d="M2 7q45-7 100-3M18 9q30-3 64-2" stroke-width="2.6" /></symbol>
+<symbol id="rays" viewBox="0 0 35 35"><path d="m8 25-3-9m10 7 2-17m5 19 9-12" stroke-width="2.8"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.3"/><path d="M3 9h18M3 15h18"/></symbol>
+<symbol id="atom" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="4.5" ry="11" transform="rotate(42 12 12)"/><ellipse cx="12" cy="12" rx="4.5" ry="11" transform="rotate(-42 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+</svg>
+{towel && <section id="towel" aria-label="One clear drop">
+<div class="spread">
+<div class="art">
+<figure>
+<div class="scene">
+<button class="cloth" id="cloth" aria-label="Tap me! Let a drop of clear water fall onto the blue towel">
+<img class="cotton" src="/field-cotton.webp" width="1250" height="1250" alt="A dry blue cotton towel on a yellow table.">
+<canvas id="stain" width="950" height="760" aria-hidden="true"></canvas>
+<canvas id="trail" width="950" height="760" aria-hidden="true"></canvas>
+<span class="point">Tap me!<svg viewBox="0 0 88 60"><path d="M5 5c5 38 50 38 43 16-4-14-28-1-16 16 9 13 31 14 49 4m-15-6 15 6-9 13" stroke-width="3"/></svg></span>
+<span class="float">
+<svg class="drop" viewBox="0 0 116 139" aria-hidden="true">
+<defs>
+<linearGradient id="glass" x1="0.17" y1="0" x2=".7" y2="1"><stop stop-color="#4498ec"/><stop offset=".25" stop-color="white"/><stop offset=".5" stop-color="#c7f3ff"/><stop offset=".6" stop-color="#63cfff"/><stop offset=".77" stop-color="#3078fa"/><stop offset=".92" stop-color="#0043b8"/><stop offset="1" stop-color="#82ecff"/></linearGradient>
+<radialGradient id="edge" cx=".51" cy=".57" r=".48"><stop offset=".5" stop-color="#2967bd" stop-opacity="0"/><stop offset=".75" stop-color="#0d4fdb" stop-opacity=".3"/><stop offset=".94" stop-color="#002772" stop-opacity=".9"/><stop offset="1" stop-color="#b5fafe" stop-opacity=".65"/></radialGradient>
+<radialGradient id="shine" cx=".5" cy="1" r=".74"><stop stop-color="#fff"/><stop offset=".39" stop-color="#98fdff"/><stop offset="1" stop-color="#9de6ff" stop-opacity="0"/></radialGradient>
+<path id="body" d="M58 5C49 25 11 53 11 84a47 47 0 0 0 94 0C105 54 71 30 58 5Z"/>
+</defs>
+<use href="#body" fill="url(#glass)" stroke="#124ea2" stroke-width="2.6"/>
+<use href="#body" fill="url(#edge)" stroke="none"/>
+<ellipse cx="57" cy="94" rx="41" ry="33" fill="url(#shine)" stroke="none"/>
+<path d="M19 83Q21 55 48 35 31 62 35 73Q32 89 19 83Z" fill="white" stroke="none"/>
+<path d="M23 99q7 16 22 19M73 43q18 21 20 35" stroke="white" stroke-width="3.8"/>
+<circle cx="87" cy="93" r="5" fill="#fff" stroke="none"/>
+<circle cx="84" cy="104" r="2" stroke="none" fill="white"/>
+</svg>
+<svg class="dash" viewBox="0 0 35 35"><use href="#rays"/></svg>
+</span>
+<span class="bull"></span>
+<span class="glint"><svg viewBox="0 0 32 32"><use href="#spark"/></svg></span>
+</button>
+<div class="detail" id="cottonDetail" hidden>
+<div class="xray" id="raysPanel"></div>
+<div class="pair" role="group" aria-label="Gaps between the fibres"><button data-dry="yes">Dry</button><button data-dry="no">Wet</button></div>
+</div>
+</div>
+<figcaption><span id="clothCaption">Clear water + blue cotton</span><button class="tiny" data-restart hidden><svg><use href="#again"/></svg>Reset</button></figcaption>
+</figure>
+</div>
+<div class="story">
+<div class="subject"><svg><use href="#atom"/></svg>Physics</div>
+<div class="storyBody" aria-live="polite" aria-atomic="true">
+<div data-mode="ask">
+<h2>When the drop lands, how much light <em>comes back?<svg viewBox="0 0 104 11"><use href="#up"/></svg></em></h2>
+<div class="guess">Make a guess</div>
+<div class="answers">
+<button data-water="light"><span class="sample"></span>More</button>
+<button data-water="same"><span class="sample"></span>The same</button>
+<button data-water="dark"><span class="sample"></span>Less</button>
+</div>
+</div>
+<div data-mode="react" hidden>
+<h2>Less comes <em>back.<svg viewBox="0 0 104 11"><use href="#up"/></svg></em></h2>
+<p id="prediction"></p>
+<button class="primary" id="inside"><svg><use href="#magnify"/></svg>Look inside the towel</button>
+</div>
+<div data-mode="learn" hidden>
+<h2 id="rayTitle"></h2><p id="rayText"></p>
+<p>Both paths happen in dry and wet cotton. The balance changes.</p>
+<div class="field" id="tilt"><b>Try this</b> Tilt a wet towel in the light. A glint on the surface can disappear while the dark patch underneath stays put.</div>
+<button type="button" id="backTowel" class="return">Back to the towel</button>
+</div>
+</div>
+</div>
+</div>
+</section>}
+{map && <section id="map" aria-label="Greenland and Africa">
+<div class="spread">
+<div class="art">
+<figure>
+<div class="scene">
+<div id="ocean">
+<svg id="chart" role="img" aria-label="Mercator map. Greenland is green off the Canadian coast. Africa is orange at the equator." viewBox="0 0 400 320">
+<g id="grid"></g>
+<path id="world"/><path id="ghost"/>
+<path id="greenland"/><path id="africa"/>
+<g id="where"><circle cx="0" cy="0" r="53" vector-effect="non-scaling-stroke"/></g>
+<g id="mapLabels"><text x="220" y="53" transform="rotate(-6 220 53)" class="hand">Drag me!</text><path d="M235 56q-13 21-42 12m7-6-7 6 5 9" stroke-width="2.8"/><text x="216" y="231" id="africaText">Africa</text></g>
+</svg>
+
+<div class="mapInfo" hidden></div>
+<div id="numbers" hidden></div>
+</div>
+</div>
+<figcaption><span id="mapCaption">Greenland + Africa</span><button class="tiny" data-restart><svg><use href="#again"/></svg>Reset</button></figcaption>
+</figure>
+</div>
+<div class="story">
+<div class="subject"><svg><use href="#globe"/></svg>Geography</div>
+<div class="storyBody" aria-live="polite" aria-atomic="true">
+<div data-mode="ask">
+<h2>How many Greenlands match <em>Africa’s area?<svg viewBox="0 0 104 11"><use href="#up"/></svg></em></h2>
+<div class="guess">Go on, take a guess</div>
+<div class="answers">
+<button data-land="1">One</button><button data-land="4">Four</button><button data-land="14">Fourteen</button>
+</div>
+</div>
+<div data-mode="react" hidden>
+<h2>About <em>fourteen.<svg viewBox="0 0 104 11"><use href="#up"/></svg></em></h2>
+<p id="geoPrediction"></p>
+<button class="primary" id="compare"><svg><use href="#magnify"/></svg>See all fourteen</button>
+</div>
+<div data-mode="learn" hidden>
+<h2>One island. <em>Two stretches.<svg viewBox="0 0 104 11"><use href="#up"/></svg></em></h2>
+<p>On a globe, the lines running north meet at the pole. On a Mercator map, they stay the same distance apart. That stretches Greenland sideways.</p>
+<p>Imagine a tiny square of land. Mercator keeps its corners square and its sides equal. Where the map doubles its width, it doubles its height too. That takes <strong>four times the paper.</strong></p>
+<button id="backMap" class="return">Back to the map</button>
+</div>
+</div>
+<div class="mapActions"><button id="ride">Move Greenland</button><button id="north">Move Africa</button></div>
+</div>
+</div>
+</section>}
+</div>}
+<script>
+  const root = document.querySelector<HTMLElement>('.field-demo');
+  if (root) {
+    // Load only the chosen demonstration. The complete article or linked cover
+    // remains available even if a module or its assets fail to load.
+    const cloth = root.querySelector<HTMLImageElement>('.cotton');
+    const demo = cloth ? Promise.all([import('./cotton.js'), cloth.decode()]).then(([m]) => m) : import('./atlas.js');
+    demo.then(({mount}) => {
+      if (root.hidden) return;
+      mount(root);
+      root.inert = false;
+    }).catch(() => { root.hidden = true; });
+  }
+</script>
