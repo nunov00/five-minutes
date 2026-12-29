@@ -2,11 +2,21 @@
 
 ## When to start
 
-Use the first daily reservation on [#210](https://github.com/nunov00/five-minutes/issues/210) for each rolling selection. Include only selections first reserved after both the discovery guidance and this procedure merge into `main`. Exclude previously started drafts, even if revised or released later.
+Use the first daily reservation on [#210](https://github.com/nunov00/five-minutes/issues/210) for each rolling selection. Include only selections first reserved after both the [original discovery guidance](https://github.com/nunov00/five-minutes/pull/259) and [original procedure](https://github.com/nunov00/five-minutes/pull/261) merged into `main`. Exclude previously started drafts, even if revised or released later.
 
 Only the scheduled starter selects. Follow the [rolling contract](../automation/rolling-publication.md), [ranking](../editorial-pipeline.md#ranking-judgement) and independent reviews unchanged. No extra runs, scores or publication conditions. The pilot can use existing pictures or plain prose.
 
-## What counts
+### Field notebook trial
+
+Use the same assessments for a second question. Can the team regularly produce a memorable first interaction or observation across **three new subjects** while keeping the explanation clear? Count only first publications of `kind: new` from selections whose first reservation is later than the merge of the PR introducing this section. Count the first verified release in each of three distinct metadata topics, in release order. Different approaches are welcome. A story, static picture or direct explanation qualifies even if the idea needs no control.
+
+Keep the earlier count intact. The [towel experiment](https://github.com/nunov00/five-minutes/pull/268#issuecomment-8185756720) and the map predate this trial. Neither a refresh of either page nor a reopened selection starts a new case. Previously started drafts remain excluded in both comparisons. Apply the original topic **and** approach rule below only to the original comparison. One later release may qualify for both comparisons. Reuse its evidence once. Reconstruct each count from the final assessments and verified releases, without new queue fields, tracking or ledger notes.
+
+For example, suppose new releases cover sound and light in science, then a history mystery and a geography comparison. Only the first science release, history and geography count here. The second science release still publishes normally. Place no limits on the ranked queue or on publication to meet a target.
+
+For each prospective case use the [existing review record](../EDITORIAL.md#required-review-record). Include the reason for choosing a touch action, observation or direct explanation, the moment a reader could explain what happened, the skipped path and any production difficulty. Use the same matched comparison and evidence limits below. When using an earlier lesson kept only in Git, link the historical revision and identify any differences in how it can be viewed. If fewer than three qualify after six verified releases of any kind from selections first reserved after this boundary, report progress at the next product review. Stop collecting at three qualifying cases. Compare what readers could retell or apply, the point they hesitated, and whether production needed bespoke work or repeated correction. Report gaps and recommend what to reuse, simplify or drop before expanding the toolkit. Obtain independent Claude review of the evaluation. No new publication task or automatic expansion.
+
+## What counts in the original comparison
 
 Follow the merged ranking. Observe the first three verified releases that each add both an unused `topic` from the lesson metadata and an unused approach below. Only first publications of queue entries with `kind: new` qualify. Imports and revisions continue normally outside the three.
 
@@ -24,7 +34,7 @@ Before assessing a prospective case, choose an earlier published lesson that pos
 
 Follow the [assessment order](../EDITORIAL.md#required-review-record). Claude records an independent judgement before consulting author evidence and discloses any prior exposure, including the queue review. Both assess the first phone screen, early answer, explanation with the activity skipped and the changed example. If the treatment changes, reconsider the match before the next assessment.
 
-Count in release order using each final published commit, its assessments and the verified release on #210. For example, an experiment revised into a story counts only as a story, provided its topic and the story place are both free. A parked draft or retry takes no place. Resolve uncertain counts in product review. Continue publication as usual. Stop at three cases. After six verified releases of any kind whose selections were first reserved after both merges, report progress in the next product review if fewer than three cases qualified. Six imports would report zero cases. Keep the existing selection and publication rules.
+Count in release order using each final published commit, its assessments and the verified release on #210. For example, an experiment revised into a story counts only as a story, provided its topic and the story place are both free. A parked draft or retry takes no place. Resolve uncertain counts in product review. Continue publication as usual. For the original comparison, stop at three cases. After six verified releases of any kind whose selections were first reserved after both original merges, report progress in the next product review if fewer than three cases qualified. Six imports would report zero cases. Keep the existing selection and publication rules.
 
 ## Comparing the lessons
 

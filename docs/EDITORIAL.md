@@ -176,6 +176,6 @@ Reassess quality on every changed head. Carry forward topic appeal only with a c
 
 ## Ranked candidate pipeline
 
-For eligible future selections, follow the [three-lesson pilot](implementation/discovery-pilot.md) within ordinary reviews. Stop after three qualifying releases. The existing selection, review and publication rules govern every lesson.
+For eligible future selections, use the same ordinary assessments for the [original comparison and field notebook trial](implementation/discovery-pilot.md). Each stops after its own three qualifying releases. The existing selection, review and publication rules govern every lesson.
 
 Keep the [queue assessment](editorial-pipeline.md#reviewer-checklist-and-record) on the queue PR. The lesson PR implements that one reviewed selection and verifies its completion. It does not choose the next shortlist.
