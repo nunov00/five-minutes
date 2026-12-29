@@ -8,6 +8,8 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## In progress
 
+- **Check the field notebook across three new subjects** — Use the existing assessments to compare phone openings, retelling, transfer and production effort in three future releases. Keep the earlier comparison intact.
+
 - **Try three discovery-led lessons in ordinary publication** — Observe three future new releases in different subjects and formats, then compare each with a matched earlier lesson.
 
 ## Ready
