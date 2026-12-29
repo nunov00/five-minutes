@@ -228,3 +228,9 @@ The shared controls bind predictions to responses and switch between the questio
 - The coastline outlines derive from [Natural Earth 1:110m](https://github.com/nvkelso/natural-earth-vector/tree/1e6ab74c7042f97013be69ceec798be8e1aff27d/110m_cultural), public domain. The bundled coordinates support rotation on a sphere and a Mercator redraw. The centres have travel limits so they stay usable near the edges.
 
 When editing either explanation, check the predictions, wording, geometry and answer together against the sources. Any change to an app-owned activity goes through a separate product review. A lesson cannot supply scripts, custom markup, asset URLs or projection data to this component. Use existing structured figures for new lessons. If a new interaction would genuinely improve understanding, describe it separately and teach the idea fully with supported tools meanwhile.
+
+## Updating the static activities
+
+[Activity.astro](../../src/components/reading/Activity.astro) supplies checked data and a unique page ID to the [pinned modules](../../src/lib/activities/release.json). These produce escaped HTML during the static build. Loaders and the trusted lesson guard share the same figure and reply checks. The surrounding lesson rules, editorial checks, captions, placement and theme belong here. Lesson files cannot supply HTML, scripts, formulas or style settings.
+
+Update all four files and the release manifest together from a reviewed distribution in a product PR. Verify the version and hashes against the source before copying. The local test detects drift. Keep customisations in the host. Run the normal guard, clean builds and browser checks, including the older prediction format and the phone examples with scripts disabled. Compare the old and new renders before release. Restore the last reviewed set as a unit if necessary. No remote package, credentials or runtime fetch are involved.
