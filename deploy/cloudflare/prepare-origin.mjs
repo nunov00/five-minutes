@@ -13,6 +13,7 @@ export function deploymentConfig(template,value,{requireOrigin=false}={}){
  return result;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ if(process.env.FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE)throw Error('A browser fixture cannot be deployed.');
  // Trusted repository JSONC currently uses full-line comments only; preserve URL strings.
  const source=await readFile(new URL('wrangler.jsonc',import.meta.url),'utf8');
  const template=JSON.parse(source.split('\n').filter(line=>!line.trimStart().startsWith('//')).join('\n'));

@@ -33,6 +33,9 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Done
 
+- **Start the public library with two lessons** — Retain the wet towel and Greenland lessons and preserve the other sources in Git. Check current discovery, withdrawn addresses and local reading history on desktop and mobile.
+- **Compare fresh ideas at every selection** — Challenge the full pool with three proposals from each provider in the existing review. Verify the winner, evidence, additions and preserved history before queue merge.
+
 - **Allow useful reviews on the same day** — Count queue and lesson requests together across days. Require a reason and fresh evidence for replacements. Keep the deadline and independent release checks.
 - **Prepare Cloudflare delivery once** — Require a production origin before upload, prepare the Worker configuration once and skip the extra static build only on proven documentation-only pull requests.
 - **Focus browser checks on the work changed** — Exercise changed lessons directly, log the selected browser scope, and cover guided figures in Chromium and mobile WebKit. Keep full coverage on main and when scope is uncertain.

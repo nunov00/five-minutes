@@ -6,19 +6,37 @@ Use [rolling publication](automation/rolling-publication.md) on trusted main and
 
 Keep the complete editorial pool in `editorial/backlog.json`. It includes revisions, original-catalogue transfers, new ideas, parked entries and past dispositions. Keep the product backlog separate. Only a scheduled start can select. Reconcile open work first.
 
-Count distinct feasible queued ideas across the pool. Exclude completed, parked, duplicate, active and blocked carryovers. Below ten, research up to five strong additions. At ten or more rank existing ideas. Never add filler. If none qualify, keep selection pending for reviewed replenishment. No unqueued draft or empty completion.
+Count distinct feasible queued ideas across the pool. Exclude completed, parked, duplicate, active and blocked carryovers. Run [continuous discovery](#continuous-discovery) at every new rolling selection, even with a full shortlist. Never add filler. If none qualify, keep selection pending for reviewed replenishment. No unqueued draft or empty completion.
 
 Change only the ranking and append permitted new ideas in the queue PR. Preserve every prior entry, its criteria and history. No automatic rewriting, retirement, parking or approval. Keep displaced ideas in the pool. Under version 1 the pool is bounded to 250 entries and 256 KiB. Historical data without a pipeline remains readable. Never drop a live pipeline.
 
 - Rank 10–20 queued keys when available, starting with ten. Explain any shortfall. Each brief has an honest headline, short description, hook, ranking reason, relevance note and up to five evidence URLs. Use `summary` for material changes. Use the actual RFC 3339 assessment instant with an explicit timezone for `assessedAt`. Its Zurich date identifies the selection, even if merge and publication come later.
-- For `kind: new`, supply a stable key, proposed slug, priority of at least 1 and actual `queuedAt` on the assessment day with explicit timezone. Check all registry routes, destination and original pool slugs and legacy aliases. No invented identity, creation date, publication timestamp or import history. Assign real identity and dates only when selected.
+- For `kind: new`, supply a stable key, proposed slug, priority of at least 1 and actual `queuedAt` when admitted during this selection, with explicit timezone. Check all registry routes, destination and original pool slugs and legacy aliases. No invented identity, creation date, publication timestamp or import history. Assign real identity and dates only when selected.
 - Check concepts against all published lessons, historical entries and open PRs. Compare transfers substantively with existing coverage before assigning a new identity. Record missing access honestly.
+
+## Continuous discovery
+
+For new rolling selections after the fresh start recorded on [#210](https://github.com/nunov00/five-minutes/issues/210), use the existing queue PR and first review pair. Earlier selections finish under their opening rules. One search per selection, including across retries and calendar days.
+
+1. **Codex proposes three.** Research three distinct fresh questions beyond the pool. Look for a surprise in ordinary life, a prediction a reader can test, or an unexpected connection. Vary subjects and ways to teach. For each give an unused `idea-<slug>` key, the question, a concrete first 30 seconds on a phone, the insight worth retelling and a checked public source. Check ideas against the full Git catalogue, pool, aliases and open work. Rank them with all eligible existing choices. Keep the three proposals and dispositions in the separate [treatment comment](EDITORIAL.md#challenge-the-topic-before-drafting), including any that miss the shortlist.
+2. **Claude proposes three independently.** In the first queue review, use the trusted base and public evidence to devise three fresh pitches in the same format before opening the candidate ranking, sketches or scores. Record these and any prior exposure in the one review response. Then compare all six with the strongest eligible pool choices, including revisions and transfers. Keep the independent treatment challenge and review the actual diff. Reuse both sets by comment ID on subsequent rounds. Never invent a missing set, silently replace one or rerun discovery to get a different result.
+3. **Choose on merit.** Deduplicate genuine independent overlap, preserving both proposals. Verify the sources and test what the reader could actually do or notice. Compare the best three and explain the winner against the best alternative from each origin. Codex checks the combined field independently before accepting a verdict. Record the comparison and disposition in the normal decision. A clear challenger or other material shortlist change requires Revise, a correction on this queue PR and fresh independent review of the exact new commit. A Ready response covers only its unchanged ranking. Resolve disagreement under the ordinary review rules. Never skip the winner, bypass a missing review or send a separate brainstorming request.
+
+Append zero to five new ideas, only from these pitches and only when they earn a shortlist place. The six are proposals, with no quota for admission or for who wins. Keep the original assessment instant through revisions. A later addition gets its actual timestamp. Preserve the original identities, queue limits and ten-day window. If the pool is full, keep the proposals in the review record and flag any blocked change. Never evict history to make space.
+
+**Before queue merge**, verify both unedited, attributed trios and their evidence against the current base and final head. From trusted main run the following on the two exact `editorial/backlog.json` blobs with the reserved Zurich date and six recorded keys in provider order.
+
+```sh
+node scripts/queue-discovery.mjs BASE.json HEAD.json YYYY-MM-DD CODEX_1 CODEX_2 CODEX_3 CLAUDE_1 CLAUDE_2 CLAUDE_3
+```
+
+Require success and the same winning key as the reviewed first eligible entry. This checks structure and chronology. The reviewers must still check independence, distinct ideas, truthful dates, source quality and judgement. Hold on missing evidence or an invalid diff.
 
 ## Recording lessons marked for review
 
 Use one revision entry per published lesson. Through reviewed queue administration, preserve the identity, outstanding criteria and feedback. In `reason` record the safe feedback source, reviewed commit when known, severity and reason. Put specific required changes and verification limits in `criteria`. Never include private reader material. Return completed transfers and new lessons as revisions of their published destination using the existing owner-return path.
 
-Keep the lesson published while queued. Record the shortlist position or reason for deferral. Close a superseded tracking issue only after merge, linking the entry and distinguishing tracking from correction. No new issue per flag. Keep required recovery records. Priority zero is reserved for owner returns and conveys no permanent ranking advantage. Honour explicit urgent direction from the owner. Handle factual errors promptly through the correction path regardless of rank.
+Queuing preserves current visibility. A [withdrawn lesson](adr/0012-editorial-renewal.md) needs a substantial rewrite under its existing identity and the full current review before returning. A new headline or date alone never qualifies. Record the shortlist position or reason for deferral. Close a superseded tracking issue only after merge, linking the entry and distinguishing tracking from correction. No new issue per flag. Keep required recovery records. Priority zero is reserved for owner returns and conveys no permanent ranking advantage. Honour explicit urgent direction from the owner. Handle factual errors promptly through the correction path regardless of rank.
 
 ## Ranking judgement
 

@@ -26,14 +26,16 @@ function freezeData<T>(value: T): T {
 export function createBuildSnapshotLoader(
   load: () => Promise<LoadedLesson[]>,
   ownership: RouteOwnershipRegistry,
+  select = (lessons: LoadedLesson[], routes: RouteOwnershipRegistry) => ({ lessons, routes }),
 ): () => Promise<BuildSnapshot> {
   let pending: Promise<BuildSnapshot> | undefined;
   return () => {
     if (!pending) {
-      pending = Promise.resolve().then(load).then((loaded) => {
+      pending = Promise.resolve().then(load).then((all) => {
+        const { lessons: loaded, routes } = select(all, ownership);
         const byId = new Map(loaded.map((lesson) => [lesson.metadata.id, freezeData(lesson)]));
         const lessons = loaded.map(({ metadata, adult, teen }) => ({ metadata, adult, teen }));
-        const metadata = freezeData({ lessons, ...buildGlobalDeliveryOutputs(lessons, ownership) });
+        const metadata = freezeData({ lessons, ...buildGlobalDeliveryOutputs(lessons, routes) });
         return Object.freeze({
           metadata,
           getLesson(id: string) {

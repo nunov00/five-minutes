@@ -45,9 +45,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run preview -- --host 127.0.0.1 --port ${PORT}`,
+    env: { FIVE_MINUTES_TEST_LIBRARY_PAGE_SIZE: '5' },
+    command: `npm run preview -- --ignore-lock --host 127.0.0.1 --port ${PORT}`,
     url: BASE_URL,
-    reuseExistingServer: !isCI,
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });

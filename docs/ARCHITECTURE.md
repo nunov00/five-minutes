@@ -38,6 +38,8 @@ Open -> Featured lesson -> Read -> Understand -> Test yourself -> Explore anothe
 
 ### Source and content
 
+[Fresh start](adr/0012-editorial-renewal.md) · Validate the entire Git collection and permanent route registry first. Then `src/lib/content/release.ts` selects the public lessons, relationships and routes once for the build. All public pages, search, redirects, shares, navigation and sitemap use that selection. Prune unused lesson media from the output only. Reserve old URLs and return 404 with working links. Show only available recommendations and respect exclusions. The complete corpus for browser fixtures builds into `dist-fixtures/` separately from deployable `dist/`.
+
 Canonical lessons are individual structured files in Git, validated against a schema.
 
 Shared lesson metadata includes the immutable ID, mutable slug/aliases, publication time, topic/subtopic/concepts, relationships, provenance/sources and generation/review metadata defined by ADR-0006.
@@ -73,7 +75,7 @@ ADR-0013 defines the single-version experience. Reader-state v1/v2 remains reada
 
 ### Production experience
 
-The publication has one complete version of every lesson. Home, Earlier, Library, Topics, Search, Related and Surprise Me all use it. `/adult/<slug>` remains the canonical reading address for link stability, with no audience labels or edition controls. Former Teen lesson links and both old discovery families redirect to the current reading or neutral discovery page. ADR-0013 records the complete compatibility contract.
+The publication has one complete version of every lesson. Home, Earlier, Library, Topics, Search, Related and Surprise Me all use it. `/adult/<slug>` remains the canonical reading address for link stability, with no audience labels or edition controls. Former Teen links for released lessons and both old discovery families redirect to the current reading or neutral discovery page. ADR-0013 records the complete compatibility contract.
 
 The reading experience defaults to a recall-before-summary ending: after the explanatory body, readers consider the central idea before revealing the answer and takeaway. The validated opt-in `opening: answer-first` mode (ADR-0006) instead shows the existing takeaway once after the opening lead and retains later recall with an answer-only reveal. Reviewed explanatory figures and optional lightweight prediction/choice activities use safe structured contracts; raw executable lesson content remains prohibited. The isolated prototype remains reference evidence only.
 
