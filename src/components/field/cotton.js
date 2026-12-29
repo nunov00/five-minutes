@@ -60,8 +60,11 @@ export function mount(root) {
     }
     frame = animate ? requestAnimationFrame(drawStains) : 0;
   }
+  // Keep as much cotton as possible above the controls, clear of the phone navigation.
+  const frameTowel = () => $('#towel').scrollIntoView({ block: 'end', behavior: 'instant' });
   function wet(guess) {
     if (phase !== 'ask') return;
+    frameTowel();
     phase = 'falling';
     cloth.classList.add('falling');
     dropTimer = setTimeout(
@@ -81,7 +84,7 @@ export function mount(root) {
           see: 'Same blue dye. Same light falling on it. Less comes back to your eyes. Where did the rest go?',
         }[guess];
         mode('towel', 'react');
-        $('#towel [data-mode=react]').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        frameTowel();
         moveGlint(0);
       },
       reduce() ? 0 : 428,
@@ -162,7 +165,7 @@ export function mount(root) {
     }
     if (phase === 'ask') {
       $('#waterQuestion').focus({ preventScroll: true });
-      $('#towel [data-mode=ask]').scrollIntoView({ block: 'center', behavior: 'instant' });
+      frameTowel();
       return;
     }
     if (phase !== 'react') return;

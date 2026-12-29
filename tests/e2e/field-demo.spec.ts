@@ -230,10 +230,16 @@ for (const path of ['/', towel]) {
     await expect(page.locator('#waterQuestion')).toBeFocused();
     await expect(page.locator('#prediction')).toBeHidden();
     await expect(drop).not.toHaveClass(/falling|splash/);
+    await expect(drop).toBeInViewport({ratio:0.5});
     for(const choice of ['light','same','dark','see'])
       await expect(page.locator('[data-water='+choice+']')).toBeInViewport({ratio:0.98});
     await page.locator('[data-water=dark]').click();
     await expect(page.locator('#prediction')).toContainText('You called it');
     await expect(drop).toHaveClass(/splash/);
+    await expect(drop).toBeInViewport({ratio:0.85});
+    await expect(page.locator('#prediction')).toBeInViewport({ratio:0.98});
+    const navigation = await page.locator('.site-nav').boundingBox();
+    const inside = await page.locator('#inside').boundingBox();
+    expect(inside!.y + inside!.height).toBeLessThanOrEqual(navigation!.y);
   });
 }
