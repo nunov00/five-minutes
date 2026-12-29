@@ -8,27 +8,27 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## In progress
 
-- **Check the field notebook across three new subjects** — Use the existing assessments to compare phone openings, retelling, transfer and production effort in three future releases. Keep the earlier comparison intact.
+- **Check the field notebook across three new subjects** — Do the illustrated openings help readers explain the idea, or just remember the picture? Beyond the towel and map, compare the first new lesson in each of three different topics with an earlier lesson. Plain explanations also qualify. Use existing reviews to check the first phone screen, unaided retelling and application to a new example. Count production effort even for abandoned drafts. Keep the earlier trial separate.
 
-- **Try three discovery-led lessons in ordinary publication** — Observe three future new releases in different subjects and formats, then compare each with a matched earlier lesson.
+- **Try three discovery-led lessons in ordinary publication** — Can readers apply what they discover for themselves? As lessons appear in the normal order, match three new lessons in different subjects with earlier ones covering similar teaching challenges. Include an experiment, a visual explanation and a story or mystery. Check what fresh readers can explain and apply beyond prior knowledge. Distinguish AI assessments from evidence about people.
 
 ## Ready
 
-- **Keep portrait diagrams readable on wide screens** — Compare a centred height limit with current rendering at phone and desktop sizes and enlarged text. Preserve the full image and captions. Issue 193.
-- **Consolidate the current publication procedure** — Preserve activation, handoffs, recovery and release evidence. Align Copilot, governance and shared weekly references. Clarify the narrow correction and review metadata rules.
+- **Keep portrait diagrams readable on wide screens** — On a 1,440-pixel-wide screen the butterfly diagrams grew to about 1,640–1,840 pixels tall, making them hard to see as a whole. Compare a centred height limit with the current full width at 320, 393 and 1,440 pixels. Check the entire image, proportions, labels and captions with enlarged text, dark mode and scripts disabled. Issue 193.
+- **Consolidate the current publication procedure** — Older Copilot and governance guidance still mentions choosing the next shortlist in a lesson change. The rolling process ranks topics separately. Align these guides and shared weekly references so reviewers follow one procedure. Check the rules for narrow corrections to published lessons and review metadata. Preserve activation, handoffs, recovery and release evidence.
 
 ## Planned
 
-- **Shorten project instructions and remove obsolete code** — Follow test changes. Keep current operating instructions, compatibility and recovery.
+- **Shorten project instructions and remove obsolete code** — The project brief and browser tests have changed. After the test changes, check which instructions repeat the same guidance and which code is no longer used. Remove only verified duplicates and obsolete code to reduce upkeep. Check active references, run the affected tests and verify compatibility and recovery still work.
 - **Compare a silent Coriolis animation with stills** — After the interactive trial is complete and evaluated, privately compare an eight-second captioned animation with matching stills on phones. Show the same glide from a fixed and a rotating viewpoint. With identical wording, check whether fresh readers can explain which path changes when rotation reverses and why. Record effort and file size. Keep stills if they work as well. No publication or change to lesson ranking.
 
 ## Blocked
 
-- **Verify native installation and sharing on phones** — After release, check a Home Screen install and relaunch on iPhone and Android, then cancel sharing without sending.
+- **Verify native installation and sharing on phones** — Browser tests cannot confirm what happens in the native install and share menus. On a real iPhone and a supported Android phone, follow the installation guide in Saved → Settings for the released app, reopen it from the Home Screen and check that sharing offers only the public Home link. Cancel without sending and record both results to clear the block.
 
 ## Proposed
 
-- **Count distinct lessons in recent history** — Check whether the fifty most recent lessons should remain distinct across older editions without losing saved data. Issue 187.
+- **Count distinct lessons in recent history** — Recent shows each lesson once, but old Adult and Teen visits can use two of the 50 stored places. Decide whether to keep 50 distinct lessons instead. If approved, test a full history, mixed editions, repeat visits and older imports and exports. Preserve the latest visit times, Read and Saved items and appearance settings. Issue 187.
 
 ## Done
 
