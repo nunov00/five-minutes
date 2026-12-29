@@ -13,6 +13,9 @@ test('Today keeps a keyboard path to the article alongside any experiment', asyn
     await expect(link.locator('.print-frame')).toBeHidden();
     await expect(demo.locator('.answers button')).toHaveCount(3);
   }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
+    0,
+  );
   await expect(link).toBeVisible();
   await link.focus();
   await page.keyboard.press('Enter');
@@ -21,6 +24,11 @@ test('Today keeps a keyboard path to the article alongside any experiment', asyn
 
 test('cotton responds to the prediction and lets the reader switch the light path', async ({ page }) => {
   await page.goto(towel);
+  await page.locator('.field-demo:not([inert])').waitFor();
+  await expect(page.getByRole('button', { name: /Tap me!/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
+    0,
+  );
   await page.locator('[data-water=light]').press('Enter');
   await expect(page.locator('#prediction')).toContainText('glint');
   await page.locator('#inside').click();
@@ -67,10 +75,99 @@ test('move either outline, count at one scale, return and reset', async ({ page 
 });
 
 test('a failed activity bundle keeps the linked cover and complete reading paths', async ({ page }) => {
-  await page.route(/\/(cotton|atlas)\.[^/]*\.js$/, (route) => route.abort());
+  const bundle = /\/(cotton|atlas)\.[^/]*\.js$/;
+  await page.route(bundle, (route) => route.abort());
   for (const path of ['/', towel, map]) {
+    const failed =
+      path === '/' ? null : page.waitForEvent('requestfailed', (req) => bundle.test(req.url()));
     await page.goto(path);
+    if (failed) await failed;
     await expect(page.locator('.field-demo')).toBeHidden();
     await expect(page.locator(path === '/' ? '.featured-card' : '.lesson-sources')).toBeVisible();
+  }
+});
+
+for (const path of ['/', towel, map]) {
+  test('late activity assets leave reading position unchanged on ' + path, async ({ page }) => {
+    let resume!: () => void;
+    const hold = new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+    const blocked: string[] = [];
+    await page.route(/(atlas|cotton)\.[^/]*?(js|webp)$/, async (route) => {
+      blocked.push(route.request().url());
+      await hold;
+      await route.continue();
+    });
+    try {
+      await page.goto(path, { waitUntil: 'domcontentloaded' });
+      const demo = page.locator('.field-demo');
+      if (
+        path === '/' &&
+        ![towel, map].includes((await page.locator('.featured-card').getAttribute('href'))!)
+      ) {
+        await expect(demo).toHaveCount(0);
+        return;
+      }
+      await expect(demo).toBeVisible();
+      await expect(demo).toHaveAttribute('inert', '');
+      await expect.poll(() => blocked.some((x) => x.endsWith('.js'))).toBe(true);
+      if (await demo.locator('#cloth').count()) expect(blocked.some((x) => x.endsWith('.webp'))).toBe(true);
+      await page.evaluate(() => document.fonts.ready);
+      const target = page.locator(path === '/' ? '.featured-card-cue' : '.lesson-body').first();
+      const before = (await target.boundingBox())!;
+      resume();
+      await expect(demo).not.toHaveAttribute('inert', '');
+      await expect(demo).toBeVisible();
+      expect(Math.abs((await target.boundingBox())!.y - before.y)).toBeLessThan(2);
+    } finally {
+      resume();
+    }
+  });
+}
+
+test('ocean leaves the answer hidden and mobile Chromium swipes scroll or move land', async ({
+  page,
+}, info) => {
+  await page.goto(map);
+  await page.locator('#africa[d]').waitFor();
+  if (info.project.name !== 'mobile-iphone') {
+    const chart = page.locator('#chart');
+    const box = (await chart.boundingBox())!;
+    await chart.click({ position: { x: box.width * 0.35, y: box.height * 0.69 } });
+    await expect(page.locator('#geoPrediction')).toBeHidden();
+    await expect(page.locator('.mapInfo')).toBeHidden();
+    return;
+  }
+  const touch = await page.context().newCDPSession(page);
+  const chart = page.locator('#chart');
+  for (const [land, x, y, dy] of [
+    ['sea', 0.35, 0.69, -14],
+    ['africa', 0.52, 0.72, -14],
+    ['greenland', 0.34, 0.25, 12],
+  ] as const) {
+    if (land !== 'sea') {
+      await page.goto(map);
+      await page.locator('#africa[d]').waitFor();
+    }
+    await chart.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const box = (await chart.boundingBox())!;
+    const before = await page.evaluate(() => scrollY);
+    for (let i = 0; i <= 11; i++) {
+      await touch.send('Input.dispatchTouchEvent', {
+        type: i === 0 ? 'touchStart' : i === 11 ? 'touchEnd' : 'touchMove',
+        touchPoints: i === 11 ? [] : [{ x: box.x + x * box.width, y: box.y + y * box.height + i * dy }],
+      });
+    }
+    if (land === 'sea') {
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before);
+      await expect(page.locator('#geoPrediction')).toBeHidden();
+      await expect(page.locator('.mapInfo')).toBeHidden();
+    } else {
+      expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(2);
+      await expect(page.locator('.mapInfo')).toContainText(new RegExp(land, 'i'));
+      await expect(page.locator('#geoPrediction')).toBeVisible();
+      await page.locator('[data-restart]').click();
+    }
   }
 });

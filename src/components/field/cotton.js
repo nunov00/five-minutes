@@ -82,11 +82,11 @@ export function mount(root) {
         $('#clothCaption').textContent = 'Draw with water!';
         $('#towel .tiny').hidden = false;
         $('#prediction').textContent = {
-          dark: 'You called it. The drop is clear and the dye is the same. So what’s missing from the wet patch?',
+          dark: 'You called it. Less light reaches your eyes, so the wet patch looks darker. Where did the rest go?',
           light:
             'That tiny glint does look brighter. But away from the glint, the wet cotton is darker. What happened to the light?',
-          same: 'The dye did stay the same. So how did a clear drop leave such a dark mark? The clue is in the light.',
-          see: 'Same blue dye. Same light falling on it. So why does the wet patch look so much darker?',
+          same: 'The dye stays the same. But less light comes back to your eyes. That’s why the patch looks darker.',
+          see: 'Same blue dye. Same light falling on it. Less comes back to your eyes. Where did the rest go?',
         }[guess || 'see'];
         mode('towel', 'react');
         moveGlint(0);
@@ -188,7 +188,7 @@ export function mount(root) {
   predict('water', wet);
   function showRays(dry) {
     all('[data-dry]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.dry === 'yes') === dry));
-    const ray = dry ? 'M100 31L189 116L283 29' : 'M100 31L189 116L228 176L244 197';
+    const ray = dry ? 'M100 31L189 99L283 29' : 'M100 31L189 99L228 176L244 197';
     const strands = [
       'M-8 125C71 183 145 102 209 125S341 160 417 105',
       'M-9 206C56 237 159 161 240 195S325 215 417 175',
@@ -235,7 +235,7 @@ export function mount(root) {
       ray +
       '" fill="none" stroke="#76480e" stroke-width="8"/><path d="' +
       ray +
-      '" fill="none" stroke="#ffcf40" stroke-width="5"/><path d="M130 72l17 7-8-17" fill="#ffcf40" stroke="#ffcf40"/>' +
+      '" fill="none" stroke="#ffcf40" stroke-width="5"/><path d="M132 65l15 2-6-14" fill="#ffcf40" stroke="#ffcf40"/>' +
       (dry
         ? '<path d="M264 33l19-4-5 18" fill="none" stroke="#ffcf40" stroke-width="5"/>'
         : '<circle cx="244" cy="197" r="8" fill="#17254a" stroke="#ffd846" stroke-width="3"/>') +
@@ -284,7 +284,7 @@ export function mount(root) {
     $('.float').style.left = '';
     $('.bull').style.left = '';
     $('#clothCaption').textContent = 'Clear water + blue cotton';
-    cloth.setAttribute('aria-label', 'Let a drop of clear water fall onto the blue towel');
+    cloth.setAttribute('aria-label', 'Tap me! Let a drop of clear water fall onto the blue towel');
     mode('towel', 'ask');
     moveToTop();
   });

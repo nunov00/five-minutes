@@ -40,7 +40,7 @@ const earlier = selectEarlierLessons(manifest.catalogue, today.id).map((entry) =
       <article data-today-edition={edition}>
         <FieldDemo slug={lesson.metadata.slug} />
         <a class="card featured-card" href={path} aria-labelledby="today-heading" aria-describedby="cover-dates">
-          {!art.isFallback && lead?.type==='image' && <div class="print-frame"><img class="featured-art" src={lead.src} width={lead.width} height={lead.height} alt={lead.alt} decoding="async"/></div>}
+          {!art.isFallback && lead?.type==='image' && <div class="print-frame"><img class="featured-art" loading="lazy" src={lead.src} width={lead.width} height={lead.height} alt={lead.alt} decoding="async"/></div>}
           <div class="cover-copy">
           {todayTopicLine && <p class="featured-topic">{todayTopicLine}</p>}
           <h1 id="today-heading">{presentation.title}</h1>

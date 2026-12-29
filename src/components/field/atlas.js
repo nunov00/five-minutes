@@ -170,19 +170,24 @@ export function mount(root) {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(chart.getScreenCTM().inverse());
     return [p.x, p.y];
   }
+  // Some touch browsers still pan the parent SVG when the finger starts on a path.
+  // Cancel the native pan on the two actual drag targets only.
+  for (const piece of pieces) {
+    $('#' + piece).addEventListener(
+      'touchstart',
+      (event) => {
+        if (event.touches.length === 1 && event.cancelable) event.preventDefault();
+      },
+      { passive: false },
+    );
+  }
   chart.addEventListener('pointerdown', (e) => {
     if (drag || e.button !== 0) return;
+    const key = e.target.id;
+    if (!pieces.includes(key)) return;
     e.preventDefault();
     chart.setPointerCapture(e.pointerId);
     const p = pointer(e);
-    const center = merc(coord);
-    const key = pieces.includes(e.target.id)
-      ? e.target.id
-      : settled && Math.hypot(p[0] - center[0], p[1] - center[1]) < 38
-        ? selected
-        : p[1] < 163
-          ? 'greenland'
-          : 'africa';
     const prev = selected === key ? coord : home[key];
     drag = { id: e.pointerId, p, start: merc(prev), key, active: false };
   });
