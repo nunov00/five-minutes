@@ -1,0 +1,30 @@
+---
+import type { LessonFigure } from '../../lib/content/presentation-extensions';
+interface Props { figure: Extract<LessonFigure,{type:'observation'}> }
+const {figure}=Astro.props;
+const {prompt,steps,result,why}=figure.data;
+---
+<section class="observation" aria-label={figure.alt}>
+  <p class="cue">Try it where you are</p>
+  <strong>{prompt}</strong>
+  <ol>{steps.map(step=><li>{step}</li>)}</ol>
+  <details>
+    <summary>See what happens and why</summary>
+    <p>{result}</p>
+    <p>{why}</p>
+  </details>
+  <small>Can’t try it? Open the result above.</small>
+</section>
+<style>
+  .observation { font:1rem/1.52 var(--font-sans); overflow-wrap:anywhere }
+  .observation p { font:inherit; margin:.6rem 0 }
+  .observation .cue { color:var(--color-accent); font-weight:700; font-size:.85rem; margin:0 0 .4rem; letter-spacing:.05em; text-transform:uppercase }
+  ol { list-style:decimal; padding-inline-start:1.4rem; margin:.75rem 0 }
+  li { padding-inline-start:.25rem; margin-bottom:.55rem }
+  li::marker { color:var(--color-accent); font-weight:700 }
+  details { background:var(--color-accent-soft); border-radius:12px; padding:0 .8rem; margin-bottom:.5rem }
+  details[open] { padding-bottom:.4rem }
+  summary { padding:.75rem 0; min-height:44px; cursor:pointer; font-weight:650 }
+  details[open]+small { display:none }
+  small { color:var(--color-muted) }
+</style>

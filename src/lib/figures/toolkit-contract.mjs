@@ -15,7 +15,7 @@ export const FIGURE_SYMBOLS = Object.freeze({
   cable: 'M24 8h16v14H24ZM28 8V3M36 8V3M32 22v10c0 12-20 8-20 18 0 8 10 10 20 10h18',
   device: 'M14 14h36v26H14ZM6 46h52l-4 6H10Z',
 });
-export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain', 'scale-compare', 'number-model']);
+export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain', 'scale-compare', 'number-model', 'observation']);
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
   && [Object.prototype, null].includes(Object.getPrototypeOf(v));
 const only = (v, names) => Object.keys(v).every(key => names.includes(key));
@@ -32,6 +32,13 @@ const unique = labels => new Set(labels.map(s => s.trim().toLowerCase().replace(
  */
 export function validateToolkitData(type, data) {
   if (!object(data)) return ['Expected a structured toolkit data mapping.'];
+  if (type === 'observation') {
+    const {prompt,steps,result,why} = data;
+    return only(data,['prompt','steps','result','why']) && plain(prompt,120)
+      && Array.isArray(steps) && steps.length >= 1 && steps.length <= 4
+      && steps.every(step=>plain(step,140)) && unique(steps) && plain(result,180) && plain(why,240)
+      ? [] : ['Supply a prompt, 1–4 short steps, an expected observation and an explanation.'];
+  }
   if (type === 'number-model') {
     const {rule,input,output,stops} = data;
     return only(data,['rule','input','output','stops']) && ['doubling','square'].includes(rule)
