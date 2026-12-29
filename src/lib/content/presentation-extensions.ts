@@ -29,6 +29,7 @@ export type LessonFigure = FigureText & (
   | { type: 'orbital-motion'; data: { style: 'shared-free-fall' } }
   | { type: 'limit-chain'; data: { style: 'lowest-wins'; links: LimitLink[]; result: { label: string }; unit?: string } }
   | { type: 'scale-compare'; data: { shape: 'disc' | 'square'; unit: string; fixed: Measure; moving: Measure } }
+  | { type: 'number-model'; data: { rule: 'doubling' | 'square'; input: string; output: string; stops: { value: number; note: string }[] } }
   | { type: 'image'; src: string; width: number; height: number }
 );
 export interface LessonVisual {id:string;role:'lead'|'explanation'|'evidence';figure:LessonFigure;}

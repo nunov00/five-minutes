@@ -15,7 +15,7 @@ export const FIGURE_SYMBOLS = Object.freeze({
   cable: 'M24 8h16v14H24ZM28 8V3M36 8V3M32 22v10c0 12-20 8-20 18 0 8 10 10 20 10h18',
   device: 'M14 14h36v26H14ZM6 46h52l-4 6H10Z',
 });
-export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain', 'scale-compare']);
+export const TOOLKIT_TYPES = Object.freeze(['concept-flow', 'orbital-motion', 'limit-chain', 'scale-compare', 'number-model']);
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
   && [Object.prototype, null].includes(Object.getPrototypeOf(v));
 const only = (v, names) => Object.keys(v).every(key => names.includes(key));
@@ -32,6 +32,15 @@ const unique = labels => new Set(labels.map(s => s.trim().toLowerCase().replace(
  */
 export function validateToolkitData(type, data) {
   if (!object(data)) return ['Expected a structured toolkit data mapping.'];
+  if (type === 'number-model') {
+    const {rule,input,output,stops} = data;
+    return only(data,['rule','input','output','stops']) && ['doubling','square'].includes(rule)
+      && plain(input,30) && plain(output,30) && unique([input,output])
+      && Array.isArray(stops) && stops.length >= 2 && stops.length <= 6
+      && stops.every((s,i) => object(s) && only(s,['value','note']) && plain(s.note,160)
+        && Number.isInteger(s.value) && (rule==='square' ? s.value>=1 && s.value<=32 : s.value>=0 && s.value<=10)
+        && (!i || s.value>stops[i-1].value)) ? [] : ['Use a known rule, distinct labels and 2–6 increasing, annotated integer inputs.'];
+  }
   if (type === 'scale-compare') {
     const {fixed, moving} = data;
     const measure = v => object(v) && only(v, ['label', 'value']) && plain(v.label, 26)
