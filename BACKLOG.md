@@ -20,6 +20,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 ## Planned
 
 - **Shorten project instructions and remove obsolete code** — Follow test changes. Keep current operating instructions, compatibility and recovery.
+- **Compare a silent Coriolis animation with stills** — After the interactive trial is complete and evaluated, privately compare an eight-second captioned animation with matching stills on phones. Show the same glide from a fixed and a rotating viewpoint. With identical wording, check whether fresh readers can explain which path changes when rotation reverses and why. Record effort and file size. Keep stills if they work as well. No publication or change to lesson ranking.
 
 ## Blocked
 
