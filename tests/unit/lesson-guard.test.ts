@@ -326,6 +326,8 @@ function setRegistry(value: ReturnType<typeof fixture>, text: string) {
 const validActivity = {prompt:'Which direction?',options:['North','South'],answer:1,explanation:'Light arrives from the north.'};
 const activityCases: Array<[string,unknown,boolean]> = [
  ['valid prediction',validActivity,true],
+ ['tailored explanations',{...validActivity,responses:['Check the shadow.', 'The shadow points north.']},true],
+ ...[['One'],['One','Two','Three'],['One',' ONE '],['<img>','Two'],['One',3],['One','t'.repeat(181)],null].map((responses):[string,unknown,boolean]=>['invalid responses '+JSON.stringify(responses),{...validActivity,responses},false]),
  ['maximum text lengths',{...validActivity,prompt:'p'.repeat(140),options:['a'.repeat(80),'b'],explanation:'e'.repeat(400)},true],
  ['four choices and final answer',{...validActivity,options:['a','b','c','d'],answer:3},true],
  ['null',null,false],['array',[],false],['empty mapping',{},false],

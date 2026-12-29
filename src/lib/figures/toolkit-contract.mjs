@@ -85,3 +85,11 @@ export function validateToolkitData(type, data) {
   }
   return ['Unknown toolkit type.'];
 }
+
+// Optional, one plain-language response per prediction in the same order.
+export function validResponses(activity) {
+  if (!Object.hasOwn(activity, 'responses')) return true;
+  const {options, responses} = activity;
+  return Array.isArray(options) && Array.isArray(responses) && responses.length === options.length
+    && responses.every(note => plain(note, 180)) && unique(responses);
+}
