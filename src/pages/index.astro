@@ -1,4 +1,5 @@
 ---
+import FieldDemo from '../components/field/FieldDemo.astro';
 import { lessonArtwork } from '../lib/figures/artwork.mjs';
 import { lessonVisuals } from '../lib/figures/collection.mjs';
 import LessonDates from '../components/LessonDates.astro';
@@ -37,6 +38,7 @@ const earlier = selectEarlierLessons(manifest.catalogue, today.id).map((entry) =
   <section aria-labelledby="today-heading" data-lesson-id={today.id}>
     {editions.map(({ edition, path, presentation }) => (
       <article data-today-edition={edition}>
+        <FieldDemo slug={lesson.metadata.slug} />
         <a class="card featured-card" href={path} aria-labelledby="today-heading" aria-describedby="cover-dates">
           {!art.isFallback && lead?.type==='image' && <div class="print-frame"><img class="featured-art" src={lead.src} width={lead.width} height={lead.height} alt={lead.alt} decoding="async"/></div>}
           <div class="cover-copy">
