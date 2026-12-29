@@ -1,7 +1,7 @@
 ---
 title: Why does clear water leave a dark patch on a towel?
 description: Look at two loops of blue cotton, one wet and one dry. Which one sends more light back to your eyes?
-takeaway: A towel can change shade as the gaps between its fibres fill with water, even when the dye stays the same.
+takeaway: Water in the gaps between cotton fibres lets more light reach the same dye, so the towel looks darker.
 question: The edge of a wet patch dries first. Why might you see a dark centre with a lighter ring around it?
 answer: Air has returned to the gaps around the edge, so more light scatters back out there. Water still fills gaps in the centre, where the dye has more chances to absorb the light.
 searchTerms: [wet fabric, dark patches on clothes, light scattering, cotton fibres]
@@ -34,7 +34,7 @@ Water fills tiny gaps between the cotton fibres. Less light bounces back out of 
 
 Look at one dry loop of the towel. The thread in that loop contains many fine fibres, with air in between. Each time light meets a fibre, some of it reflects. The fibres face all sorts of directions, so they send light many ways. Some comes straight back out towards you.[^2]
 
-Now fill a gap with water. Light travels more slowly in water than in air.[^3] Light slows down sharply as it enters cotton from air. From water, it slows down much less. At the fibre, a smaller change in speed usually means less light reflects.[^4]
+Now fill a gap with water. Light travels fastest in air, more slowly in water and slowest in cotton.[^3][^4] The drop in speed is large from air to cotton and small from water to cotton. The smaller the change in speed, the less light usually reflects at the fibre.[^4]
 
 That gives more light a way deeper into the towel. Each time it enters another blue fibre, the dye gets another chance to absorb it. The dye stays the same. What changes is how often the light reaches it before it can escape.[^2]
 
