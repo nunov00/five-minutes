@@ -25,7 +25,7 @@ figures:
     height: 880
     afterParagraph: 5
     alt: A gold line turns back from a dry cotton fibre. In the wet cloth, a line continues deeper and ends inside a dyed fibre.
-    caption: The gold lines show two possible paths. Light can take either path in both patches, but it travels deeper more often in the wet one. Simplified view, not to scale.[^2]
+    caption: Both paths are possible in either patch. Light goes deeper more often in wet cloth. The dot marks where the dye absorbs the light. Simplified view, not to scale.[^2]
     description: The left panel shows air between the fibres. Some light reflects back out near the surface. On the right, water fills the gaps. The light shown here crosses the first fibre and reaches a second one, where the dye absorbs it. Both paths can occur in either panel.
 ---
 Put a drop of water on a thick blue cotton towel. As the water soaks in, a darker blue patch usually appears. How can a clear drop do that?[^1]
@@ -34,7 +34,7 @@ Water fills tiny gaps between the cotton fibres. Less light bounces back out of 
 
 Look at one dry loop of the towel. The thread in that loop contains many fine fibres, with air in between. Each time light meets a fibre, some of it reflects. The fibres face all sorts of directions, so they send light many ways. Some comes straight back out towards you.[^2]
 
-Now replace the air in a gap with water. The speed of light depends on the material it travels through.[^3] Light slows down as it enters cotton from air. It slows down much less as it enters cotton from water. With that closer match, less light reflects at each fibre.[^4]
+Now fill a gap with water. Light travels more slowly in water than in air.[^3] Light slows down sharply as it enters cotton from air. From water, it slows down much less. At the fibre, a smaller change in speed usually means less light reflects.[^4]
 
 That gives more light a way deeper into the towel. Each time it enters another blue fibre, the dye gets another chance to absorb it. The dye stays the same. What changes is how often the light reaches it before it can escape.[^2]
 
