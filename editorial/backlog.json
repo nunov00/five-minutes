@@ -1479,21 +1479,47 @@
         "Show how a rolling shutter exposes successive rows at different times. Derive the image from the motion of a straight blade and verify the scan direction.",
         "Compare with a simultaneous exposure. Distinguish skew from motion blur and avoid claims about every phone or camera."
       ]
+    },
+    {
+      "key": "idea-what-your-blind-spot-hides",
+      "kind": "new",
+      "slug": "what-your-blind-spot-hides",
+      "title": "Why can a dot disappear while the line through it stays put?",
+      "state": "queued",
+      "priority": 200,
+      "queuedAt": "2026-12-30T08:09:03Z",
+      "reason": "A missing dot is a puzzle. The unbroken line gives readers a way to tell what the eye misses from what the brain supplies.",
+      "criteria": [
+        "Offer an optional one-eye demonstration. Check which mark to watch, the spacing and the viewing distance on a phone. Repeat with a straight line through the dot.",
+        "Show the marked page and the possible view side by side for anyone who skips the test or sees no change. Explain where the optic nerve leaves the eye, how the brain fills in a simple pattern and what the other eye can see. Make no diagnostic claims."
+      ]
     }
   ],
   "pipeline": {
     "assessedAt": "2026-12-30T07:47:49Z",
-    "summary": "I screened all 63 queued records and found 13 distinct treatments ready to compare, including four possible transfers. Three fresh proposals bring the field to 16. All three earn places in this provisional ten. The house puzzle leads because readers can test its explanation immediately by removing the roof. Orbit stays near the top. A kitchen comparison moves ahead of the shooting example and sky colour. Calls and seasons return to the wider pool. The two parked drafts stay out. Check original pages before any transfer and preserve each withdrawn lesson’s identity for a substantial rewrite.",
+    "summary": "I compared 13 treatments from 63 queued records with six fresh proposals. Four additions earn places in this shortlist of eleven. The crossed square comes first because readers can check why two extra lines make it possible to draw. The vanishing dot moves into second ahead of the orbit scale. It offers a personal surprise, though the effect depends on how you look at the page. The scale shows what happens when the push from below disappears. Both beat waiting for a peach to ripen. Keep the sunlight and friendship proposals in the review record. Both parked drafts stay out. Check originals before any transfer and keep withdrawn lessons on their existing identities.",
     "ranking": [
       {
         "key": "idea-how-to-draw-a-house-in-one-stroke",
-        "headline": "Where should you start to draw this house in one stroke?",
-        "description": "Pick a corner. Trace the walls, roof and both diagonals without lifting your pen or tracing a line twice.",
-        "hook": "Take the roof off. Why does a simpler drawing become impossible?",
-        "rankReason": "The reader can try the puzzle in seconds and show a friend how to rule out a starting point without trying a single route. The same picture supplies the challenge, the clue and a second test.",
-        "relevance": "Mark the corners where lines meet. Every visit along the way needs a way in and a way out. Show a route between the two bottom corners and explain why four odd corners would defeat it.",
+        "headline": "Why does adding a roof make this puzzle possible?",
+        "description": "Try to draw a square and its two diagonals in one stroke. You cannot lift your pen or go over a line twice. Add two sloping lines to make a roof and try again.",
+        "hook": "Two extra lines give you a way out. Which corners did they change?",
+        "rankReason": "Even someone who knows the house by heart can investigate why the square defeats every route. Count at four corners to check the answer. The dot can stay visible and the falling scale takes imagination. Here the whole test fits on paper.",
+        "relevance": "Some readers know this house from a German rhyme. Begin with the crossed square. Mark the corners and go straight through the centre. Pair arrivals with departures. The roof changes four odd corners to two. Show a complete route between the bottom corners.",
         "evidenceUrls": [
           "https://adlecturenotes.dsteurer.org/euleriangraph/summary.pdf#page=4"
+        ]
+      },
+      {
+        "key": "idea-what-your-blind-spot-hides",
+        "headline": "Why can a dot disappear while the line through it stays put?",
+        "description": "Close your right eye. Watch a cross on the right with your left eye as you slowly bring the page closer. A dot to the left may vanish. Try again with a line through the dot.",
+        "hook": "If your eye misses part of the page, why might you still see a complete line?",
+        "rankReason": "The reader can catch their own vision filling in a pattern. That is a more immediate surprise than picturing a scale in orbit. Unlike the house puzzle, it depends on the size of the marks, a steady gaze and the right distance.",
+        "relevance": "Show both the printed marks and a possible view without the dot, with a text explanation for readers who skip the test or see no change. The retina has no light receptors where the optic nerve exits. The surrounding line gives the brain a clue about what belongs in the gap.",
+        "evidenceUrls": [
+          "https://www.exploratorium.edu/snacks/blind-spot",
+          "https://isle.hanover.edu/Ch03Eye/Ch03BlindSpot.html"
         ]
       },
       {
@@ -1501,7 +1527,7 @@
         "headline": "Why would a scale read zero in orbit if gravity is still strong?",
         "description": "Put a box on a scale. Now let both fall together. What happened to the push that moved the needle?",
         "hook": "Near the space station, Earth still pulls almost as hard as it does at the surface. Where did the reading go?",
-        "rankReason": "An ordinary scale makes the puzzle of weightlessness personal. A reader can predict what it shows, though following the shared fall takes more imagination than checking the house with a fingertip.",
+        "rankReason": "A falling scale gives a familiar object a surprising reading. The reader has to imagine losing the push from below. The house and the dot both offer a test on the page, but the scale gives a quicker answer than waiting for the fruit.",
         "relevance": "Rewrite the withdrawn orbit lesson on its existing identity. Compare a supported box with an ideal freely falling box and scale, distinguish contact force from gravity and account for small disturbances in orbit.",
         "evidenceUrls": [
           "https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/",
@@ -1525,7 +1551,7 @@
         "headline": "How can every group improve while the total gets worse?",
         "description": "Compare a player’s close and distant shots in two sessions. Count the baskets for each distance, then pool the attempts.",
         "hook": "Accuracy improved at both distances. How could the player miss a larger share of shots overall?",
-        "rankReason": "A change in the mix of shots can reverse the comparison. A reader can test this surprising claim in two small rows of dots. Comparing four fractions takes more work than the first three puzzles.",
+        "rankReason": "A change in the mix of shots can reverse the comparison. Readers can test this claim in two small rows of dots. Tracking four fractions takes more work than comparing two bags or counting lines at a corner.",
         "relevance": "Use invented counts to illustrate the textbook reversal. A change in the mix alone tells us little about the cause of better shooting. Compare the original catalogue entry before transfer.",
         "evidenceUrls": [
           "https://web.viu.ca/corrin/Forest_Measures/MATH182Text.pdf#page=105"
