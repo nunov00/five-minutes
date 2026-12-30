@@ -1,7 +1,7 @@
 import { test, expect } from './support/fixtures';
 
 const route = '/figure-fixtures/discover/phone';
-const house = '/adult/how-to-draw-a-house-in-one-stroke/';
+const house = '/adult/how-to-draw-a-house-in-one-stroke';
 
 test('the crossed square gets stuck but the house can be traced in one stroke', async ({ page, hasTouch }) => {
   await page.goto(house);
