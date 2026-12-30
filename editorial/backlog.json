@@ -1443,14 +1443,17 @@
       "kind": "new",
       "slug": "how-to-draw-a-house-in-one-stroke",
       "title": "Where should you start to draw this house in one stroke?",
-      "state": "queued",
+      "state": "complete",
       "priority": 200,
       "queuedAt": "2026-12-30T07:47:49Z",
       "reason": "Give readers a puzzle they can solve by counting the lines at each corner. Removing the roof changes the answer.",
       "criteria": [
         "Use a square with both diagonals and a roof. Mark the five corners, keep the centre crossing distinct and trace each of the eight lines exactly once without lifting the pen.",
         "Explain how arrivals pair with departures. Verify the two possible starts, show a complete route and test the connected square without its roof."
-      ]
+      ],
+      "completedAt": "2026-12-30T09:35:00+01:00",
+      "destinationId": "f3bc4bb4-aa28-49ce-8d41-1228e98a983d",
+      "destinationSlug": "how-to-draw-a-house-in-one-stroke"
     },
     {
       "key": "idea-why-a-banana-ripens-a-peach",
@@ -1499,17 +1502,6 @@
     "assessedAt": "2026-12-30T07:47:49Z",
     "summary": "I compared 13 treatments from 63 queued records with six fresh proposals. Four additions earn places in this shortlist of eleven. The crossed square comes first because readers can check why two extra lines make it possible to draw. The vanishing dot moves into second ahead of the orbit scale. It offers a personal surprise, though the effect depends on how you look at the page. The scale shows what happens when the push from below disappears. Both beat waiting for a peach to ripen. Keep the sunlight and friendship proposals in the review record. Both parked drafts stay out. Check originals before any transfer and keep withdrawn lessons on their existing identities.",
     "ranking": [
-      {
-        "key": "idea-how-to-draw-a-house-in-one-stroke",
-        "headline": "Why does adding a roof make this puzzle possible?",
-        "description": "Try to draw a square and its two diagonals in one stroke. You cannot lift your pen or go over a line twice. Add two sloping lines to make a roof and try again.",
-        "hook": "Two extra lines give you a way out. Which corners did they change?",
-        "rankReason": "Even someone who knows the house by heart can investigate why the square defeats every route. Count at four corners to check the answer. The dot can stay visible and the falling scale takes imagination. Here the whole test fits on paper.",
-        "relevance": "Some readers know this house from a German rhyme. Begin with the crossed square. Mark the corners and go straight through the centre. Pair arrivals with departures. The roof changes four odd corners to two. Show a complete route between the bottom corners.",
-        "evidenceUrls": [
-          "https://adlecturenotes.dsteurer.org/euleriangraph/summary.pdf#page=4"
-        ]
-      },
       {
         "key": "idea-what-your-blind-spot-hides",
         "headline": "Why can a dot disappear while the line through it stays put?",
