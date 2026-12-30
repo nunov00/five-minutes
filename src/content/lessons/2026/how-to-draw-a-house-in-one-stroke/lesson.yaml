@@ -1,0 +1,32 @@
+schemaVersion: 2
+id: f3bc4bb4-aa28-49ce-8d41-1228e98a983d
+slug: how-to-draw-a-house-in-one-stroke
+aliases: []
+publishedAt: '2026-12-30T09:35:00+01:00'
+topic: mathematics-thinking
+subtopic: mathematics
+concepts: [graph-theory, eulerian-paths, parity]
+related:
+  manual: []
+  exclude: []
+sources:
+  - title: David Steurer, Graphs and Eulerian tours (edited 2020, taught 2021)
+    publisher: David Steurer
+    url: https://adlecturenotes.dsteurer.org/euleriangraph/summary.pdf#page=4
+    accessedAt: '2026-12-30'
+    note: Pages 3–5 explain why arrivals pair with departures and show the five corners of the house. The crossed square and the route that starts by drawing its outline are worked examples here.
+imageRights:
+  - src: /lesson-media/how-to-draw-a-house-in-one-stroke-vlead.webp
+    origin: original-code
+    creator: Five Minutes
+    licence: Original project artwork drawn for Five Minutes.
+    evidence: Original geometric drawing of the puzzle on squared paper with a carved pencil. Drawn locally on 30 December 2026 with seeded textures and exported via sharp. Issue 210 comment 8214938665. No input artwork or image generation service. WebP SHA-256 16171490259415da5347bcd082032531ed33d8aa85f8f6d51bd11b7123c45066.
+  - src: /lesson-media/how-to-draw-a-house-in-one-stroke-vcounts.webp
+    origin: original-code
+    creator: Five Minutes
+    licence: Original project artwork drawn for Five Minutes.
+    evidence: Original paired diagrams with custom digits and line counts calculated from endpoints, following the rule on pages 3–4 of Steurer. Drawn locally on 30 December 2026 and exported via sharp. Issue 210 comment 8214938665. No input artwork or image generation service. WebP SHA-256 0ff05d7740786e585749da1168d509dd7ec253abcd8902fe95434efe710a26ed.
+provenance:
+  createdAt: '2026-12-30T08:27:20.803Z'
+  createdBy: { type: ai, provider: openai, model: gpt-6, promptVersion: rolling-2026-12-30 }
+  reviews: []
