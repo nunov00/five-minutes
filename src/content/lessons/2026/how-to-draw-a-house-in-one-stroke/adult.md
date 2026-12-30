@@ -30,6 +30,16 @@ figures:
       afterParagraph: 6
       alt: The crossed square has a 3 at every corner. The house has a 4 at each top corner of the square, a 2 at the peak and a 3 at each bottom corner.
       caption: Each number counts the lines that meet there. The dark dots show odd numbers.[^1]
+  - id: route
+    role: explanation
+    figure:
+      type: image
+      src: /lesson-media/how-to-draw-a-house-in-one-stroke-vroute.png
+      width: 1320
+      height: 1320
+      afterParagraph: 8
+      alt: From the bottom left, go right, up, left and down. Cross to the top right, follow both roof slopes to the top left, then cross to the bottom right.
+      caption: Follow the arrows from one picture to the next without lifting your pencil.[^1]
 ---
 Start with the square and its X. Can you trace every line exactly once without lifting your pencil? Now try the house.
 
@@ -49,8 +59,8 @@ The roof adds one line at each top corner. Each now has four lines, enough for t
 
 ## Try all eight lines
 
-Start at the bottom left and draw the whole square. Go right, up, left and down. You are back where you started.
+Start at the bottom left. Draw the square by going right, up, left and down.
 
-Draw a diagonal up to the top right. Follow the roof over the peak to the top left. Draw the other diagonal down to the bottom right. To start on the right instead, follow the same route backwards.[^1]
+Draw a diagonal to the top right. Follow the roof over the peak to the top left. Take the other diagonal to the bottom right. To start on the right, follow the arrows backwards.[^1]
 
 The roof carries your pencil from one diagonal of the X to the other.
