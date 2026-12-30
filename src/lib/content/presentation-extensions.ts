@@ -13,6 +13,11 @@ export interface FigureText {
 }
 export interface FlowStep { label: string; detail?: string; }
 interface Measure { label: string; value: number }
+export interface TraceDrawing {
+  label: string;
+  dots: { id: string; x: number; y: number }[];
+  lines: [string, string][];
+}
 export interface ComparisonItem { label: string; value: number; display: string; }
 export interface ComparisonGuide {
   label: string;
@@ -31,6 +36,7 @@ export type LessonFigure = FigureText & (
   | { type: 'scale-compare'; data: { shape: 'disc' | 'square'; unit: string; fixed: Measure; moving: Measure } }
   | { type: 'number-model'; data: { rule: 'doubling' | 'square'; input: string; output: string; stops: { value: number; note: string }[] } }
   | { type: 'observation'; data: { prompt: string; steps: string[]; result: string; why: string } }
+  | { type: 'path-tracing'; data: { drawings: TraceDrawing[]; allowRepeat?: boolean; degreeHint?: boolean } }
   | { type: 'image'; src: string; width: number; height: number }
 );
 export interface LessonVisual {id:string;role:'lead'|'explanation'|'evidence';figure:LessonFigure;}

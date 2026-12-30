@@ -1,5 +1,5 @@
-// Static activities 1.0.0. Accept decoded, inert data only.
-export const figureTypes = Object.freeze(['scale-compare', 'number-model', 'observation']);
+// Static activities 1.1.0. Accept decoded, inert data only.
+export const figureTypes = Object.freeze(['scale-compare', 'number-model', 'observation', 'path-tracing']);
 const object = (v) =>
   v !== null &&
   typeof v === 'object' &&
@@ -23,6 +23,7 @@ const unique = (labels) =>
 /** Return diagnostic strings for the host's build and editorial checks. */
 export function validateFigure(type, data) {
   if (!object(data)) return ['Expected a structured toolkit data mapping.'];
+  if (type === 'path-tracing') return validateTracing(data);
   if (type === 'observation') {
     const { prompt, steps, result, why } = data;
     return only(data, ['prompt', 'steps', 'result', 'why']) &&
@@ -113,4 +114,45 @@ export function validPrediction(activity) {
     answer < options.length &&
     validResponses(activity)
   );
+}
+
+// Small, straight, undirected graphs in a fixed 300 × 300 coordinate space.
+function validateTracing(data) {
+  const { drawings, allowRepeat = false, degreeHint = false } = data;
+  const validDrawing = (drawing) => {
+    if (!object(drawing) || !only(drawing, ['label', 'dots', 'lines'])) return false;
+    const { label, dots, lines } = drawing;
+    if (!plain(label, 40) || !Array.isArray(dots) || dots.length < 2 || dots.length > 12 ||
+        !Array.isArray(lines) || lines.length < 1 || lines.length > 30) return false;
+    if (!Array.from(dots).every((dot, i) => object(dot) && only(dot, ['id', 'x', 'y']) &&
+        typeof dot.id === 'string' && /^[A-Za-z0-9]{1,3}$/.test(dot.id) &&
+        Number.isInteger(dot.x) && dot.x >= 30 && dot.x <= 270 &&
+        Number.isInteger(dot.y) && dot.y >= 30 && dot.y <= 270 &&
+        dots.slice(0, i).every(other => Math.hypot(dot.x - other.x, dot.y - other.y) >= 60))) return false;
+    const ids = dots.map(dot => dot.id);
+    if (!unique(ids)) return false;
+    if (!Array.from(lines).every(line => Array.isArray(line) && line.length === 2 &&
+        ids.includes(line[0]) && ids.includes(line[1]) && line[0] !== line[1])) return false;
+    if (new Set(lines.map(line => [...line].sort().join('-'))).size !== lines.length) return false;
+    // Every dot must be reachable. Keep unrelated dots away from a segment, and split explicit junctions.
+    const reached = new Set([ids[0]]);
+    for (const _ of ids) for (const [a, b] of lines) {
+      if (reached.has(a) || reached.has(b)) { reached.add(a); reached.add(b); }
+    }
+    if (reached.size !== ids.length) return false;
+    return lines.every(([a, b]) => {
+      const p = dots[ids.indexOf(a)], q = dots[ids.indexOf(b)];
+      const dx = q.x - p.x, dy = q.y - p.y;
+      return dots.every(r => {
+        if (r.id === a || r.id === b) return true;
+        const t = Math.max(0, Math.min(1, ((r.x - p.x) * dx + (r.y - p.y) * dy) / (dx*dx + dy*dy)));
+        return Math.hypot(r.x - p.x - t * dx, r.y - p.y - t * dy) >= 35;
+      });
+    });
+  };
+  return only(data, ['drawings', 'allowRepeat', 'degreeHint']) &&
+    typeof allowRepeat === 'boolean' && typeof degreeHint === 'boolean' &&
+    Array.isArray(drawings) && drawings.length >= 1 && drawings.length <= 4 &&
+    Array.from(drawings).every(validDrawing) && unique(drawings.map(d => d.label))
+    ? [] : ['Use 1–4 named connected drawings with 2–12 separated dots, 1–30 distinct undirected lines, and optional boolean repeat and degree hints. Split lines at explicit junctions.'];
 }

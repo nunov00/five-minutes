@@ -106,9 +106,9 @@ data:
 
 Check every choice, number, label, note and step against the sources in the usual figure assessment. Verify touch, keyboard, replay, motion preferences and the complete no-script reading. Keep a fixed reference visible. Reject changes that hide the cause, require a second explanation to operate or imply unsupported precision. Authoring examples here are illustrative and confer no approval to publish.
 
-## Four ways to test an idea
+## Five ways to test an idea
 
-The three figures below fit the existing explanation or evidence positions. Give them the usual caption, alt text and paragraph position. Use the regular activity slot for a prediction. These examples are alternatives. Keep every claim and the reason for it understandable if the reader skips the interaction.
+The four figures below fit the existing explanation or evidence positions. Give them the usual caption, alt text and paragraph position. Use the regular activity slot for a prediction. These examples are alternatives. Keep every claim and the reason for it understandable if the reader skips the interaction.
 
 **Slide two shapes together.** Measure diameters of discs or sides of squares in one unit. The striped shape moves horizontally without changing size. Try the arrow keys, Home and End or the Overlap and Reset buttons. With scripts off the labelled comparison stays side by side. Check lengths against the source. Comparing areas requires a separate calculation.
 
@@ -177,6 +177,27 @@ data:
 
 Use a prompt up to 120 characters, 1–4 distinct steps of up to 140 each, a result up to 180 and a reason up to 240. The browser examples at `/figure-fixtures/discover/phone` exist only in the test build.
 
+**Trace a path.** Let readers try a route before explaining what makes it possible. The [house puzzle](../../src/components/field/HouseTrace.astro) adds a roof to the crossed square. Future lessons can use the same control directly in a structured figure.
+
+```yaml
+type: path-tracing
+alt: A triangle with a dot at each corner.
+caption: Can you finish where you started?
+afterParagraph: 1
+data:
+  drawings:
+    - label: Triangle
+      dots:
+        - {id: A, x: 54, y: 246}
+        - {id: B, x: 246, y: 246}
+        - {id: C, x: 150, y: 54}
+      lines: [[A, B], [B, C], [C, A]]
+```
+
+Use 1–4 distinct drawing names (up to 40 characters each), 2–12 connected dots per drawing and 1–30 unique undirected lines. Dot IDs are 1–3 letters or digits (ASCII). Use whole numbers from 30 to 270 on a 300-unit square. Separate dots by at least 60 units and keep each line at least 35 units from unrelated dots. Only dots are junctions. Split a line at every intended junction. Under `data`, set `degreeHint: true` to offer line counts or `allowRepeat: true` to permit retracing. Both default to false.
+
+Try dragging from a dot, tapping in order, Tab with Enter or Space, Undo, Reset and any drawing switch. Switching clears the stroke. Compare the connection lists and paper version without scripts. Check the reasoning and the route independently. One failed attempt cannot establish impossibility.
+
 ## Multiple positioned visuals (ADR-0014)
 
 Keep the singular `figure` for unchanged lessons. A presentation may instead supply `figures`, one to five `{id, role, figure}` records; never both fields. IDs are unique, at most 20 characters. Roles are `lead`, `explanation` or `evidence`; a single optional lead must be a raster. Each inner figure uses the same closed representation and requires `afterParagraph`. Lead artwork displays its caption and alt text. A supplied description appears as a disclosure for explanation and evidence roles and for legacy singular figures. Placement follows actual top-level prose paragraphs; ties retain array order. Raster originals can hold purpose-drawn diagrams when app-owned types are unsuitable. Do not force the topic into generic icons.
@@ -208,7 +229,9 @@ Also state in the PR why a toolkit figure was unsuitable. Prefer original code-d
 
 ## Visual gaps and review
 
-When a useful diagram remains unavailable after assessing both structured and image options, record `VISUAL GAP` in the PR with the relationship to explain, a proposed diagram and the precise missing capability or evidence. The Reviewer searches for an existing matching follow-up and creates/updates one ordinary issue rather than generating duplicates. This is a record of missing capability, not authority to expand the renderer/schema/guard in the scheduled task. Normal technical review is still required for such changes.
+Record a useful missing diagram, interaction or piece of evidence as a `VISUAL GAP` on the lesson PR. The reviewer checks for an existing follow-up and links or updates it, opening one ordinary issue only if needed. Include the proposed reader action, expected insight and precise limitation. Keep teaching with supported tools.
+
+At the next authorised product backlog update, the lead checks new gaps against the shared tools and existing work after reconciling owner decisions. For a genuinely reusable missing capability, add one public-safe line under **Proposed** in [BACKLOG.md](../../BACKLOG.md) with the teaching need, likely reuse and a simple way to test it. Link related examples to the existing follow-up. Keep one-off evidence problems with the lesson. Respect rejected and completed decisions. Only the owner can approve, prioritise or reopen work. This changes neither lesson ranking nor publication. Editorial workers never edit the product backlog or implement new controls.
 
 Review every included figure at 320/393/1440 px in the active presentation: source support, meaningful symbols/relationships, readable text, no overlap/clipping/overflow, captions/alt/full-text equivalence and correct placement. Check light/dark and no-JavaScript behaviour. For a raster, verify successful decoding and exact natural dimensions. A confused, inaccurate or decorative diagram is an IMPORTANT finding, even when every geometry test passes. Apply EDITORIAL's **Explanatory figure rules** too: a figure brief naming the reader's takeaway, what should catch the eye, the visual treatment and specific finishing choices, recognisable objects rather than labelled boxes, about eight words of labels at most as guidance, and no legend needed to say what a drawing's parts are (a short key for chart series is fine). Judge each figure in its role at phone width in the article: clear focal point, immediate understanding, deliberate styling. A correct but unattractive or hard-to-read explanatory figure is `FIGURE: REWORK` and ARTWORK: REWORK. The existing `FIGURE: PASS/OMIT/REWORK` record remains required.
 
@@ -233,6 +256,6 @@ When editing either explanation, check the predictions, wording, geometry and an
 
 [Activity.astro](../../src/components/reading/Activity.astro) supplies checked data and a unique page ID to the [pinned modules](../../src/lib/activities/release.json). These produce escaped HTML during the static build. Loaders and the trusted lesson guard share the same figure and reply checks. The surrounding lesson rules, editorial checks, captions, placement and theme belong here. Lesson files cannot supply HTML, scripts, formulas or style settings.
 
-Test reusable controls, data rules and calculations in the shared distribution. Here, check the four activities in the lesson layout, including the theme, keyboard and touch access, no-script reading, answer reset and the trusted content boundary. Keep the towel and map journeys here because they use app-specific code.
+Test reusable controls, data rules and calculations in the shared distribution. Here, check the five activities in the lesson layout, including the theme, keyboard and touch access, no-script reading, answer reset and the trusted content boundary. Keep the towel and map journeys here because they use app-specific code.
 
 Update all four files and the release manifest together from a reviewed distribution in a product PR. Verify the version and hashes against the source before copying. The local test detects drift. Keep customisations in the host. Run the normal guard, clean builds and browser checks, including the older prediction format and the phone examples with scripts disabled. Compare the old and new renders before release. Restore the last reviewed set as a unit if necessary. No remote package, credentials or runtime fetch are involved.
