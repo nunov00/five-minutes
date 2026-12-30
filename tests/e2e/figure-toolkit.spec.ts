@@ -49,7 +49,8 @@ test('toolkit figures remain available without scripts and with enlarged text',a
 // Check every eligible figure on the actual reading page, loading it once per width.
 const usesToolkit = (figure: LessonFigure) =>
   figure.type === 'image' || figure.type === 'number-model' || figure.type === 'scale-compare' ||
-  figure.type === 'observation' || figure.type === 'concept-flow' || figure.type === 'orbital-motion' ||
+  figure.type === 'observation' || figure.type === 'path-tracing' ||
+  figure.type === 'concept-flow' || figure.type === 'orbital-motion' ||
   figure.type === 'limit-chain' || (figure.type === 'comparison-bars' && figure.data.style === 'proportional');
 
 const toolkitLessons = (await loadPublishedLessons('src/content/lessons', routeOwnership))
@@ -69,7 +70,11 @@ for (const lesson of toolkitLessons) {
           const { figure, role } = visual;
           const rendered = page.locator(`[aria-labelledby="figure-adult-${id}-${visual.id}-caption"]`);
           await rendered.scrollIntoViewIfNeeded();
-          await expect(rendered.getByRole(figure.type === 'observation' ? 'region' : 'img')).toHaveAccessibleName(figure.alt);
+          if (figure.type === 'path-tracing') {
+            await expect(rendered.getByRole('region', { name: figure.alt, exact: true })).toBeVisible();
+          } else {
+            await expect(rendered.getByRole(figure.type === 'observation' ? 'region' : 'img')).toHaveAccessibleName(figure.alt);
+          }
           await expect(rendered.locator('.figure-description')).toHaveCount(figure.description && role !== 'lead' ? 1 : 0);
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
           if (figure.type === 'image') {

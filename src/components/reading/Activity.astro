@@ -3,9 +3,10 @@ import type { LessonFigure, TeenActivity } from '../../lib/content/presentation-
 import { renderFigure, renderPrediction } from '../../lib/activities/render.mjs';
 import '../../lib/activities/activities.css';
 
+type ActivityFigure = Extract<LessonFigure, { type: 'scale-compare' | 'number-model' | 'observation' | 'path-tracing' }>;
 type Props = { id: string } & (
   | { activity: TeenActivity }
-  | { figure: Extract<LessonFigure, { type: 'scale-compare' | 'number-model' | 'observation' }> }
+  | { figure: ActivityFigure }
 );
 const props = Astro.props;
 // Only these renderers produce markup. The loader and guard still check the full lesson.

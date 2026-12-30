@@ -3,6 +3,7 @@ export function enhance(container = document) {
   comparisons(container);
   models(container);
   predictions(container);
+  traces(container);
 }
 
 function comparisons(container) {
@@ -121,4 +122,158 @@ function predictions(container) {
     if (!persisted) return;
     for (const activity of activities) resetActivity(activity);
   });
+}
+
+// A path is a list of dot indices. The same undirected edge is used in both directions.
+function traces(container) {
+  for (const root of container.querySelectorAll('[data-path-tracing]')) {
+    const ui = root.querySelector('[data-trace-interactive]');
+    if (!ui.hidden) continue;
+    const panels = [...root.querySelectorAll('[data-trace-panel]')];
+    const status = root.querySelector('[data-trace-status]');
+    const undo = root.querySelector('[data-trace-undo]');
+    const reset = root.querySelector('[data-trace-reset]');
+    const hint = root.querySelector('[data-trace-hint]');
+    const repeat = root.dataset.repeat === 'true';
+    let panel, dots, edges, path = [], drag;
+    const edgeBetween = (a, b) => edges.find(edge =>
+      (edge.a === a && edge.b === b) || (edge.a === b && edge.b === a));
+    const usedEdges = () => new Set(path.slice(1).map((b,i) => edgeBetween(path[i], b)));
+    const current = () => path.at(-1);
+
+    function paint(message = '') {
+      const used = usedEdges();
+      const here = current();
+      const next = dots.map((dot, i) => {
+        const edge = edgeBetween(here, i);
+        if (i === here) dot.setAttribute('aria-current', 'step');
+        else dot.removeAttribute('aria-current');
+        return edge && (repeat || !used.has(edge)) ? dot.dataset.name : null;
+      }).filter(Boolean);
+      edges.forEach(edge => edge.el.toggleAttribute('data-traced', used.has(edge)));
+      undo.disabled = reset.disabled = !path.length;
+      const progress = `${used.size} of ${edges.length} lines. `;
+      const state = used.size === edges.length ? 'Complete! You traced every line.' :
+        here === undefined ? 'Choose a starting dot.' :
+        !next.length ? `Dead end at dot ${dots[here].dataset.name}. Undo or reset to try again.` :
+        `At dot ${dots[here].dataset.name}. Next: ${next.join(', ')}.`;
+      status.textContent = progress + (message ? message + ' ' : '') + state;
+    }
+
+    function moveTo(index) {
+      const here = current();
+      if (index === here) return true;
+      const used = usedEdges();
+      if (used.size === edges.length) return false;
+      if (here !== undefined) {
+        const edge = edgeBetween(here, index);
+        if (!edge || (!repeat && used.has(edge))) {
+          paint(edge ? 'That line is already used.' : 'Those dots are not connected.');
+          return false;
+        }
+      }
+      path.push(index);
+      paint();
+      return true;
+    }
+
+    function endDrag() {
+      if (!drag) return;
+      const { target, id } = drag;
+      drag = undefined;
+      if (target.hasPointerCapture(id)) target.releasePointerCapture(id);
+    }
+
+    function selectPanel(index) {
+      endDrag();
+      // Switching starts fresh, including the hidden drawing's current marker.
+      if (panel) {
+        dots.forEach(dot => dot.removeAttribute('aria-current'));
+        edges.forEach(edge => edge.el.removeAttribute('data-traced'));
+      }
+      panel = panels[index];
+      panels.forEach(p => p.hidden = p !== panel);
+      dots = [...panel.querySelectorAll('[data-trace-dot]')];
+      edges = [...panel.querySelectorAll('[data-trace-line]')].map(el =>
+        ({ el, a: Number(el.dataset.from), b: Number(el.dataset.to) }));
+      path = [];
+      paint();
+    }
+
+    // Pointer capture keeps movement on the starting button. Hit test the swept
+    // segment in screen coordinates so a quick move can still pass through a dot.
+    function traceTo(e) {
+      if (drag?.id !== e.pointerId) return;
+      if (drag.tapOnly) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 12) drag.moved = true;
+        return;
+      }
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      const length2 = dx * dx + dy * dy;
+      if (!length2) return;
+      const hits = dots.map((dot, index) => {
+        const box = dot.getBoundingClientRect();
+        const x = box.x + box.width / 2, y = box.y + box.height / 2;
+        const t = Math.max(0, Math.min(1, ((x - drag.x) * dx + (y - drag.y) * dy) / length2));
+        const distance = Math.hypot(x - drag.x - t * dx, y - drag.y - t * dy);
+        return { index, t, distance, radius: Math.min(box.width, box.height) / 2 };
+      }).filter(hit => hit.distance <= hit.radius).sort((a,b) => a.t - b.t || a.distance - b.distance);
+      for (const hit of hits) {
+        if (hit.index !== drag.lastDot) {
+          moveTo(hit.index);
+          drag.lastDot = hit.index;
+        }
+      }
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+    }
+
+    for (const p of panels) {
+      for (const dot of p.querySelectorAll('[data-trace-dot]')) {
+        const index = Number(dot.dataset.traceDot);
+        dot.addEventListener('pointerdown', e => {
+          if (drag || !e.isPrimary || e.button !== 0) return;
+          const tapOnly = current() !== undefined && current() !== index;
+          if (!tapOnly && !moveTo(index)) return;
+          dot.setPointerCapture(e.pointerId);
+          drag = { target: dot, id: e.pointerId, x: e.clientX, y: e.clientY, lastDot: index, tapOnly };
+        });
+        dot.addEventListener('pointermove', traceTo);
+        dot.addEventListener('pointerup', e => {
+          if (drag?.id !== e.pointerId) return;
+          traceTo(e);
+          if (drag.tapOnly && !drag.moved) moveTo(index);
+          endDrag();
+        });
+        for (const type of ['pointercancel', 'lostpointercapture'])
+          dot.addEventListener(type, e => { if (drag?.id === e.pointerId) endDrag(); });
+        // Pointer selection happened on pointerdown; the synthesized click must
+        // not repeat it. Native keyboard / assistive activation has detail zero.
+        dot.addEventListener('click', e => {
+          if (e.detail === 0 && !drag) moveTo(index);
+        });
+        dot.hidden = false;
+      }
+      p.querySelectorAll('[data-trace-static-dot]').forEach(el => el.setAttribute('display', 'none'));
+    }
+    root.querySelector('[data-trace-switch]')?.addEventListener('change', e => selectPanel(Number(e.target.value)));
+    undo.addEventListener('click', () => { endDrag(); path.pop(); paint(); });
+    reset.addEventListener('click', () => { endDrag(); path = []; paint(); });
+    if (hint) hint.addEventListener('click', () => {
+      const shown = hint.getAttribute('aria-pressed') !== 'true';
+      hint.setAttribute('aria-pressed', String(shown));
+      hint.textContent = shown ? 'Hide line counts' : 'Show line counts';
+      root.querySelectorAll('[data-trace-degree]').forEach(el => {
+        el.hidden = !shown;
+        const dot = el.parentElement;
+        dot.setAttribute('aria-label', 'Dot ' + dot.dataset.name + (shown ? ', ' + el.textContent + ' connected lines' : ''));
+      });
+    });
+    window.addEventListener('blur', endDrag);
+    window.addEventListener('pagehide', endDrag);
+    selectPanel(Number(root.querySelector('[data-trace-switch]')?.value ?? 0));
+    root.querySelector('[data-trace-fallback]').hidden = true;
+    root.querySelector('[data-trace-actions]').hidden = false;
+    ui.hidden = false;
+  }
 }

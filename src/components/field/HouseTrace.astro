@@ -1,0 +1,33 @@
+---
+import Activity from '../reading/Activity.astro';
+import type { TraceDrawing } from '../../lib/content/presentation-extensions';
+
+// The X crosses without a junction. Adding the roof leaves all six original lines intact.
+const square: TraceDrawing = {
+  label: 'Square',
+  dots: [
+    { id: 'A', x: 54, y: 246 }, { id: 'B', x: 246, y: 246 },
+    { id: 'C', x: 246, y: 54 }, { id: 'D', x: 54, y: 54 },
+  ],
+  lines: [['A','B'], ['B','C'], ['C','D'], ['D','A'], ['A','C'], ['B','D']],
+};
+const house: TraceDrawing = {
+  label: 'House',
+  dots: [
+    { id: 'A', x: 72, y: 264 }, { id: 'B', x: 228, y: 264 },
+    { id: 'C', x: 228, y: 108 }, { id: 'D', x: 72, y: 108 },
+    { id: 'E', x: 150, y: 36 },
+  ],
+  lines: [...square.lines, ['C','E'], ['E','D']],
+};
+const puzzle = {
+  type: 'path-tracing' as const,
+  alt: 'Try the square with an X, then the same puzzle with a roof.',
+  caption: 'Try the square first. Then switch to House. Which corners change?',
+  data: { drawings: [square, house], degreeHint: true },
+};
+---
+<figure class="house-puzzle" data-figure-type="path-tracing">
+  <Activity id="one-stroke" figure={puzzle} />
+  <figcaption>{puzzle.caption}</figcaption>
+</figure>

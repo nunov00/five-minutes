@@ -363,6 +363,11 @@ const scale = {shape:'disc',unit:'m',fixed:{label:'Large',value:4},moving:{label
 const model = {rule:'doubling',input:'Folds',output:'Layers',stops:[{value:0,note:'Start'},{value:10,note:'End'}]};
 const observation = {prompt:'Try a comparison',steps:['Look','Compare'],result:'They differ.',why:'The distance changed.'};
 describe('interactive figures use the same closed format on both sides of submission',()=>{
+  const drawing = {
+    label: 'Triangle',
+    dots: [{id:'A',x:50,y:250},{id:'B',x:250,y:250},{id:'C',x:150,y:50}],
+    lines: [['A','B'],['B','C'],['C','A']],
+  };
   const invalid:[string,unknown][]=[
     ...[{shape:'ellipse'},{fixed:null},{moving:{label:' large ',value:2}},{unit:'<em>'},
       ...[0,-1,'1',.0001,17,Infinity].map(value=>({moving:{label:'Other',value}})),
@@ -371,9 +376,15 @@ describe('interactive figures use the same closed format on both sides of submis
       ...[[-1,0],[1,2.1],[4,3],[0,0],[0,11],[1,2,3,4,5,6,7]].map(list=>({stops:list.map(value=>({value,note:'Check'}))})),
       {rule:'square'}, {stops:[model.stops[0],{value:1,note:'<svg>'}]}].map((x):[string,unknown]=>['number-model',{...model,...x}]),
     ...[{steps:[]},{steps:['A','a ']},{steps:['1','2','3','4','5']},{steps:['[link](x)']},
-      {result:''},{why:'a'.repeat(241)},{sensor:true}].map((x):[string,unknown]=>['observation',{...observation,...x}])
+      {result:''},{why:'a'.repeat(241)},{sensor:true}].map((x):[string,unknown]=>['observation',{...observation,...x}]),
+    ['path-tracing',{drawings:[drawing],allowRepeat:'false'}],
+    ['path-tracing',{drawings:[drawing],script:'run()'}],
+    ...[{label:'<svg>'},{dots:[...drawing.dots,{id:'D',x:150,y:250}],lines:[...drawing.lines,['C','D']]},
+      {lines:[['A','B']]},{lines:[...drawing.lines,['B','A']]},{lines:[...drawing.lines,['C','X']]}]
+      .map((x):[string,unknown]=>['path-tracing',{drawings:[{...drawing,...x}]}])
   ];
   const accepted:[string,unknown][]=[
+    ['path-tracing',{drawings:[drawing],allowRepeat:false,degreeHint:true}],
     ['observation',observation],['scale-compare',scale],['scale-compare',{...scale,shape:'square'}],
     ['number-model',model],['number-model',{...model,rule:'square',stops:[{value:1,note:'A'},{value:32,note:'B'}]}]
   ];

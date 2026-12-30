@@ -19,6 +19,7 @@ export function renderFigure(type, data, alt, id) {
   if (errors.length) throw new TypeError(errors.join(' '));
   if (!validText(alt, 200)) throw new TypeError('Expected a short text alternative.');
   const label = escape(alt);
+  if (type === 'path-tracing') return tracing(data, label, id);
   if (type === 'observation') return observation(data, label);
   if (type === 'scale-compare') return comparison(data, label);
   return model(data, label, id);
@@ -125,4 +126,43 @@ export function renderPrediction(activity, id) {
       <p>${escape(explanation)}</p>
     </details>
   </details>`;
+}
+
+function tracing({ drawings, allowRepeat = false, degreeHint = false }, alt, id) {
+  const rule = allowRepeat ? 'Trace every line. You may use a line again.' : 'Trace every line without using any line twice.';
+  const panels = drawings.map(({ label, dots, lines }, i) => {
+    const index = name => dots.findIndex(dot => dot.id === name);
+    const degree = name => lines.filter(line => line.includes(name)).length;
+    const segments = lines.map(([a,b]) => {
+      const p = dots[index(a)], q = dots[index(b)];
+      return `<line data-trace-line data-from="${index(a)}" data-to="${index(b)}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"/>`;
+    }).join('');
+    const staticDots = dots.map(({id,x,y}) => `<g data-trace-static-dot><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y}">${escape(id)}</text></g>`).join('');
+    const buttons = dots.map(({id: name,x,y}, n) =>
+      `<button type="button" data-trace-dot="${n}" data-name="${escape(name)}" aria-label="Dot ${escape(name)}" style="left:${x/3}%;top:${y/3}%" hidden><span>${escape(name)}</span><span data-trace-degree hidden>${degree(name)}</span></button>`).join('');
+    return `<section data-trace-panel="${i}" aria-label="${escape(label)}">
+      <strong data-trace-title>${escape(label)} · ${lines.length} lines</strong>
+      <div data-trace-board>
+        <svg viewBox="0 0 300 300" width="300" height="300" aria-hidden="true">${segments}${staticDots}</svg>
+        ${buttons}
+      </div>
+      <details><summary>Drawing connections</summary><ul>${dots.map(({id}) =>
+        `<li>Dot ${escape(id)}: ${lines.filter(line => line.includes(id)).map(line => escape(line.find(n => n !== id))).join(', ')}</li>`).join('')}</ul></details>
+    </section>`;
+  }).join('');
+  return `<section data-path-tracing data-repeat="${allowRepeat}" aria-label="${alt}">
+    <p>${rule} Crossings without a dot are not junctions.</p>
+    <p data-trace-fallback>Try each drawing on paper, or trace the lines with a finger. Revisit dots as needed without lifting your pen.</p>
+    <div data-trace-interactive hidden>
+      <p>Start on any dot. Drag through connected dots or tap them in order. Resume a drag from the current dot. Use Tab and Enter or Space with a keyboard.</p>
+      ${drawings.length > 1 ? `<label for="${id}-drawing">Drawing</label> <select id="${id}-drawing" data-trace-switch>${drawings.map((d,i) => `<option value="${i}">${escape(d.label)}</option>`).join('')}</select>` : ''}
+      <p data-trace-status role="status" aria-atomic="true"></p>
+    </div>
+    ${panels}
+    <div data-trace-actions hidden>
+      <button type="button" data-trace-undo>Undo</button>
+      <button type="button" data-trace-reset>Reset</button>
+      ${degreeHint ? '<button type="button" data-trace-hint aria-pressed="false">Show line counts</button>' : ''}
+    </div>
+  </section>`;
 }

@@ -34,7 +34,7 @@ export function browserImpact(scope?: string, paths = '') {
     affected(item: LoadedLesson) {
       const visuals = lessonVisuals(item.adult);
       if (activity) return !!item.adult?.activity || visuals.some(({ figure }) =>
-        ['observation', 'scale-compare', 'number-model'].includes(figure.type));
+        ['observation', 'scale-compare', 'number-model', 'path-tracing'].includes(figure.type));
       return targets.has(item.sourceDirectory) || visuals.some(({ figure }) =>
         figure.type === 'image' && targets.has(`public${figure.src}`));
     },

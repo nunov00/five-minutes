@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "sha256": {
-    "activities.css": "5ff9d7c9340bb643a9291931e1950a9eea5272e21f8c8c2a3e55c8be3eeda412",
-    "controls.mjs": "de51f16260162be2176c8d18fb57e9f219fff87285578f12c4ec9d00e1c5abb3",
-    "data.mjs": "33e645edf85065ca68183cbe663159ba21a51ea0825e52801b696ed00b450b88",
-    "render.mjs": "2f2568d71283cb25e867e6c5df7fc24c9469c07e97b1f46d7b1202cb806cb644"
+    "activities.css": "f494c6587285599e7c70486689d8e89e202022fc791c83af8bd0a5b5ab9785fa",
+    "controls.mjs": "bff02e63d298d5a710b64586b752fb2fd59f2b0abe9163c30c2437aa0e7eff5f",
+    "data.mjs": "720c5712a17bb8d1a9e0769c954f54e1f599a2125aa771817fa6c19eb9f36554",
+    "render.mjs": "a7b5fda9f9f1c9d04180679ee61a720d063cdda50c5780691e4063894ebb7129"
   }
 }

@@ -1,6 +1,58 @@
 import { test, expect } from './support/fixtures';
 
 const route = '/figure-fixtures/discover/phone';
+const house = '/adult/how-to-draw-a-house-in-one-stroke';
+
+test('the crossed square gets stuck but the house can be traced in one stroke', async ({ page, hasTouch }) => {
+  await page.goto(house);
+  const puzzle = page.locator('figure[data-figure-type="path-tracing"]');
+  const status = puzzle.getByRole('status');
+  const dot = (id: string) => puzzle.getByRole('button', { name: 'Dot ' + id });
+  async function trace(path: string) {
+    for (const id of path) {
+      if (hasTouch) await dot(id).tap();
+      else await dot(id).press('Enter');
+    }
+  }
+
+  await expect(puzzle.getByRole('region', { name: 'Square', exact: true })).toBeVisible();
+  await trace('ABA');
+  await expect(status).toContainText('1 of 6 lines. That line is already used.');
+  await trace('CDAC');
+  await expect(status).toContainText('5 of 6 lines. Dead end');
+  await puzzle.getByRole('button', { name: 'Undo' }).press('Enter');
+  await expect(status).toContainText('4 of 6 lines. At dot A');
+
+  await puzzle.getByRole('combobox', { name: 'Drawing' }).selectOption({ label: 'House' });
+  await expect(status).toContainText('0 of 8 lines');
+  await puzzle.getByRole('button', { name: 'Show line counts' }).press('Space');
+  await expect(dot('A')).toHaveAccessibleName('Dot A, 3 connected lines');
+  await expect(dot('C')).toHaveAccessibleName('Dot C, 4 connected lines');
+  await expect(dot('E')).toHaveAccessibleName('Dot E, 2 connected lines');
+  await trace('ABCDACEDB');
+  await expect(status).toContainText('8 of 8 lines. Complete!');
+  await puzzle.getByRole('button', { name: 'Reset' }).press('Enter');
+  await expect(status).toContainText('0 of 8 lines. Choose a starting dot.');
+});
+
+test.describe('house puzzle without scripts', () => {
+  test.use({ javaScriptEnabled: false });
+  test('both drawings and the solution are available without tracing', { tag: '@desktop-webkit' }, async ({ page }) => {
+    await page.goto(house);
+    const puzzle = page.locator('figure[data-figure-type="path-tracing"]');
+    await expect(puzzle.getByRole('combobox')).toHaveCount(0);
+    await expect(puzzle.getByRole('button', { name: /^Dot / })).toHaveCount(0);
+    for (const name of ['Square', 'House']) {
+      const drawing = puzzle.getByRole('region', { name, exact: true });
+      await expect(drawing.locator('svg')).toBeVisible();
+      await drawing.getByText('Drawing connections').click();
+      await expect(drawing.getByRole('listitem')).toHaveCount(name === 'Square' ? 4 : 5);
+    }
+    await expect(page.getByRole('heading', { name: 'Try all eight lines' })).toBeVisible();
+    await page.locator('[data-recall-reveal] > summary').click();
+    await expect(page.locator('[data-recall] .answer')).toBeVisible();
+  });
+});
 
 test('a horizontal drag preserves scale, keyboard and buttons give the same comparison', async ({
   page,

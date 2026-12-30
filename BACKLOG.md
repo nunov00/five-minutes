@@ -32,6 +32,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Done
 
+- **Trace a path through a puzzle** — Try the crossed square and the house with a finger, taps or a keyboard. Check dead ends, recovery, all eight house lines and the paper version. Consider all five activities in future sketches and capture reusable gaps as proposals.
 - **Keep search tests independent of new lesson topics** — Use fixed examples for unrelated words so a genuine match can enter the catalogue. Check the house puzzle and retain the distinct route, schema, Home and browser checks when consolidating repeated work.
 - **Match testing to the change** — Check every revision and apply the same narrow browser selection to pull requests and main. Verify non-rendering changes without installing browsers. Exercise changed lessons and image users directly. Keep full checks for uncertain changes and verify the deployment separately.
 
