@@ -4,7 +4,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 > Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Reason and check or evidence.` Use plain text after the dash, without links or other markup. For an empty section, write `None.` on its own line.
 
-<!-- decisions-through: 8 -->
+<!-- decisions-through: 9 -->
 
 ## In progress
 
@@ -32,6 +32,7 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Done
 
+- **Keep search tests independent of new lesson topics** — Use fixed examples for unrelated words so a genuine match can enter the catalogue. Check the house puzzle and retain the distinct route, schema, Home and browser checks when consolidating repeated work.
 - **Match testing to the change** — Check every revision and apply the same narrow browser selection to pull requests and main. Verify non-rendering changes without installing browsers. Exercise changed lessons and image users directly. Keep full checks for uncertain changes and verify the deployment separately.
 
 - **Drag objects to compare scale and position** — Slide a disc or square over a reference. Check touch, keyboard, buttons, reset and static scale in the phone discovery tests.
@@ -45,7 +46,6 @@ Product changes only. Keep the lesson pool, publication record and reader report
 - **Bring the field notebook to reading and discovery** — Compact masthead, local type and framed cover across the existing shell. Check home artwork, keyboard navigation and mobile layout in the browser suite.
 - **Start the public library with two lessons** — Retain the wet towel and Greenland lessons and preserve the other sources in Git. Check current discovery, withdrawn addresses and local reading history on desktop and mobile.
 - **Compare fresh ideas at every selection** — Challenge the full pool with three proposals from each provider in the existing review. Verify the winner, evidence, additions and preserved history before queue merge.
-
 - **Allow useful reviews on the same day** — Count queue and lesson requests together across days. Require a reason and fresh evidence for replacements. Keep the deadline and independent release checks.
 - **Prepare Cloudflare delivery once** — Require a production origin before upload, prepare the Worker configuration once and skip the extra static build only on proven documentation-only pull requests.
 - **Focus browser checks on the work changed** — Exercise changed lessons directly, log the selected browser scope, and cover guided figures in Chromium and mobile WebKit. Keep full coverage on main and when scope is uncertain.

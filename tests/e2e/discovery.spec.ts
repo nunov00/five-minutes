@@ -4,6 +4,7 @@ test.describe('M5 discovery', () => {
   test('browses the static Library and populated Topics', async ({ page }) => {
     await page.goto('/library');
     await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Library topics' }).getByRole('link')).toHaveCount(6);
     const manifestResponse = await page.request.get('/delivery.json');
     expect(manifestResponse.ok()).toBe(true);
     const manifest = await manifestResponse.json() as {
@@ -29,9 +30,6 @@ test.describe('M5 discovery', () => {
     expect(reachedLastPage).toBe(true);
     expect(new Set(lessonIds).size).toBe(lessonIds.length);
     expect([...lessonIds].sort()).toEqual(expectedIds);
-
-    await page.goto('/library');
-    await expect(page.getByRole('navigation', { name: 'Library topics' }).getByRole('link')).toHaveCount(6);
 
     await page.goto('/topics');
     const topicCards = page.locator('[data-topic][data-lesson-count]');
@@ -91,7 +89,8 @@ test.describe('M5 discovery', () => {
 
     await page.getByRole('searchbox').fill('marine chronometer');
     await page.getByRole('searchbox').press('Enter');
-    await expect(page.getByRole('status')).toContainText('1 lesson found');
+    await expect(page.getByRole('link', { name: "How an Accurate Clock Revealed a Ship's Longitude" })).toBeVisible();
+    await expect(page.getByRole('status')).toHaveText('1 lesson found.');
     await expect(page.locator('.search-results > li')).toHaveCount(1);
   });
 
