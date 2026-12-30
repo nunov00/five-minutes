@@ -90,6 +90,7 @@ test.describe('M5 discovery', () => {
     await page.getByRole('searchbox').fill('marine chronometer');
     await page.getByRole('searchbox').press('Enter');
     await expect(page.getByRole('link', { name: "How an Accurate Clock Revealed a Ship's Longitude" })).toBeVisible();
+    await expect(page.getByRole('status')).toHaveText('1 lesson found.');
     await expect(page.locator('.search-results > li')).toHaveCount(1);
   });
 
