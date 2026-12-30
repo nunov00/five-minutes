@@ -1437,34 +1437,87 @@
       "completedAt": "2026-12-04T05:00:00+01:00",
       "destinationId": "b5161057-c932-4e10-9240-3ce0e678b644",
       "destinationSlug": "how-eratosthenes-measured-earth"
+    },
+    {
+      "key": "idea-how-to-draw-a-house-in-one-stroke",
+      "kind": "new",
+      "slug": "how-to-draw-a-house-in-one-stroke",
+      "title": "Where should you start to draw this house in one stroke?",
+      "state": "queued",
+      "priority": 200,
+      "queuedAt": "2026-12-30T07:47:49Z",
+      "reason": "Give readers a puzzle they can solve by counting the lines at each corner. Removing the roof changes the answer.",
+      "criteria": [
+        "Use a square with both diagonals and a roof. Mark the five corners, keep the centre crossing distinct and trace each of the eight lines exactly once without lifting the pen.",
+        "Explain how arrivals pair with departures. Verify the two possible starts, show a complete route and test the connected square without its roof."
+      ]
+    },
+    {
+      "key": "idea-why-a-banana-ripens-a-peach",
+      "kind": "new",
+      "slug": "why-a-banana-ripens-a-peach",
+      "title": "How can a banana ripen a peach without touching it?",
+      "state": "queued",
+      "priority": 200,
+      "queuedAt": "2026-12-30T07:47:49Z",
+      "reason": "A familiar kitchen trick reveals how one fruit can signal to another through the air.",
+      "criteria": [
+        "Compare similar mature peaches in paper bags, one with a ripe banana. Distinguish the gas released by the banana from the peach’s own response.",
+        "Check the evidence for ethylene in both fruits. Explain why timing varies and why the comparison cannot be generalised to all fruit."
+      ]
+    },
+    {
+      "key": "idea-why-a-camera-bends-propellers",
+      "kind": "new",
+      "slug": "why-a-camera-bends-propellers",
+      "title": "How can a camera bend a propeller?",
+      "state": "queued",
+      "priority": 200,
+      "queuedAt": "2026-12-30T07:47:49Z",
+      "reason": "A strange photograph can reveal when each part of the scene reached the sensor.",
+      "criteria": [
+        "Show how a rolling shutter exposes successive rows at different times. Derive the image from the motion of a straight blade and verify the scan direction.",
+        "Compare with a simultaneous exposure. Distinguish skew from motion blur and avoid claims about every phone or camera."
+      ]
     }
   ],
   "pipeline": {
-    "assessedAt": "2026-12-29T08:15:30+01:00",
-    "summary": "On 29 December, 14 of the 64 queued records had a distinct, feasible treatment for comparison. They include two new ideas already in the pool, eight revisions and four possible transfers. Ten ranked, no additions. Textile research moves the wet towel from eighth to first. A scale gives the orbit revision a new test. Colour matching strengthens the sky question. Both retained drafts stay out. Dark adaptation, aircraft windows and information theory also leave the shortlist. I could not open the original catalogue pages for the leading transfers. Compare them before any transfer. This order is an editorial judgement.",
+    "assessedAt": "2026-12-30T07:47:49Z",
+    "summary": "I screened all 63 queued records and found 13 distinct treatments ready to compare, including four possible transfers. Three fresh proposals bring the field to 16. All three earn places in this provisional ten. The house puzzle leads because readers can test its explanation immediately by removing the roof. Orbit stays near the top. A kitchen comparison moves ahead of the shooting example and sky colour. Calls and seasons return to the wider pool. The two parked drafts stay out. Check original pages before any transfer and preserve each withdrawn lesson’s identity for a substantial rewrite.",
     "ranking": [
+      {
+        "key": "idea-how-to-draw-a-house-in-one-stroke",
+        "headline": "Where should you start to draw this house in one stroke?",
+        "description": "Pick a corner. Trace the walls, roof and both diagonals without lifting your pen or tracing a line twice.",
+        "hook": "Take the roof off. Why does a simpler drawing become impossible?",
+        "rankReason": "The reader can try the puzzle in seconds and show a friend how to rule out a starting point without trying a single route. The same picture supplies the challenge, the clue and a second test.",
+        "relevance": "Mark the corners where lines meet. Every visit along the way needs a way in and a way out. Show a route between the two bottom corners and explain why four odd corners would defeat it.",
+        "evidenceUrls": [
+          "https://adlecturenotes.dsteurer.org/euleriangraph/summary.pdf#page=4"
+        ]
+      },
       {
         "key": "lesson-3d9b52ca-9082-4d28-9679-837e595df094",
         "headline": "Why would a scale read zero in orbit if gravity is still strong?",
         "description": "Put a box on a scale. Now let both fall together. What happened to the push that moved the needle?",
         "hook": "Near the space station, Earth still pulls almost as hard as it does at the surface. Where did the reading go?",
-        "rankReason": "A nearly unchanged pull and a vanishing reading make a sharp contrast. This adds a test of what the scale measures to the existing explanation of shared free fall. The reader has to imagine the falling cabin.",
-        "relevance": "Revise the existing orbit lesson. Compare a supported box with an ideal freely falling box and scale. Distinguish the contact force from the pull of gravity and account for small disturbances in a real spacecraft.",
+        "rankReason": "An ordinary scale makes the puzzle of weightlessness personal. A reader can predict what it shows, though following the shared fall takes more imagination than checking the house with a fingertip.",
+        "relevance": "Rewrite the withdrawn orbit lesson on its existing identity. Compare a supported box with an ideal freely falling box and scale, distinguish contact force from gravity and account for small disturbances in orbit.",
         "evidenceUrls": [
           "https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/",
-          "https://www.physics.usu.edu/snively/1800/phys1800_lecture9-2010.pdf#page=21"
+          "https://courses.physics.illinois.edu/phys101/sp2019/handouts/handout8.pdf#page=19"
         ]
       },
       {
-        "key": "idea-why-the-sky-is-not-violet",
-        "headline": "If violet light scatters more, why is the sky blue?",
-        "description": "Compare the colours in sunlight with the mixture that reaches you from a patch of clear sky. Then ask what colour your eyes make of it.",
-        "hook": "Violet light changes direction more readily. Why does blue win?",
-        "rankReason": "A familiar answer about blue light leaves a sharper puzzle. Matching the sky to a mix of blue and white gives the reader a visual test, but the path from sunlight to perception takes more steps than the first two questions.",
-        "relevance": "Keep the incoming spectrum, scattering by air and the combined response of the eye distinct. The sky contains a range of wavelengths. A colour match on a phone can only be illustrative.",
+        "key": "idea-why-a-banana-ripens-a-peach",
+        "headline": "How can a banana ripen a peach without touching it?",
+        "description": "Two paper bags each hold a firm peach. A ripe banana shares one bag. Which peach might soften sooner?",
+        "hook": "The skins never touch. What crosses the gap?",
+        "rankReason": "This kitchen trick offers a useful surprise and a simple comparison. The gas is invisible and the result takes longer to check than the house puzzle.",
+        "relevance": "Follow ethylene through the air and show how a mature peach can increase its own production. Account for starting ripeness and avoid promising an exact time.",
         "evidenceUrls": [
-          "https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/why-is-the-sky-blue",
-          "https://faculty.wallin.wwu.edu/envr442/pdf_files/Smith_G_2005_human_color_vision_unsaturated_blue_color_daytime_sky_Amer_J_Physics.pdf"
+          "https://extension.umd.edu/resource/ethylene-and-regulation-fruit-ripening",
+          "https://s3.wp.wsu.edu/uploads/sites/2090/2018/07/LPFoodSmartsWorkbook_ADULT_en_2018-1.pdf#page=75"
         ]
       },
       {
@@ -1472,10 +1525,33 @@
         "headline": "How can every group improve while the total gets worse?",
         "description": "Compare a player’s close and distant shots in two sessions. Count the baskets for each distance, then pool the attempts.",
         "hook": "Accuracy improved at both distances. How could the player miss a larger share of shots overall?",
-        "rankReason": "A change in the mix of shots can reverse the comparison. Readers can verify the result themselves, though four fractions take more work than the first three puzzles.",
+        "rankReason": "A change in the mix of shots can reverse the comparison. A reader can test this surprising claim in two small rows of dots. Comparing four fractions takes more work than the first three puzzles.",
         "relevance": "Use invented counts to illustrate the textbook reversal. A change in the mix alone tells us little about the cause of better shooting. Compare the original catalogue entry before transfer.",
         "evidenceUrls": [
           "https://web.viu.ca/corrin/Forest_Measures/MATH182Text.pdf#page=105"
+        ]
+      },
+      {
+        "key": "idea-why-a-camera-bends-propellers",
+        "headline": "How can a camera bend a propeller?",
+        "description": "A spinning blade looks curved in a photo. Follow the camera down the picture one row at a time.",
+        "hook": "What if the top and bottom of a photo show different moments?",
+        "rankReason": "The distorted blade earns a second look. Matching the moving blade to successive rows takes a more careful drawing than the puzzles above.",
+        "relevance": "Model the scan of a rolling shutter and compare it with a simultaneous exposure. Use an original, checked reconstruction. Separate the time between rows from the length of each exposure.",
+        "evidenceUrls": [
+          "https://rjwilson.com/wp-content/uploads/Basler-Rolling_Shutter-vs-Global-Shutter-RJ-Wilson-Inc.pdf#page=3"
+        ]
+      },
+      {
+        "key": "idea-why-the-sky-is-not-violet",
+        "headline": "If violet light scatters more, why is the sky blue?",
+        "description": "Compare the colours in sunlight with the mixture that reaches you from a patch of clear sky. Then ask what colour your eyes make of it.",
+        "hook": "Violet light changes direction more readily. Why does blue win?",
+        "rankReason": "A familiar explanation leaves a second puzzle. A colour match offers a useful clue, but readers must follow sunlight, scattering and vision before they can explain the result.",
+        "relevance": "Keep the incoming spectrum, scattering by air and the combined response of the eye distinct. The sky contains a range of wavelengths. A colour match on a phone can only be illustrative.",
+        "evidenceUrls": [
+          "https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/why-is-the-sky-blue",
+          "https://faculty.wallin.wwu.edu/envr442/pdf_files/Smith_G_2005_human_color_vision_unsaturated_blue_color_daytime_sky_Amer_J_Physics.pdf"
         ]
       },
       {
@@ -1483,23 +1559,11 @@
         "headline": "At noon on your ship, the clock at home says 2 pm. Are you east or west of home?",
         "description": "Compare local noon with a reference clock, then swap two in the afternoon for ten in the morning.",
         "hook": "The clocks differ by two hours either way. Which ship is farther east?",
-        "rankReason": "The live example gives the angle and leaves the direction to the reader. Two clock faces beside a turning globe can make east and west memorable. It takes some spatial reasoning.",
+        "rankReason": "The earlier lesson gives the angle and leaves the direction to the reader. Two clocks beside a turning globe could make east and west memorable. It takes some spatial reasoning.",
         "relevance": "Revise the existing longitude lesson. In a simplified solar-time comparison, noon arrives earlier in the east. Separate the reference time from civil time zones and explain any approximation.",
         "evidenceUrls": [
           "https://oceanservice.noaa.gov/facts/longitude.html",
           "https://www.rmg.co.uk/stories/time/harrisons-clocks-longitude-problem"
-        ]
-      },
-      {
-        "key": "lesson-6bd86c0f-7cde-467c-abd1-ef6c8a2b51b1",
-        "headline": "Why can a cooler radiator help a heat pump work more efficiently?",
-        "description": "Follow the temperature rise from the air outside to the water going into a radiator. What changes when a larger radiator can warm the room with cooler water?",
-        "hook": "The room stays just as warm. Why might the compressor have less work to do?",
-        "rankReason": "An everyday heating puzzle gives a fresh purpose to the cycle diagram. It needs a fair comparison at the same heat demand and outdoor temperature.",
-        "relevance": "Develop the existing heat-pump lesson with the link between the temperature rise and electricity use. Keep the example illustrative and avoid promises about a particular home.",
-        "evidenceUrls": [
-          "https://www.iea.org/reports/the-future-of-heat-pumps/how-a-heat-pump-works",
-          "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/376711#page=35"
         ]
       },
       {
@@ -1515,40 +1579,29 @@
         ]
       },
       {
+        "key": "lesson-6bd86c0f-7cde-467c-abd1-ef6c8a2b51b1",
+        "headline": "Why can a cooler radiator help a heat pump work more efficiently?",
+        "description": "Follow the temperature rise from the air outside to the water going into a radiator. What changes when a larger radiator can warm the room with cooler water?",
+        "hook": "The room stays just as warm. Why might the compressor have less work to do?",
+        "rankReason": "An everyday heating puzzle gives a fresh purpose to the cycle diagram. It needs a fair comparison at the same heat demand and outdoor temperature.",
+        "relevance": "Develop the existing heat-pump lesson with the link between the temperature rise and electricity use. Keep the example illustrative and avoid promises about a particular home.",
+        "evidenceUrls": [
+          "https://www.iea.org/reports/the-future-of-heat-pumps/how-a-heat-pump-works",
+          "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/376711#page=35"
+        ]
+      },
+      {
         "key": "lesson-0199a5b7-6e21-7a42-9c3d-8f1b2e4a6c70",
         "headline": "How does GPS find you when your phone’s clock is wrong?",
         "description": "Give every satellite signal the same timing error. See how one more measurement helps the receiver estimate the error along with its position.",
         "hook": "Your phone needs precise timing. Who checks its clock?",
-        "rankReason": "This fills a gap between the clock figures and the map pin in the published lesson. The geometry needs a careful drawing and two distinct timing problems.",
+        "rankReason": "This fills a gap between the clock figures and the map pin in the archived lesson. The geometry needs a careful drawing and two distinct timing problems.",
         "relevance": "Keep the existing GPS identity. Distinguish the receiver clock offset from relativistic corrections to satellite clocks. A common range error cannot simply be relabelled as a position error.",
         "evidenceUrls": [
           "https://gssc.esa.int/navipedia/index.php?title=Code_Based_Positioning_%28SPS%29",
           "https://www.gps.gov/trilateration"
         ]
-      },
-      {
-        "key": "lesson-7cd5dca8-857f-49e5-8fd5-16a03658b0b7",
-        "headline": "How can shorter calls make a customer spend longer on the phone?",
-        "description": "Follow one problem through a call centre. Compare minutes per call with the total time spent getting an answer.",
-        "hook": "The dashboard looks better after a customer has to ring back. What did the figures miss?",
-        "rankReason": "Readers can see the effect by counting minutes per call and per problem. The live lesson already gives the basic example, so a revision needs a worked comparison.",
-        "relevance": "Use a fictional call log to show how changing rewards can weaken a useful measure. The research preprint describes several ways this can happen. Keep this example separate from the checkout model.",
-        "evidenceUrls": [
-          "https://arxiv.org/abs/1803.04585"
-        ]
-      },
-      {
-        "key": "lesson-c50774ec-4593-4557-b8df-ecc65e504566",
-        "headline": "Why is it winter in the north when Earth is closest to the Sun?",
-        "description": "Follow a fixed beam of sunlight as it strikes a surface at two angles. Compare the areas it covers, then add the number of hours of daylight.",
-        "hook": "Which patch gets more energy per square metre from the same beam?",
-        "rankReason": "A beam footprint can show exactly how tilt changes heating. The current lesson already answers the distance question, so only the new comparison earns a revision.",
-        "relevance": "Use the existing seasons lesson. Separate the angle of incoming light from the time the Sun spends above the horizon. Keep local weather out of the example.",
-        "evidenceUrls": [
-          "https://spaceplace.nasa.gov/seasons/en/"
-        ]
       }
-    ],
-    "shortfall": "The next selection run will reassess the remaining topics."
+    ]
   }
 }
