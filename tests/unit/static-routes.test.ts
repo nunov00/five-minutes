@@ -20,9 +20,11 @@ describe('static lesson routes', () => {
     const loaded = await loadPublishedLessons(join(process.cwd(), 'src/content/lessons'), routeOwnership);
     const bundles = loaded.map(({ metadata, adult, teen }) => ({ metadata, adult, teen }));
     const manifest = buildDeliveryManifest(bundles);
+    expect(manifest.catalogue).toHaveLength(loaded.length);
+    expect(manifest.routes).toHaveLength(loaded.length);
     for (const lesson of loaded) {
       const routes = manifest.routes.filter((route) => route.lessonId === lesson.metadata.id);
-      expect(routes.map((route) => route.edition).sort()).toEqual(['adult']);
+      expect(routes.map((route) => route.edition)).toEqual(['adult']);
     }
   });
 });

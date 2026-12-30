@@ -44,12 +44,6 @@ describe('lesson schema v2', () => {
     expect(validateLessonBundle(lesson).valid).toBe(true);
   });
 
-  it('allows a draft to be temporarily missing one presentation', () => {
-    const lesson = validLesson();
-    delete lesson.teen;
-    expect(validateLessonBundle(lesson)).toEqual({ valid: true, issues: [] });
-  });
-
   it('rejects shared identity fields in presentation metadata', () => {
     const lesson = validLesson();
     lesson.adult = { ...lesson.adult!, id: lesson.metadata.id } as typeof lesson.adult;
@@ -177,7 +171,7 @@ describe('lesson schema v2', () => {
     const paths = validateLessonCollection([first]).issues.map((x) => x.path);
     expect(paths).toEqual(['lessons[0].metadata.aliases[1]']);
   });
-  it('keeps incomplete drafts valid but blocks them from publication', () => {
+  it('allows incomplete drafts and requires only the Adult presentation for publication', () => {
     const missingAdult = validLesson();
     delete missingAdult.adult;
     expect(validateLessonBundle(missingAdult).valid).toBe(true);
@@ -185,7 +179,7 @@ describe('lesson schema v2', () => {
 
     const missingTeen = validLesson();
     delete missingTeen.teen;
-    expect(validateLessonBundle(missingTeen).valid).toBe(true);
+    expect(validateLessonBundle(missingTeen)).toEqual({ valid: true, issues: [] });
     expect(validatePublicationEligibility(missingTeen).valid).toBe(true);
   });
 
