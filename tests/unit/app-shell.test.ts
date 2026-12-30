@@ -5,7 +5,7 @@ import HomePage from '../../src/pages/index.astro';
 import { getBuildMetadata } from '../../src/lib/content/build-content';
 
 describe('app shell', () => {
-  it('renders the home page inside the base layout', async () => {
+  it('renders the home page inside the base layout with a single edition', async () => {
     const container = await AstroContainer.create();
     const html = await container.renderToString(HomePage);
 
@@ -20,11 +20,6 @@ describe('app shell', () => {
     expect(html).toMatch(/<a[^>]*class="brand"[^>]*href="\/"/);
     expect(html).toMatch(/<a[^>]*href="#main"/);
     expect(html).toMatch(/<a[^>]*href="\/feedback"[^>]*>Send anonymous feedback<\/a>/);
-  });
-
-  it('renders one lesson with no edition controls', async () => {
-    const container = await AstroContainer.create();
-    const html = await container.renderToString(HomePage);
 
     expect(html).toMatch(/href="\/adult\/[a-z0-9-]+"/);
     expect(html).not.toMatch(/href="\/teen\/[a-z0-9-]+"/);

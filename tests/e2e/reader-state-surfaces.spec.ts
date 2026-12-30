@@ -58,7 +58,6 @@ test('Saved renders only the saved presentation without redundant edition labels
   await expect(page.locator('[data-recent-list]')).not.toContainText('Teen ·');
   await page.getByRole('navigation',{name:'Main navigation'}).getByRole('link', {name:'Library', exact:true}).focus(); await page.keyboard.press('Enter');
   const savedCard = await findLibraryCard(page, lesson);
-  await expect(savedCard).toHaveCount(1);
   await expect(savedCard.locator('[data-reader-markers]')).toBeVisible();
   await expect(savedCard.locator('[data-reader-markers]')).toContainText('Saved');
   await page.goto('/search?q=season&edition=teen'); await expect(page.getByRole('status')).toContainText('lesson');

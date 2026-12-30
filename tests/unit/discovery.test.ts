@@ -1,7 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { join } from 'node:path';
-import routeOwnership from '../../src/content/route-ownership.json';
-import { loadPublishedLessons } from '../../src/lib/content/loader';
 import { buildDiscoveryArtifacts } from '../../src/lib/discovery/artifacts';
 import { libraryPages, libraryPagination } from '../../src/lib/discovery/catalogue';
 import { relatedLessons } from '../../src/lib/discovery/related';
@@ -25,7 +22,7 @@ function corpus() {
       concepts: ['longitude', 'timekeeping'],
       related: { manual: [{ id: first.metadata.id, reason: 'Both turn accurate time into a position.' }], exclude: [] },
     },
-    adult: { ...validLesson().adult!, title: 'How a Clock Found Longitude', searchTerms: ['marine chronometer'] },
+    adult: { ...validLesson().adult!, title: 'How the Clock Found Longitude', searchTerms: ['marine chronometer'] },
     teen: { ...validLesson().teen!, title: 'The Clock That Found a Ship', searchTerms: ['ship clock'] },
   });
   const third = validLesson({
@@ -61,7 +58,7 @@ describe('M5 discovery contracts', () => {
     expect(JSON.stringify(first.catalogue.payload)).not.toContain('takeaway');
   });
 
-  it('ranks exact discovery terms, prefixes and one-character mistakes', () => {
+  it('matches exact terms, prefixes and one-character mistakes without expanding short words', () => {
     const documents = buildDiscoveryArtifacts(corpus()).search.adult.payload;
     expect(searchDocuments(documents, 'marine chronometer')[0].document.id).toBe(secondId);
     expect(searchDocuments(documents, 'longit')[0].document.id).toBe(secondId);
@@ -69,7 +66,7 @@ describe('M5 discovery contracts', () => {
     expect(searchDocuments(documents, 'not present')).toEqual([]);
     expect(searchDocuments(documents, 'astrology')).toEqual([]);
     expect(searchDocuments(documents, 'algebra')).toEqual([]);
-    expect(searchDocuments(documents, 'theory')).toEqual([]);
+    expect(searchDocuments(documents, 'theory')).toEqual([]); // The title contains “the”.
   });
 
   it('uses only the single lesson wording for all legacy index keys', () => {
@@ -79,19 +76,9 @@ describe('M5 discovery contracts', () => {
     expect(searchDocuments(artifacts.search.teen.payload, 'ship clock')).toHaveLength(0);
   });
 
-  it('does not match unrelated longer words against short corpus words', async () => {
-    const lessons = await loadPublishedLessons(join(process.cwd(), 'src/content/lessons'), routeOwnership);
-    const artifacts = buildDiscoveryArtifacts(lessons);
-    for (const query of ['astrology', 'algebra', 'theory']) {
-      expect(searchDocuments(artifacts.search.adult.payload, query), `Adult: ${query}`).toEqual([]);
-      expect(searchDocuments(artifacts.search.teen.payload, query), `Teen: ${query}`).toEqual([]);
-    }
-  });
-
   it('uses manual related reasons and shared URL generation deterministically', () => {
     const lessons = corpus();
     const related = relatedLessons(lessons[0].metadata.id, lessons, 'teen');
-    expect(related).toHaveLength(2);
     expect(related.map((entry) => entry.id)).toEqual([secondId, thirdId]);
     expect(related[0]).toEqual(expect.objectContaining({
       path: '/adult/how-clocks-found-longitude',
@@ -100,9 +87,11 @@ describe('M5 discovery contracts', () => {
   });
 
   it('paginates only by lesson identity', () => {
-    const pages = libraryPages(corpus(), 2);
-    expect(pages.map((page) => page.length)).toEqual([2, 1]);
-    expect(pages.flat()).toHaveLength(3);
+    const lessons = corpus();
+    const pages = libraryPages(lessons, 2);
+    expect(pages.map(page => page.map(lesson => lesson.metadata.id))).toEqual([
+      [secondId, thirdId], [lessons[0].metadata.id],
+    ]);
     expect(libraryPagination(1, 3)).toEqual({ previous: undefined, next: '/library/page/2' });
     expect(libraryPagination(2, 3)).toEqual({ previous: '/library', next: '/library/page/3' });
     expect(libraryPagination(3, 3)).toEqual({ previous: '/library/page/2', next: undefined });

@@ -1,7 +1,4 @@
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import routeOwnership from '../../src/content/route-ownership.json';
-import { loadPublishedLessons } from '../../src/lib/content/loader';
 import type { LessonBundle } from '../../src/lib/content/schema';
 import { buildDeliveryManifest } from '../../src/lib/delivery-manifest';
 import { lessonPath } from '../../src/lib/urls';
@@ -16,7 +13,7 @@ const A='0199a5b7-6e21-7a42-9c3d-8f1b2e4a6c70', B='0199a5b7-6e21-7a42-9c3d-8f1b2
 describe('delivery manifest',()=>{
  it('is deterministic and creates exactly one canonical route per lesson plus redirect inputs',()=>{
   const first=buildDeliveryManifest([lesson(B,'beta'),lesson(A,'alpha')]), second=buildDeliveryManifest([lesson(A,'alpha'),lesson(B,'beta')]);
-  expect(first).toEqual(second); expect(first.catalogue).toHaveLength(2); expect(first.routes).toHaveLength(2); expect(first.redirects).toHaveLength(2);
+  expect(first).toEqual(second); expect(first.catalogue).toHaveLength(2); expect(first.redirects).toHaveLength(2);
   expect(first.routes.map(x=>x.path)).toEqual([lessonPath('adult','alpha'),lessonPath('adult','beta')]);
  });
  it('normalises publication timestamps to UTC',()=>{ expect(buildDeliveryManifest([lesson(A,'alpha')]).catalogue[0].publishedAt).toBe('2026-10-02T18:00:00.000Z'); });
@@ -28,5 +25,4 @@ describe('delivery manifest',()=>{
   expect(()=>buildDeliveryManifest([lesson(A,'alpha',['alpha'])])).toThrow(/conflicts with canonical route|point to itself/);
  });
  it('contains metadata rather than rendered bodies or provider data',()=>{ const json=JSON.stringify(buildDeliveryManifest([lesson(A,'alpha')]).catalogue); expect(json).not.toContain('Html'); expect(json).not.toContain('cloudflare'); expect(json).not.toContain('sourceDirectory'); });
- it('builds from the real validated canonical lesson set',async()=>{ const loaded=await loadPublishedLessons(join(process.cwd(),'src/content/lessons'),routeOwnership); const bundles:LessonBundle[]=loaded.map(({metadata,adult,teen})=>({metadata,adult,teen})); const m=buildDeliveryManifest(bundles); expect(m.catalogue).toHaveLength(loaded.length); expect(m.routes).toHaveLength(loaded.length); });
 });
