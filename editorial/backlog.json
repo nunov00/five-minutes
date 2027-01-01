@@ -1496,18 +1496,72 @@
         "Offer an optional one-eye demonstration. Check which mark to watch, the spacing and the viewing distance on a phone. Repeat with a straight line through the dot.",
         "Show the marked page and the possible view side by side for anyone who skips the test or sees no change. Explain where the optic nerve leaves the eye, how the brain fills in a simple pattern and what the other eye can see. Make no diagnostic claims."
       ]
+    },
+    {
+      "key": "idea-why-kitchen-foil-has-a-shiny-side",
+      "kind": "new",
+      "slug": "why-kitchen-foil-has-a-shiny-side",
+      "title": "Why is only one side of kitchen foil shiny?",
+      "state": "queued",
+      "priority": 200,
+      "queuedAt": "2026-12-31T07:52:11Z",
+      "reason": "The two faces of a familiar sheet preserve a clue to how it was made. Their different shine can hide a close match in total reflected light.",
+      "criteria": [
+        "Show which faces touch the rollers and which touch each other when two sheets pass through together. Keep to plain household aluminium foil.",
+        "Distinguish directional reflection from the total visible light reflected by each face. Check both against the same measurement and state its limits."
+      ]
+    },
+    {
+      "key": "idea-why-a4-keeps-its-shape",
+      "kind": "new",
+      "slug": "why-a4-keeps-its-shape",
+      "title": "Why does A4 paper keep its shape when folded in half?",
+      "state": "queued",
+      "priority": 200,
+      "queuedAt": "2026-12-31T07:52:11Z",
+      "reason": "A fold that preserves the proportions of a page also explains how two smaller pages fit on one sheet.",
+      "criteria": [
+        "Compare a sheet of A4 with a folded and rotated copy and a folded square. Explain why halving the long edge gives a similar rectangle in the ideal design.",
+        "Check actual dimensions and rounding. Make the argument visible without requiring algebra or a sheet of a particular size."
+      ]
+    },
+    {
+      "key": "idea-why-your-recorded-voice-sounds-different",
+      "kind": "new",
+      "slug": "why-your-recorded-voice-sounds-different",
+      "title": "Why do you sound different in a recording?",
+      "state": "queued",
+      "priority": 200,
+      "queuedAt": "2026-12-31T07:52:11Z",
+      "reason": "The surprise of a familiar voice sounding strange can reveal how speakers hear themselves.",
+      "criteria": [
+        "Compare ordinary loudspeaker playback with speaking. Show the route through the air and the additional route through the speaker’s head.",
+        "Explain what the recording can miss without requiring audio, device access or a specific change in pitch."
+      ]
     }
   ],
   "pipeline": {
-    "assessedAt": "2026-12-30T07:47:49Z",
-    "summary": "I compared 13 treatments from 63 queued records with six fresh proposals. Four additions earn places in this shortlist of eleven. The crossed square comes first because readers can check why two extra lines make it possible to draw. The vanishing dot moves into second ahead of the orbit scale. It offers a personal surprise, though the effect depends on how you look at the page. The scale shows what happens when the push from below disappears. Both beat waiting for a peach to ripen. Keep the sunlight and friendship proposals in the review record. Both parked drafts stay out. Check originals before any transfer and keep withdrawn lessons on their existing identities.",
+    "assessedAt": "2026-12-31T07:52:11Z",
+    "summary": "Of 66 queued records I found 16 distinct treatments ready for comparison. Three fresh ideas join the shortlist of eleven. Kitchen foil comes first because two faces of a single sheet tell a factory story and challenge a guess about light. The dot can disappear on the page, but the effect depends on viewing distance. The paper fold is easy to check and takes a second fold to explain. A recorded voice also joins. The heat pump and GPS stay in the pool because the comparisons require more background. Preserve both parked drafts and check the originals before any transfer.",
     "ranking": [
+      {
+        "key": "idea-why-kitchen-foil-has-a-shiny-side",
+        "headline": "Why is only one side of kitchen foil shiny?",
+        "description": "A folded corner can show a bright reflection and a cloudy patch side by side. Which face sends more light back into the room?",
+        "hook": "A clear reflection looks like a win for the shiny side. Count the light going in every direction and the two sides can come close.",
+        "rankReason": "The fold puts the puzzle in one picture. Two sheets passing between rollers explain the difference, and a measurement challenges what our eyes suggest. The comparison works even without foil to hand.",
+        "relevance": "Follow each face through the last rolling pass. Distinguish the light that makes a clear reflection from all the light that returns. Use measured visible light from one sample and avoid conclusions about cooking.",
+        "evidenceUrls": [
+          "https://www.reynoldsbrands.com/faqs/which-side-aluminum-foil-non-stick",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6906702/"
+        ]
+      },
       {
         "key": "idea-what-your-blind-spot-hides",
         "headline": "Why can a dot disappear while the line through it stays put?",
         "description": "Close your right eye. Watch a cross on the right with your left eye as you slowly bring the page closer. A dot to the left may vanish. Try again with a line through the dot.",
         "hook": "If your eye misses part of the page, why might you still see a complete line?",
-        "rankReason": "The reader can catch their own vision filling in a pattern. That is a more immediate surprise than picturing a scale in orbit. Unlike the house puzzle, it depends on the size of the marks, a steady gaze and the right distance.",
+        "rankReason": "A reader may see a dot vanish while a line through it looks whole. This is the most personal test in the field, though the viewing distance and a steady gaze matter. The two faces of foil are easier to compare in a still picture.",
         "relevance": "Show both the printed marks and a possible view without the dot, with a text explanation for readers who skip the test or see no change. The retina has no light receptors where the optic nerve exits. The surrounding line gives the brain a clue about what belongs in the gap.",
         "evidenceUrls": [
           "https://www.exploratorium.edu/snacks/blind-spot",
@@ -1515,11 +1569,33 @@
         ]
       },
       {
+        "key": "idea-why-a4-keeps-its-shape",
+        "headline": "Why does A4 paper keep its shape when folded in half?",
+        "description": "Bring the short edges together. Turn the folded sheet a quarter turn and compare it with a fresh sheet.",
+        "hook": "A folded square turns into a long rectangle. Why does a folded A4 sheet look like a smaller copy?",
+        "rankReason": "A corner and a diagonal make the answer easy to check. It takes a second fold to see why the proportions work. The vanishing dot offers a more startling first look.",
+        "relevance": "Show how two folds halve each dimension. Two equal changes of scale must multiply to one half. Explain the rounding of standard paper sizes and distinguish half the area from half the width.",
+        "evidenceUrls": [
+          "https://www.cl.cam.ac.uk/~mgk25/iso-paper.html"
+        ]
+      },
+      {
+        "key": "idea-why-your-recorded-voice-sounds-different",
+        "headline": "Why do you sound different in a recording?",
+        "description": "Say a word, then picture a loudspeaker saying it for you. Which path to your ear is missing the second time?",
+        "hook": "Even a good microphone in the room misses part of the sound you hear while speaking.",
+        "rankReason": "The question feels personal. A drawing of two routes explains more than blaming a phone, though hearing your own voice cannot isolate the two contributions.",
+        "relevance": "Distinguish airborne sound from vibrations that reach the inner ear through the speaker’s head. Keep playback equipment and room effects separate. Avoid promising an exact match with what someone else hears.",
+        "evidenceUrls": [
+          "https://www.u-tokyo.ac.jp/focus/en/features/z1304_00237.html"
+        ]
+      },
+      {
         "key": "lesson-3d9b52ca-9082-4d28-9679-837e595df094",
         "headline": "Why would a scale read zero in orbit if gravity is still strong?",
         "description": "Put a box on a scale. Now let both fall together. What happened to the push that moved the needle?",
         "hook": "Near the space station, Earth still pulls almost as hard as it does at the surface. Where did the reading go?",
-        "rankReason": "A falling scale gives a familiar object a surprising reading. The reader has to imagine losing the push from below. The house and the dot both offer a test on the page, but the scale gives a quicker answer than waiting for the fruit.",
+        "rankReason": "A falling scale gives a familiar object a surprising reading. The missing push is harder to experience than a fold or a change in the sound of your voice.",
         "relevance": "Rewrite the withdrawn orbit lesson on its existing identity. Compare a supported box with an ideal freely falling box and scale, distinguish contact force from gravity and account for small disturbances in orbit.",
         "evidenceUrls": [
           "https://www.nasa.gov/centers-and-facilities/glenn/what-is-microgravity/",
@@ -1527,23 +1603,11 @@
         ]
       },
       {
-        "key": "idea-why-a-banana-ripens-a-peach",
-        "headline": "How can a banana ripen a peach without touching it?",
-        "description": "Two paper bags each hold a firm peach. A ripe banana shares one bag. Which peach might soften sooner?",
-        "hook": "The skins never touch. What crosses the gap?",
-        "rankReason": "This kitchen trick offers a useful surprise and a simple comparison. The gas is invisible and the result takes longer to check than the house puzzle.",
-        "relevance": "Follow ethylene through the air and show how a mature peach can increase its own production. Account for starting ripeness and avoid promising an exact time.",
-        "evidenceUrls": [
-          "https://extension.umd.edu/resource/ethylene-and-regulation-fruit-ripening",
-          "https://s3.wp.wsu.edu/uploads/sites/2090/2018/07/LPFoodSmartsWorkbook_ADULT_en_2018-1.pdf#page=75"
-        ]
-      },
-      {
         "key": "legacy-simpsons-paradox",
         "headline": "How can every group improve while the total gets worse?",
         "description": "Compare a player’s close and distant shots in two sessions. Count the baskets for each distance, then pool the attempts.",
         "hook": "Accuracy improved at both distances. How could the player miss a larger share of shots overall?",
-        "rankReason": "A change in the mix of shots can reverse the comparison. Readers can test this claim in two small rows of dots. Tracking four fractions takes more work than comparing two bags or counting lines at a corner.",
+        "rankReason": "The result seems impossible until the reader sees where the shots came from. Two rows of dots can make the change in the mix clear, though keeping track of four fractions takes work.",
         "relevance": "Use invented counts to illustrate the textbook reversal. A change in the mix alone tells us little about the cause of better shooting. Compare the original catalogue entry before transfer.",
         "evidenceUrls": [
           "https://web.viu.ca/corrin/Forest_Measures/MATH182Text.pdf#page=105"
@@ -1554,10 +1618,22 @@
         "headline": "How can a camera bend a propeller?",
         "description": "A spinning blade looks curved in a photo. Follow the camera down the picture one row at a time.",
         "hook": "What if the top and bottom of a photo show different moments?",
-        "rankReason": "The distorted blade earns a second look. Matching the moving blade to successive rows takes a more careful drawing than the puzzles above.",
+        "rankReason": "The distorted blade earns a second look. Connecting a moving blade to successive rows needs a more careful drawing than the comparison of basketball shots.",
         "relevance": "Model the scan of a rolling shutter and compare it with a simultaneous exposure. Use an original, checked reconstruction. Separate the time between rows from the length of each exposure.",
         "evidenceUrls": [
           "https://rjwilson.com/wp-content/uploads/Basler-Rolling_Shutter-vs-Global-Shutter-RJ-Wilson-Inc.pdf#page=3"
+        ]
+      },
+      {
+        "key": "idea-why-a-banana-ripens-a-peach",
+        "headline": "How can a banana ripen a peach without touching it?",
+        "description": "Two paper bags each hold a firm peach. A ripe banana shares one bag. Which peach might soften sooner?",
+        "hook": "The skins never touch. What crosses the gap?",
+        "rankReason": "A useful kitchen trick with a hidden messenger. The outcome takes longer to test than the pictures and number puzzles above it, and the starting ripeness of each peach matters.",
+        "relevance": "Follow ethylene through the air and show how a mature peach can increase its own production. Account for starting ripeness and avoid promising an exact time.",
+        "evidenceUrls": [
+          "https://extension.umd.edu/resource/ethylene-and-regulation-fruit-ripening",
+          "https://s3.wp.wsu.edu/uploads/sites/2090/2018/07/LPFoodSmartsWorkbook_ADULT_en_2018-1.pdf#page=75"
         ]
       },
       {
@@ -1594,30 +1670,6 @@
         "evidenceUrls": [
           "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
           "https://doi.org/10.1126/sciadv.add1602"
-        ]
-      },
-      {
-        "key": "lesson-6bd86c0f-7cde-467c-abd1-ef6c8a2b51b1",
-        "headline": "Why can a cooler radiator help a heat pump work more efficiently?",
-        "description": "Follow the temperature rise from the air outside to the water going into a radiator. What changes when a larger radiator can warm the room with cooler water?",
-        "hook": "The room stays just as warm. Why might the compressor have less work to do?",
-        "rankReason": "An everyday heating puzzle gives a fresh purpose to the cycle diagram. It needs a fair comparison at the same heat demand and outdoor temperature.",
-        "relevance": "Develop the existing heat-pump lesson with the link between the temperature rise and electricity use. Keep the example illustrative and avoid promises about a particular home.",
-        "evidenceUrls": [
-          "https://www.iea.org/reports/the-future-of-heat-pumps/how-a-heat-pump-works",
-          "https://commercial.nationalgrid.co.uk/downloads-view-reciteme/376711#page=35"
-        ]
-      },
-      {
-        "key": "lesson-0199a5b7-6e21-7a42-9c3d-8f1b2e4a6c70",
-        "headline": "How does GPS find you when your phone’s clock is wrong?",
-        "description": "Give every satellite signal the same timing error. See how one more measurement helps the receiver estimate the error along with its position.",
-        "hook": "Your phone needs precise timing. Who checks its clock?",
-        "rankReason": "This fills a gap between the clock figures and the map pin in the archived lesson. The geometry needs a careful drawing and two distinct timing problems.",
-        "relevance": "Keep the existing GPS identity. Distinguish the receiver clock offset from relativistic corrections to satellite clocks. A common range error cannot simply be relabelled as a position error.",
-        "evidenceUrls": [
-          "https://gssc.esa.int/navipedia/index.php?title=Code_Based_Positioning_%28SPS%29",
-          "https://www.gps.gov/trilateration"
         ]
       }
     ]
