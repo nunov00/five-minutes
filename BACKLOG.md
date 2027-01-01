@@ -4,12 +4,11 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 > Keep sections in order and titles unique and stable. Write each entry on one line as `- **Title** — Reason and check or evidence.` Use plain text after the dash, without links or other markup. For an empty section, write `None.` on its own line.
 
-<!-- decisions-through: 9 -->
+<!-- decisions-through: 10 -->
 
 ## In progress
 
 - **Check the field notebook across three new subjects** — Do the illustrated openings help readers explain the idea, or just remember the picture? Beyond the towel and map, compare the first new lesson in each of three different topics with an earlier lesson. Plain explanations also qualify. Use existing reviews to check the first phone screen, unaided retelling and application to a new example. Count production effort even for abandoned drafts. Keep the earlier trial separate.
-
 - **Try three discovery-led lessons in ordinary publication** — Can readers apply what they discover for themselves? As lessons appear in the normal order, match three new lessons in different subjects with earlier ones covering similar teaching challenges. Include an experiment, a visual explanation and a story or mystery. Check what fresh readers can explain and apply beyond prior knowledge. Distinguish AI assessments from evidence about people.
 
 ## Ready
@@ -28,14 +27,13 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Proposed
 
-- **Count distinct lessons in recent history** — Recent shows each lesson once, but old Adult and Teen visits can use two of the 50 stored places. Decide whether to keep 50 distinct lessons instead. If approved, test a full history, mixed editions, repeat visits and older imports and exports. Preserve the latest visit times, Read and Saved items and appearance settings. Issue 187.
+None.
 
 ## Done
 
 - **Trace a path through a puzzle** — Try the crossed square and the house with a finger, taps or a keyboard. Check dead ends, recovery, all eight house lines and the paper version. Consider all five activities in future sketches and capture reusable gaps as proposals.
 - **Keep search tests independent of new lesson topics** — Use fixed examples for unrelated words so a genuine match can enter the catalogue. Check the house puzzle and retain the distinct route, schema, Home and browser checks when consolidating repeated work.
 - **Match testing to the change** — Check every revision and apply the same narrow browser selection to pull requests and main. Verify non-rendering changes without installing browsers. Exercise changed lessons and image users directly. Keep full checks for uncertain changes and verify the deployment separately.
-
 - **Drag objects to compare scale and position** — Slide a disc or square over a reference. Check touch, keyboard, buttons, reset and static scale in the phone discovery tests.
 - **Explore a model by changing one input** — Count cells as a number doubles repeatedly or a square grows. Verify worked cases, boundaries, stable scale and reversal.
 - **Reveal a prediction with a tailored explanation** — Give each option a distinct reply. Check every choice, a fresh visit and the complete answer without scripts.
@@ -60,4 +58,4 @@ Product changes only. Keep the lesson pool, publication record and reader report
 
 ## Rejected
 
-None.
+- **Count distinct lessons in recent history** — Recent shows each lesson once, but old Adult and Teen visits can use two of the 50 stored places. Decide whether to keep 50 distinct lessons instead. If approved, test a full history, mixed editions, repeat visits and older imports and exports. Preserve the latest visit times, Read and Saved items and appearance settings. Issue 187.
