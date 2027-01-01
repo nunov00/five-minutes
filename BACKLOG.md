@@ -14,7 +14,6 @@ Product changes only. Keep the lesson pool, publication record and reader report
 ## Ready
 
 - **Keep portrait diagrams readable on wide screens** — On a 1,440-pixel-wide screen the butterfly diagrams grew to about 1,640–1,840 pixels tall, making them hard to see as a whole. Compare a centred height limit with the current full width at 320, 393 and 1,440 pixels. Check the entire image, proportions, labels and captions with enlarged text, dark mode and scripts disabled. Issue 193.
-- **Consolidate the current publication procedure** — Older Copilot and governance guidance still mentions choosing the next shortlist in a lesson change. The rolling process ranks topics separately. Align these guides and shared weekly references so reviewers follow one procedure. Check the rules for narrow corrections to published lessons and review metadata. Preserve activation, handoffs, recovery and release evidence.
 
 ## Planned
 
@@ -31,6 +30,7 @@ None.
 
 ## Done
 
+- **Consolidate the current publication procedure** — Clarified which PR ranks topics, which completes the lesson and when a review qualifies for publication.
 - **Trace a path through a puzzle** — Try the crossed square and the house with a finger, taps or a keyboard. Check dead ends, recovery, all eight house lines and the paper version. Consider all five activities in future sketches and capture reusable gaps as proposals.
 - **Keep search tests independent of new lesson topics** — Use fixed examples for unrelated words so a genuine match can enter the catalogue. Check the house puzzle and retain the distinct route, schema, Home and browser checks when consolidating repeated work.
 - **Match testing to the change** — Check every revision and apply the same narrow browser selection to pull requests and main. Verify non-rendering changes without installing browsers. Exercise changed lessons and image users directly. Keep full checks for uncertain changes and verify the deployment separately.

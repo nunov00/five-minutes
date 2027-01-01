@@ -78,6 +78,8 @@ Exceptions to the independent-review requirement are allowed only when another A
 
 The independent Reviewer evaluates the relevant exact head or cumulative integration range, records actionable findings on the PR and distinguishes their own checks from implementer evidence.
 
+For [rolling selections](#publication), Claude reviews independently. The [queue PR](editorial-pipeline.md#reviewer-checklist-and-record) ranks topics. The lesson PR completes the selection without the legacy ADR-0007 shortlist refresh.
+
 #### Lesson content: separate-pass review (Owner instruction, 2026-10-09)
 
 Pull Requests that change only lesson content — new lessons, lesson batches and corrections to published lessons under `src/content/lessons/`, plus their required route-ownership entries — may receive a separate-pass review by the same provider as the implementer instead of an independent review. The separate-pass review must be a separate pass from the authoring work, preferably in a fresh session, must re-check the material claims against their sources and complete the `docs/EDITORIAL.md` review for the single published lesson under ADR-0013, and is recorded on the Pull Request like any other review. Record on the PR that this exception was used.
