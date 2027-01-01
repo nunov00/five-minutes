@@ -79,7 +79,7 @@ If either rating is below 9, review is missing, history/budgets/checks/access ar
 
 ## Evidence receipts
 
-Append one JSON fenced block to the existing prose assessment/review, not a new canonical schema or separate task. For author use `kind: author-quality`, `provider: openai`; for Claude use `kind: editorial-review`, `provider: anthropic`. Replace sample values with actual judgement, exact SHA and findings. `Ready`/`pass` are claims requiring the preceding evidence, never defaults. For a review below 9 it can still be editorially Ready, but Friday remains ineligible. Record incomplete assessment in prose rather than inventing numbers/passes. Do not copy the sample as an approval.
+Append one JSON fenced block to the existing prose assessment/review, not a new canonical schema or separate task. For author use `kind: author-quality`, `provider: openai`; for Claude use `kind: editorial-review`, `provider: anthropic`. Replace sample values with actual judgement, exact SHA and findings. `Ready`/`pass` are claims requiring the preceding evidence, never defaults. A Ready verdict below 9 cannot qualify for release. For rolling work use the [current release decision](rolling-publication.md#daily-decision) and [review record](../EDITORIAL.md#required-review-record). Record incomplete assessment in prose rather than inventing numbers/passes. Do not copy the sample as an approval.
 
 ```json
 {"kind":"editorial-review","provider":"anthropic","head":"<full reviewed SHA>","lessonQuality":8,"topicAppeal":7,"outcome":"Revise","unresolvedBlockerImportant":1,"sources":"pass","phoneAndWideRender":"pass"}
