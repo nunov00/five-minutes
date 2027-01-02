@@ -13,13 +13,13 @@ function checkId(id) {
     throw new TypeError('Expected a page-unique identifier.');
 }
 
-export function renderFigure(type, data, alt, id) {
+export function renderFigure(type, data, alt, id, options = {}) {
   checkId(id);
   const errors = validateFigure(type, data);
   if (errors.length) throw new TypeError(errors.join(' '));
   if (!validText(alt, 200)) throw new TypeError('Expected a short text alternative.');
   const label = escape(alt);
-  if (type === 'path-tracing') return tracing(data, label, id);
+  if (type === 'path-tracing') return tracing(data, label, id, options);
   if (type === 'observation') return observation(data, label);
   if (type === 'scale-compare') return comparison(data, label);
   return model(data, label, id);
@@ -128,21 +128,40 @@ export function renderPrediction(activity, id) {
   </details>`;
 }
 
-function tracing({ drawings, allowRepeat = false, degreeHint = false }, alt, id) {
+// Decorative strokes never participate in hit testing or path validation.
+function sketch(p, q) {
+  const dx = q.x - p.x, dy = q.y - p.y;
+  const length = Math.hypot(dx, dy);
+  const at = (t, offset) => [p.x + t*dx - offset*dy/length, p.y + t*dy + offset*dx/length]
+    .map(v => v.toFixed(1)).join(' ');
+  return `<g data-trace-sketch><path d="M${at(0, -1)} Q${at(.45, -3)} ${at(1, 0)} M${at(.06, 1.7)} Q${at(.54, 3.3)} ${at(.98, 1)}"/>
+    <path d="M${at(.03, -3)} L${at(.86, -2)} M${at(.18, 3)} L${at(.95, 1.5)} M${at(.28, 0)} L${at(.74, 1)}"/></g>`;
+}
+
+function tracing({ drawings, allowRepeat = false, degreeHint = false }, alt, id,
+                 { theme = 'classic', accentLines = [] }) {
+  if (!['classic', 'notebook'].includes(theme)) throw new TypeError('Unknown tracing theme.');
+  const matches = (a, b) => pair => Array.isArray(pair) && pair.length === 2 && pair.includes(a) && pair.includes(b);
+  if (!Array.isArray(accentLines) || !Array.from(accentLines).every(pair =>
+    drawings.some(d => d.lines.some(([a,b]) => matches(a,b)(pair)))))
+    throw new TypeError('Expected existing connections for accent lines.');
+  const notebook = theme === 'notebook';
   const rule = allowRepeat ? 'Trace every line. You may use a line again.' : 'Trace every line without using any line twice.';
-  const panels = drawings.map(({ label, dots, lines }, i) => {
+  const panels = drawings.map(({ label, dots, lines, solution }, i) => {
     const index = name => dots.findIndex(dot => dot.id === name);
     const degree = name => lines.filter(line => line.includes(name)).length;
     const segments = lines.map(([a,b]) => {
       const p = dots[index(a)], q = dots[index(b)];
-      return `<line data-trace-line data-from="${index(a)}" data-to="${index(b)}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"/>`;
+      const accent = notebook && accentLines.some(matches(a,b)) ? ' data-trace-accent' : '';
+      return `<line data-trace-line${accent} data-from="${index(a)}" data-to="${index(b)}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"/>${notebook ? sketch(p, q) : ''}`;
     }).join('');
     const staticDots = dots.map(({id,x,y}) => `<g data-trace-static-dot><circle cx="${x}" cy="${y}" r="15"/><text x="${x}" y="${y}">${escape(id)}</text></g>`).join('');
     const buttons = dots.map(({id: name,x,y}, n) =>
       `<button type="button" data-trace-dot="${n}" data-name="${escape(name)}" aria-label="Dot ${escape(name)}" style="left:${x/3}%;top:${y/3}%" hidden><span>${escape(name)}</span><span data-trace-degree hidden>${degree(name)}</span></button>`).join('');
-    return `<section data-trace-panel="${i}" aria-label="${escape(label)}">
+    const route = solution ? ` data-trace-route="${solution.map(index).join(' ')}"` : '';
+    return `<section data-trace-panel="${i}"${route} aria-label="${escape(label)}">
       <strong data-trace-title>${escape(label)} · ${lines.length} lines</strong>
-      <div data-trace-board>
+      <div data-trace-board${notebook ? ' data-trace-theme="notebook"' : ''}>
         <svg viewBox="0 0 300 300" width="300" height="300" aria-hidden="true">${segments}${staticDots}</svg>
         ${buttons}
       </div>
@@ -159,7 +178,9 @@ function tracing({ drawings, allowRepeat = false, degreeHint = false }, alt, id)
       <p data-trace-status role="status" aria-atomic="true"></p>
     </div>
     ${panels}
-    <div data-trace-actions hidden>
+    <div data-trace-actions hidden>${drawings.some(d => d.solution) ? `
+      <button type="button" data-trace-show hidden>Show me</button>
+      <button type="button" data-trace-stop hidden>Stop</button>` : ''}
       <button type="button" data-trace-undo>Undo</button>
       <button type="button" data-trace-reset>Reset</button>
       ${degreeHint ? '<button type="button" data-trace-hint aria-pressed="false">Show line counts</button>' : ''}

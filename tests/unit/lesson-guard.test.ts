@@ -379,6 +379,7 @@ describe('interactive figures use the same closed format on both sides of submis
       {result:''},{why:'a'.repeat(241)},{sensor:true}].map((x):[string,unknown]=>['observation',{...observation,...x}]),
     ['path-tracing',{drawings:[drawing],allowRepeat:'false'}],
     ['path-tracing',{drawings:[drawing],script:'run()'}],
+    ['path-tracing',{drawings:[{...drawing,solution:['A','B','C','A']}]}],
     ...[{label:'<svg>'},{dots:[...drawing.dots,{id:'D',x:150,y:250}],lines:[...drawing.lines,['C','D']]},
       {lines:[['A','B']]},{lines:[...drawing.lines,['B','A']]},{lines:[...drawing.lines,['C','X']]}]
       .map((x):[string,unknown]=>['path-tracing',{drawings:[{...drawing,...x}]}])
