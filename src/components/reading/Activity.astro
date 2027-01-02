@@ -6,13 +6,13 @@ import '../../lib/activities/activities.css';
 type ActivityFigure = Extract<LessonFigure, { type: 'scale-compare' | 'number-model' | 'observation' | 'path-tracing' }>;
 type Props = { id: string } & (
   | { activity: TeenActivity }
-  | { figure: ActivityFigure }
+  | { figure: ActivityFigure; tracing?: { theme: 'classic' | 'notebook'; accentLines?: [string, string][] } }
 );
 const props = Astro.props;
 // Only these renderers produce markup. The loader and guard still check the full lesson.
 const html = 'activity' in props
   ? renderPrediction(props.activity, props.id)
-  : renderFigure(props.figure.type, props.figure.data, props.figure.alt, props.id);
+  : renderFigure(props.figure.type, props.figure.data, props.figure.alt, props.id, props.tracing);
 ---
 <Fragment set:html={html} />
 <script>

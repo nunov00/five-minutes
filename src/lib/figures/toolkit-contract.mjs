@@ -35,6 +35,10 @@ const unique = labels => new Set(labels.map(s => s.trim().toLowerCase().replace(
  */
 export function validateToolkitData(type, data) {
   if (!object(data)) return ['Expected a structured toolkit data mapping.'];
+  // The built-in house supplies its route in application code. Keep lesson data unchanged.
+  if (type === 'path-tracing' && Array.isArray(data.drawings) &&
+      data.drawings.some(d => object(d) && Object.hasOwn(d, 'solution')))
+    return ['Lesson drawings cannot supply a solution.'];
   if (figureTypes.includes(type)) return validateFigure(type, data);
   if (type === 'orbital-motion') {
     return only(data, ['style']) && data.style === 'shared-free-fall' ? [] : ['Unknown orbital-motion style or fields.'];

@@ -11,7 +11,9 @@ const square: TraceDrawing = {
   ],
   lines: [['A','B'], ['B','C'], ['C','D'], ['D','A'], ['A','C'], ['B','D']],
 };
-const house: TraceDrawing = {
+const house: TraceDrawing & { solution: string[] } = {
+  // Follow the existing illustrated walkthrough. The crossed square has no solution.
+  solution: ['A', 'B', 'C', 'D', 'A', 'C', 'E', 'D', 'B'],
   label: 'House',
   dots: [
     { id: 'A', x: 72, y: 264 }, { id: 'B', x: 228, y: 264 },
@@ -28,6 +30,6 @@ const puzzle = {
 };
 ---
 <figure class="house-puzzle" data-figure-type="path-tracing">
-  <Activity id="one-stroke" figure={puzzle} />
+  <Activity id="one-stroke" figure={puzzle} tracing={{ theme: 'notebook', accentLines: [['C', 'E'], ['E', 'D']] }} />
   <figcaption>{puzzle.caption}</figcaption>
 </figure>

@@ -41,6 +41,68 @@ test('the crossed square gets stuck but the house can be traced in one stroke', 
   await expect(status).toContainText('0 of 8 lines. Choose a starting dot.');
 });
 
+test('Notebook demonstrates only the house and restores the reader’s own path', async ({ page, hasTouch }) => {
+  await page.goto(house);
+  const puzzle = page.locator('.house-puzzle');
+  const status = puzzle.getByRole('status');
+  const drawing = puzzle.getByRole('combobox', { name: 'Drawing' });
+  const button = (name: string) => puzzle.getByRole('button', { name, exact: true });
+  const activate = (name: string) => hasTouch ? button(name).tap() : button(name).press('Enter');
+  await expect(drawing).toBeVisible();
+  await expect(button('Show me')).toHaveCount(0);
+  await drawing.selectOption({ label: 'House' });
+  const paper = puzzle.locator('[data-trace-theme="notebook"]:visible');
+  await expect(paper).toHaveCSS('background-image', /linear-gradient/);
+  await expect(paper.locator('[data-trace-accent]')).toHaveCount(2);
+  await activate('Dot B');
+  await activate('Dot C');
+  await expect(status).toContainText('1 of 8 lines. At dot C');
+  await activate('Show me');
+  await expect(paper.locator('[data-trace-overlay]')).toBeVisible();
+  await activate('Pause');
+  await expect(status).toContainText('Paused');
+  await expect(drawing).toBeDisabled();
+  await activate('Resume');
+  await expect(status).toContainText('Demonstration complete', { timeout: 18_000 });
+  await expect(paper.locator('[data-traced]')).toHaveCount(8);
+  await expect(puzzle.locator('[data-trace-solved]')).toHaveCount(0);
+  // A second tap in the same spot must not fall through to Reset or Undo.
+  const doubleTap = async (name: string) => {
+    const control = button(name);
+    await control.scrollIntoViewIfNeeded();
+    const box = (await control.boundingBox())!;
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    for (let i = 0; i < 2; i++) {
+      if (hasTouch) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+    }
+  };
+  await activate('Replay');
+  await doubleTap('Stop');
+  await expect(status).toContainText('1 of 8 lines. At dot C');
+  await expect(paper.locator('[data-trace-overlay]')).toHaveCount(0);
+  await activate('Undo');
+  await expect(status).toContainText('0 of 8 lines. At dot B');
+  await drawing.selectOption({ label: 'Square' });
+  await expect(button('Show me')).toHaveCount(0);
+});
+
+test('the moving tip remains visible in forced colours', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Playwright WebKit cannot emulate forced colours.');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.goto(house);
+  const puzzle = page.locator('.house-puzzle');
+  await puzzle.getByRole('combobox').selectOption({ label: 'House' });
+  await puzzle.getByRole('button', { name: 'Show me', exact: true }).click();
+  const tip = puzzle.locator('[data-trace-overlay] > span');
+  await expect(tip).toBeVisible();
+  const colours = await tip.evaluate(el => [
+    getComputedStyle(el, '::before').backgroundColor,
+    getComputedStyle(el.closest('[data-trace-board]')!).backgroundColor,
+  ]);
+  expect(colours[0]).not.toBe(colours[1]);
+});
+
 test.describe('house puzzle without scripts', () => {
   test.use({ javaScriptEnabled: false });
   test('both drawings and the solution are available without tracing', { tag: '@desktop-webkit' }, async ({ page }) => {

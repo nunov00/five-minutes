@@ -196,6 +196,8 @@ data:
 
 Use 1–4 distinct drawing names (up to 40 characters each), 2–12 connected dots per drawing and 1–30 unique undirected lines. Dot IDs are 1–3 letters or digits (ASCII). Use whole numbers from 30 to 270 on a 300-unit square. Separate dots by at least 60 units and keep each line at least 35 units from unrelated dots. Only dots are junctions. Split a line at every intended junction. Under `data`, set `degreeHint: true` to offer line counts or `allowRepeat: true` to permit retracing. Both default to false.
 
+The built-in puzzle uses the Notebook theme. Only House offers **Show me**, following the published eight moves. The crossed square has no one-stroke solution. Keep routes and theme settings in application code, outside lesson data. Check Pause, Resume, Replay, reduced motion and the return to an unfinished path. A demonstration never earns a personal completion.
+
 Try dragging from a dot, tapping in order, Tab with Enter or Space, Undo, Reset and any drawing switch. Switching clears the stroke. Compare the connection lists and paper version without scripts. Check the reasoning and the route independently. One failed attempt cannot establish impossibility.
 
 ## Multiple positioned visuals (ADR-0014)

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+  <defs>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#ac6332"/><stop offset=".3" stop-color="#ffde9a"/><stop offset=".56" stop-color="#f9cd89"/><stop offset="1" stop-color="#92502a"/>
+    </linearGradient>
+    <linearGradient id="paint" x2="0" y2="1">
+      <stop stop-color="#ee9512"/><stop offset=".17" stop-color="#ffd856"/><stop offset=".22" stop-color="#ffbe1b"/><stop offset=".62" stop-color="#ffa600"/><stop offset=".66" stop-color="#d87302"/><stop offset="1" stop-color="#ad4304"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(7 61) rotate(-28)">
+    <path fill="url(#wood)" d="M0 0 48-14h3v28h-3Z"/>
+    <path fill="#a0622b" opacity=".48" d="M10-2 48-12 16-3 47-8 15-1 47-5 14 0 50 1 15 1 48 6 16 2 47 10 8 2Z"/>
+    <path fill="#212530" d="M0 0 13-3.8Q11 0 13 3.8Z"/><path fill="#67687a" d="M0 0 12-2 12 0Z"/>
+    <path fill="url(#paint)" d="M47-14H160V14H47Q41 9 46 4 37-2 46-8 42-11 47-14Z"/>
+    <path stroke="#ffec8d" d="M46-8h114" opacity=".8"/>
+  </g>
+</svg>

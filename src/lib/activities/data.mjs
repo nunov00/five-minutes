@@ -1,4 +1,4 @@
-// Static activities 1.3.0. Accept decoded, inert data only.
+// Static activities 1.5.1. Accept decoded, inert data only.
 export const figureTypes = Object.freeze(['scale-compare', 'number-model', 'observation', 'path-tracing']);
 const object = (v) =>
   v !== null &&
@@ -120,7 +120,7 @@ export function validPrediction(activity) {
 function validateTracing(data) {
   const { drawings, allowRepeat = false, degreeHint = false } = data;
   const validDrawing = (drawing) => {
-    if (!object(drawing) || !only(drawing, ['label', 'dots', 'lines'])) return false;
+    if (!object(drawing) || !only(drawing, ['label', 'dots', 'lines', 'solution'])) return false;
     const { label, dots, lines } = drawing;
     if (!plain(label, 40) || !Array.isArray(dots) || dots.length < 2 || dots.length > 12 ||
         !Array.isArray(lines) || lines.length < 1 || lines.length > 30) return false;
@@ -134,6 +134,19 @@ function validateTracing(data) {
     if (!Array.from(lines).every(line => Array.isArray(line) && line.length === 2 &&
         ids.includes(line[0]) && ids.includes(line[1]) && line[0] !== line[1])) return false;
     if (new Set(lines.map(line => [...line].sort().join('-'))).size !== lines.length) return false;
+    // Show Me is opt-in. Stop precisely at coverage of the final distinct edge.
+    if (Object.hasOwn(drawing, 'solution')) {
+      const route = drawing.solution;
+      if (!Array.isArray(route) || route.length < lines.length + 1 || route.length > 121) return false;
+      const used = new Set();
+      for (let i = 1; i < route.length; i++) {
+        const a = route[i-1], b = route[i];
+        const edge = lines.findIndex(pair => pair.includes(a) && pair.includes(b));
+        if (a === b || edge < 0 || used.size === lines.length || (!allowRepeat && used.has(edge))) return false;
+        used.add(edge);
+      }
+      if (used.size !== lines.length) return false;
+    }
     // Every dot must be reachable. Keep unrelated dots away from a segment, and split explicit junctions.
     const reached = new Set([ids[0]]);
     for (const _ of ids) for (const [a, b] of lines) {
@@ -154,5 +167,5 @@ function validateTracing(data) {
     typeof allowRepeat === 'boolean' && typeof degreeHint === 'boolean' &&
     Array.isArray(drawings) && drawings.length >= 1 && drawings.length <= 4 &&
     Array.from(drawings).every(validDrawing) && unique(drawings.map(d => d.label))
-    ? [] : ['Use 1–4 named connected drawings with 2–12 separated dots, 1–30 distinct undirected lines, and optional boolean repeat and degree hints. Split lines at explicit junctions.'];
+    ? [] : ['Use 1–4 named connected drawings with 2–12 separated dots, 1–30 distinct undirected lines, and optional boolean repeat and degree hints. Split lines at explicit junctions. Optional solutions must cover every line, respect repeats and end on completion within 120 moves.'];
 }
