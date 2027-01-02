@@ -139,6 +139,9 @@
   content:""; position:absolute; left:0; top:0; width:6%; aspect-ratio:1; transform:translate(-50%,-50%);
   background:white; border-radius:50%; box-shadow:0 0 0 2px #1a92ff,0 0 7px 4px #50bdff,0 0 15px 6px #308bff88;
 }
+@media (forced-colors:active) {
+  [data-trace-overlay] > span::before { background:Highlight; outline:2px solid CanvasText }
+}
 @media (forced-colors:none) {
   [data-trace-theme=notebook] [data-trace-overlay] > span::before {
     width:44%; aspect-ratio:6; border-radius:0; box-shadow:none; transform:translateY(-50%);

@@ -150,6 +150,15 @@ function traces(container) {
     const stop = root.querySelector('[data-trace-stop]');
     const picker = root.querySelector('[data-trace-switch]');
     let demo;
+    // Stop can disappear underneath a double tap. Ignore only the next nearby
+    // pointer click on a restored control, never keyboard actions or repeated Undo.
+    let stopTap;
+    function secondTap(event) {
+      const last = stopTap;
+      stopTap = undefined;
+      return last && event.detail && event.timeStamp - last.timeStamp < 400 &&
+        Math.hypot(event.clientX - last.clientX, event.clientY - last.clientY) < 24;
+    }
 
     function setPlayback(state) {
       if (!show) return;
@@ -246,7 +255,8 @@ function traces(container) {
         demo.last = undefined;
         demo.frame = requestAnimationFrame(tick);
       });
-      stop.addEventListener('click', () => {
+      stop.addEventListener('click', event => {
+        stopTap = event.detail ? event : undefined;
         const focused = document.activeElement === stop;
         restore();
         if (focused) show.focus({preventScroll:true});
@@ -437,8 +447,14 @@ function traces(container) {
       p.querySelectorAll('[data-trace-static-dot]').forEach(el => el.setAttribute('display', 'none'));
     }
     picker?.addEventListener('change', e => selectPanel(Number(e.target.value)));
-    undo.addEventListener('click', () => { endDrag(); path.pop(); paint(); });
-    reset.addEventListener('click', () => { endDrag(); path = []; paint(); });
+    undo.addEventListener('click', event => {
+      if (secondTap(event)) return;
+      endDrag(); path.pop(); paint();
+    });
+    reset.addEventListener('click', event => {
+      if (secondTap(event)) return;
+      endDrag(); path = []; paint();
+    });
     if (hint) hint.addEventListener('click', () => {
       const shown = hint.getAttribute('aria-pressed') !== 'true';
       hint.setAttribute('aria-pressed', String(shown));
