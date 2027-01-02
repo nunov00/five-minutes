@@ -1,9 +1,9 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "sha256": {
-    "activities.css": "cdbde3fc3aa547f4e32a605703fefaf44a19bf41c1c98a49fba2115518f1d703",
-    "controls.mjs": "a045df0f47cc75dbf61cf493637fd73fd9585c49decf84130cbd193082839aab",
-    "data.mjs": "c6469392d53189c9b098b243d7b8a0962eb3fc3d1156446047b2be46a8099d9b",
+    "activities.css": "7001aaa1a8265ce00214e1a78c4f4b30fd7dc69b3fbfbc16c3dde413a71ffa05",
+    "controls.mjs": "3282181076793b39f0c7805ec797866549117f918bdde23ebb6d06149e127d01",
+    "data.mjs": "9ff2340034a1cbb391e021accc90a322a57771d4f20fd10a9571f04d6f575f4e",
     "render.mjs": "a7b5fda9f9f1c9d04180679ee61a720d063cdda50c5780691e4063894ebb7129"
   }
 }
