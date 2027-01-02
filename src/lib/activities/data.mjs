@@ -1,4 +1,4 @@
-// Static activities 1.1.0. Accept decoded, inert data only.
+// Static activities 1.2.0. Accept decoded, inert data only.
 export const figureTypes = Object.freeze(['scale-compare', 'number-model', 'observation', 'path-tracing']);
 const object = (v) =>
   v !== null &&

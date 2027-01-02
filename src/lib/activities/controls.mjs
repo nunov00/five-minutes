@@ -141,11 +141,23 @@ function traces(container) {
     const usedEdges = () => new Set(path.slice(1).map((b,i) => edgeBetween(path[i], b)));
     const current = () => path.at(-1);
 
+    const preview = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    preview.setAttribute('data-trace-preview', '');
+
+    function labelDot(dot) {
+      const count = dot.querySelector('[data-trace-degree]');
+      dot.setAttribute('aria-label', 'Dot ' + dot.dataset.name +
+        (dot.hasAttribute('data-visited') ? ', visited' : '') +
+        (count.hidden ? '' : ', ' + count.textContent + ' connected lines'));
+    }
+
     function paint(message = '') {
       const used = usedEdges();
       const here = current();
       const next = dots.map((dot, i) => {
         const edge = edgeBetween(here, i);
+        dot.toggleAttribute('data-visited', i !== here && path.includes(i));
+        labelDot(dot);
         if (i === here) dot.setAttribute('aria-current', 'step');
         else dot.removeAttribute('aria-current');
         return edge && (repeat || !used.has(edge)) ? dot.dataset.name : null;
@@ -180,6 +192,7 @@ function traces(container) {
     function endDrag() {
       if (!drag) return;
       const { target, id } = drag;
+      preview.remove();
       drag = undefined;
       if (target.hasPointerCapture(id)) target.releasePointerCapture(id);
     }
@@ -188,7 +201,11 @@ function traces(container) {
       endDrag();
       // Switching starts fresh, including the hidden drawing's current marker.
       if (panel) {
-        dots.forEach(dot => dot.removeAttribute('aria-current'));
+        dots.forEach(dot => {
+          dot.removeAttribute('aria-current');
+          dot.removeAttribute('data-visited');
+          labelDot(dot);
+        });
         edges.forEach(edge => edge.el.removeAttribute('data-traced'));
       }
       panel = panels[index];
@@ -198,6 +215,37 @@ function traces(container) {
         ({ el, a: Number(el.dataset.from), b: Number(el.dataset.to) }));
       path = [];
       paint();
+    }
+
+    // Project the pointer onto the nearest available segment. Only arriving
+    // at a dot commits a move. A preview never enters the path or live region.
+    function previewAt(e) {
+      const svg = panel.querySelector('svg');
+      const box = svg.getBoundingClientRect();
+      const scale = box.width / 300;
+      const x = (e.clientX - box.left) / scale, y = (e.clientY - box.top) / scale;
+      const here = current();
+      let best, tolerance = 32;
+      for (const { a, b, el } of edges) {
+        if (a !== here && b !== here) continue;
+        const from = a === here ? 1 : 2, to = 3 - from;
+        const x1 = el['x' + from].baseVal.value, y1 = el['y' + from].baseVal.value;
+        const dx = el['x' + to].baseVal.value - x1, dy = el['y' + to].baseVal.value - y1;
+        const t = ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy);
+        if (t <= 0 || t >= 1) continue;
+        const x2 = x1 + t * dx, y2 = y1 + t * dy;
+        const distance = scale * Math.hypot(x - x2, y - y2);
+        // Favour the current segment slightly when retreating near a fork.
+        const score = distance - (drag.segment === el ? 8 : 0);
+        if (distance <= 32 && score < tolerance) {
+          tolerance = score;
+          best = el.hasAttribute('data-traced') ? null : { el, coords: { x1, y1, x2, y2 } };
+        }
+      }
+      drag.segment = best?.el;
+      if (!best) return preview.remove();
+      for (const [key, value] of Object.entries(best.coords)) preview.setAttribute(key, value);
+      if (!preview.parentNode) svg.append(preview);
     }
 
     // Pointer capture keeps movement on the starting button. Hit test the swept
@@ -224,6 +272,7 @@ function traces(container) {
           drag.lastDot = hit.index;
         }
       }
+      previewAt(e);
       drag.x = e.clientX;
       drag.y = e.clientY;
     }
@@ -265,8 +314,7 @@ function traces(container) {
       hint.textContent = shown ? 'Hide line counts' : 'Show line counts';
       root.querySelectorAll('[data-trace-degree]').forEach(el => {
         el.hidden = !shown;
-        const dot = el.parentElement;
-        dot.setAttribute('aria-label', 'Dot ' + dot.dataset.name + (shown ? ', ' + el.textContent + ' connected lines' : ''));
+        labelDot(el.parentElement);
       });
     });
     window.addEventListener('blur', endDrag);

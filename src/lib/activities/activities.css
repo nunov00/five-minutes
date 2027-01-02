@@ -59,19 +59,24 @@
 /* Trace only from dots. Do not claim vertical swipes on the drawing or page. */
 [data-path-tracing] { color-scheme:light dark; font:var(--text-sm, 1rem)/1.45 var(--font-sans, system-ui, sans-serif); overflow-wrap:anywhere }
 [data-path-tracing] [hidden] { display:none !important }
-[data-path-tracing] [data-trace-board] { position:relative; width:100%; max-width:22rem; margin:.6rem auto; color:CanvasText; background:Canvas; border-radius:.6rem }
+[data-path-tracing] [data-trace-board] { container-type:inline-size; position:relative; --trace-ink:var(--trace-complete,#1456bf); width:100%; max-width:22rem; margin:.6rem auto; color:CanvasText; background:Canvas; border-radius:.6rem }
 [data-path-tracing] svg { display:block; width:100%; height:auto; overflow:visible }
 [data-path-tracing] [data-trace-line] { stroke:currentColor; stroke-width:2.5; stroke-dasharray:5 4; stroke-linecap:round }
-[data-path-tracing] [data-trace-line][data-traced] { stroke:var(--trace-complete, #087c87); stroke-width:6; stroke-dasharray:none }
+[data-path-tracing] :is([data-trace-line][data-traced],[data-trace-preview]) { pointer-events:none; stroke-linecap:round; stroke:var(--trace-ink); stroke-width:6; stroke-dasharray:none }
 [data-path-tracing] [data-trace-static-dot] circle { fill:Canvas; stroke:currentColor; stroke-width:2 }
 [data-path-tracing] [data-trace-static-dot] text { fill:currentColor; font-weight:700; font-size:12px; text-anchor:middle; dominant-baseline:central }
 [data-path-tracing] button, [data-path-tracing] select { min-height:44px; font:inherit }
-[data-path-tracing] [data-trace-dot] { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; padding:0; display:grid; place-content:center; gap:0; border:2px solid CanvasText; background:Canvas; color:CanvasText; border-radius:50%; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:pointer; font-weight:700; line-height:1 }
-[data-path-tracing] [data-trace-dot][aria-current="step"] { border:4px double CanvasText; background:Highlight; color:HighlightText }
+/* Keep the visible disc at 44px. Limit its invisible margin on dense boards. */
+[data-path-tracing] [data-trace-dot] { position:absolute; transform:translate(-50%,-50%); width:44px; height:44px; width:clamp(44px,19cqi,60px); height:clamp(44px,19cqi,60px); padding:0; display:grid; place-content:center; gap:0; border:0; background:transparent; color:CanvasText; border-radius:50%; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; cursor:pointer; font-weight:700; line-height:1 }
+[data-path-tracing] [data-trace-dot]::before { content:""; position:absolute; z-index:-1; inset:50% auto auto 50%; transform:translate(-50%,-50%); box-sizing:border-box; width:44px; height:44px; border:2px solid CanvasText; border-radius:50%; background:Canvas }
+[data-path-tracing] [data-trace-dot][data-visited] { color:white; text-decoration:underline }
+[data-path-tracing] [data-trace-dot][data-visited]::before { background:#1456bf; border-color:var(--trace-ink) }
+[data-path-tracing] [data-trace-dot][aria-current="step"] { color:#103a81 }
+[data-path-tracing] [data-trace-dot][aria-current="step"]::before { border:5px solid #1456bf; background:white; outline:2px solid var(--trace-ink) }
 [data-path-tracing] [data-trace-degree] { font-size:.73rem; font-weight:400 }
 [data-path-tracing] [data-trace-dot]:focus-visible, [data-path-tracing] button:focus-visible, [data-path-tracing] select:focus-visible { outline:3px solid var(--color-focus, #e27e00); outline-offset:3px }
 [data-path-tracing] [data-trace-actions] { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:.75rem }
 [data-path-tracing] [data-trace-status] { font-weight:600; min-height:3em; }
 [data-path-tracing] summary { cursor:pointer; min-height:44px }
-@media (prefers-color-scheme:dark) { [data-path-tracing] [data-trace-line][data-traced] { stroke:var(--trace-complete, #63d6dc) } }
-@media (forced-colors:active) { [data-path-tracing] [data-trace-line][data-traced] { stroke:Highlight } }
+@media (prefers-color-scheme:dark) { [data-path-tracing] [data-trace-board] { --trace-ink:var(--trace-complete,#82baff) } }
+@media (forced-colors:active) { [data-path-tracing] [data-trace-board] { --trace-ink:Highlight } }
