@@ -164,9 +164,17 @@ function traces(container) {
       }).filter(Boolean);
       edges.forEach(edge => edge.el.toggleAttribute('data-traced', used.has(edge)));
       undo.disabled = reset.disabled = !path.length;
+      const solved = used.size === edges.length;
+      root.toggleAttribute('data-trace-solved', solved);
+      if (solved) {
+        const title = document.createElement('strong');
+        title.textContent = '✓ Challenge completed!';
+        const detail = used.size === 1 ? 'You traced the line.' : `You traced all ${used.size} lines.`;
+        status.replaceChildren(title, ' ' + detail);
+        return;
+      }
       const progress = `${used.size} of ${edges.length} lines. `;
-      const state = used.size === edges.length ? 'Complete! You traced every line.' :
-        here === undefined ? 'Choose a starting dot.' :
+      const state = here === undefined ? 'Choose a starting dot.' :
         !next.length ? `Dead end at dot ${dots[here].dataset.name}. Undo or reset to try again.` :
         `At dot ${dots[here].dataset.name}. Next: ${next.join(', ')}.`;
       status.textContent = progress + (message ? message + ' ' : '') + state;

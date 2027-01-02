@@ -80,3 +80,22 @@
 [data-path-tracing] summary { cursor:pointer; min-height:44px }
 @media (prefers-color-scheme:dark) { [data-path-tracing] [data-trace-board] { --trace-ink:var(--trace-complete,#82baff) } }
 @media (forced-colors:active) { [data-path-tracing] [data-trace-board] { --trace-ink:Highlight } }
+
+/* Keep the result in the existing live region. Drawing and controls stay usable. */
+[data-path-tracing][data-trace-solved] { --trace-success:#046747; --trace-wash:#e0f8ed }
+@supports (color:light-dark(black,white)) {
+  [data-path-tracing][data-trace-solved] { --trace-success:light-dark(#046747,#66ebbd); --trace-wash:light-dark(#e0f8ed,#093d31) }
+}
+[data-path-tracing][data-trace-solved] [data-trace-interactive] [data-trace-status] { margin-block:.5rem .6rem; padding:.3em .45em; border:1px solid currentColor; border-radius:.6rem; background:var(--trace-wash); color:var(--trace-success); text-align:center }
+[data-trace-solved] [data-trace-status] strong { display:block; font-size:1.18em; line-height:1.25 }
+[data-path-tracing][data-trace-solved] [data-trace-board] { --trace-ink:var(--trace-success) }
+[data-trace-solved] [data-trace-dot][data-visited]::before { background:#047451 }
+[data-trace-solved] [data-trace-dot][aria-current="step"] { color:#03533d }
+[data-trace-solved] [data-trace-dot][aria-current="step"]::before { background:#d7ffee; border-color:#047451 }
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  [data-trace-solved] [data-trace-board]::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(110deg,transparent 36%,#43efa745 50%,transparent 64%) 100% 0 / 350% 100%; animation:trace-success-sweep .8s ease-out }
+  @keyframes trace-success-sweep { from { background-position:100% 0 } to { background-position:0 0 } }
+}
+@media (forced-colors:active) {
+  [data-path-tracing][data-trace-solved] { --trace-success:Highlight }
+}

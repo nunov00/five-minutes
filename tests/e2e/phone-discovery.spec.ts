@@ -30,7 +30,13 @@ test('the crossed square gets stuck but the house can be traced in one stroke', 
   await expect(dot('C')).toHaveAccessibleName('Dot C, 4 connected lines');
   await expect(dot('E')).toHaveAccessibleName('Dot E, 2 connected lines');
   await trace('ABCDACEDB');
-  await expect(status).toContainText('8 of 8 lines. Complete!');
+  await expect(status).toHaveText('✓ Challenge completed! You traced all 8 lines.');
+  await expect(puzzle.locator('[data-trace-board]:visible [data-traced]')).toHaveCount(8);
+  await puzzle.getByRole('button', { name: 'Undo' }).press('Enter');
+  await expect(status).toContainText('7 of 8 lines. At dot D');
+  await expect(puzzle.locator('[data-trace-solved]')).toHaveCount(0);
+  await trace('B');
+  await expect(status).toHaveText('✓ Challenge completed! You traced all 8 lines.');
   await puzzle.getByRole('button', { name: 'Reset' }).press('Enter');
   await expect(status).toContainText('0 of 8 lines. Choose a starting dot.');
 });
